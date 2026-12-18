@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>HydrogenPlayer</RootNamespace>
-    <Version>0.1.0</Version>
+    <Version>0.1.0.1</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\HydrogenPlayer.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
@@ -13,7 +13,7 @@
     <SelfContained>true</SelfContained>
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
-    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -34,5 +34,14 @@
     <Content Include="Assets\HydrogenPlayer.light.svg" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\DefaultArtist.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\DefaultArtist.dark.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WindowsPackageType)' == 'MSIX'">
+    <AppxManifest Include="Package.appxmanifest" />
+    <Content Include="Assets\StoreLogo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Square44x44Logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Square150x150Logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Square310x310Logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Square71x71Logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\SplashScreen.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

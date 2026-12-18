@@ -1,6 +1,5 @@
 using System.Globalization;
-// The WinRT loader requires package identity and fails in unpackaged WinUI apps.
-// Use the Windows App SDK loader, which resolves this app's .pri resources.
+using PackageResourceLoader = Microsoft.Windows.ApplicationModel.Resources.ResourceLoader;
 using ResourceManager = Microsoft.Windows.ApplicationModel.Resources.ResourceManager;
 
 namespace HydrogenPlayer.Helpers;
@@ -12,23 +11,62 @@ namespace HydrogenPlayer.Helpers;
 public static class Loc
 {
     private static readonly object LoaderSync = new();
-    private static ResourceManager? _resourceManager;
+    private static ResourceManager? _fileResourceManager;
+    private static PackageResourceLoader? _packageResourceLoader;
+    private static bool? _isPackaged;
+
+    private static bool IsPackaged
+    {
+        get
+        {
+            if (_isPackaged.HasValue)
+            {
+                return _isPackaged.Value;
+            }
+
+            try
+            {
+                _ = Windows.ApplicationModel.Package.Current;
+                _isPackaged = true;
+            }
+            catch
+            {
+                _isPackaged = false;
+            }
+
+            return _isPackaged.Value;
+        }
+    }
 
     public static string Get(string key)
     {
         try
         {
+            // .resw keys used by x:Uid contain dots, while PRI stores each
+            // segment as a separate path level (for example A.B -> A/B).
+            var resourcePath = key.Replace('.', '/');
+
+            if (IsPackaged)
+            {
+                PackageResourceLoader loader;
+                lock (LoaderSync)
+                {
+                    loader = _packageResourceLoader ??= new PackageResourceLoader();
+                }
+
+                var packageValue = loader.GetString(resourcePath);
+                return string.IsNullOrEmpty(packageValue) ? key : packageValue;
+            }
+
             ResourceManager resourceManager;
             lock (LoaderSync)
             {
-                resourceManager = _resourceManager ??= new ResourceManager(
+                resourceManager = _fileResourceManager ??= new ResourceManager(
                     Path.Combine(AppContext.BaseDirectory, "HydrogenPlayer.pri"));
             }
 
-            // .resw keys used by x:Uid contain dots, while PRI stores each
-            // segment as a separate path level (for example A.B -> A/B).
             var value = resourceManager.MainResourceMap
-                .GetValue("Resources/" + key.Replace('.', '/'))
+                .GetValue("Resources/" + resourcePath)
                 .ValueAsString;
             return string.IsNullOrEmpty(value) ? key : value;
         }

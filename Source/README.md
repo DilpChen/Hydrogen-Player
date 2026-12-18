@@ -1,6 +1,6 @@
 # Hydrogen Player 开发交接
 
-版本 0.1.0，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK，无需 MSIX 打包。源码发布输出在 Source\Portable，随包程序在上一级 Portable，两者相互独立。
+版本 0.1.0.1，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。源码发布输出在 Source\Portable，随包程序在上一级 Portable，两者相互独立；MSIX 使用项目内 Package.appxmanifest 单独打包。
 
 ## 接力版的使用和数据恢复
 
@@ -75,6 +75,18 @@ Set-PublishIntegrityLevel -PublishDirectory .\Portable
 | Models/、Strings/、Assets/ | 数据模型、中英文资源和图标 |
 
 上述项目内路径相对于 HydrogenPlayer_NET10。NuGet 依赖版本以 csproj 为准，第三方材料见上一级 Notices。Git 仓库位于项目根目录，源码、脚本、文档和第三方声明纳入版本管理；Portable 运行包、用户 Data 以及 bin/obj/.packages 等构建产物均已忽略。项目本身的使用和再分发授权请与提供者确认。
+
+## 打包 MSIX
+
+项目根目录的 `HydrogenPlayer_NET10/Package.appxmanifest` 仅在 `WindowsPackageType=MSIX` 时参与构建，普通便携发布仍保持 `WindowsPackageType=None`。MSIX 包使用自包含运行库，不包含 `portable.flag` 和个人 `Data`。
+
+```powershell
+dotnet publish .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release -r win-x64 --self-contained true `
+  -p:WindowsPackageType=MSIX -p:GenerateAppxPackageOnBuild=true `
+  -p:AppxPackageSigningEnabled=false -p:AppxBundle=Never -p:AppxPackageDir=.\Dist\MSIX
+```
+
+签名前应将 `Package.appxmanifest` 的 `Identity Publisher` 改为证书主题，例如 `CN=LocalDeveloper`，然后使用 `signtool.exe sign /sha1 <证书指纹> /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 <msix路径>`。签名后可用 `signtool.exe verify /pa /v <msix路径>` 验证。
 
 ## 手工回归检查
 

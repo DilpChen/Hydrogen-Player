@@ -1,5 +1,6 @@
 # Generated portable distribution and personal data
 /Portable/
+/Dist/
 
 # Source build, package, publish, and local data outputs
 /Source/.packages/

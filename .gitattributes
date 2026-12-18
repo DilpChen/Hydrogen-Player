@@ -10,6 +10,7 @@
 *.slnx text
 *.csproj text
 *.manifest text
+*.appxmanifest text
 *.svg text
 
 # Windows scripts
@@ -26,3 +27,4 @@
 *.winmd binary
 *.pri binary
 *.mui binary
+*.msix binary
