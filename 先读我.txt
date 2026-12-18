@@ -1,4 +1,4 @@
-﻿Hydrogen Player  0.1.0  |  Windows x64
+Hydrogen Player  0.1.0.1  |  Windows x64
 ======================================
 
 直接听歌

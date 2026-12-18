@@ -44,4 +44,4 @@ dotnet publish .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release -r win-x6
 
 ## 授权
 
-本项目尚未指定开源许可证。对外发布或再分发前，请由项目作者确认授权条款。
+本项目使用 [MIT License](LICENSE)。
