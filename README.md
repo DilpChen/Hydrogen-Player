@@ -13,7 +13,7 @@ Hydrogen Player 是一个面向 Windows 10/11 x64 的本地音乐播放器，使
 
 ## 运行与数据
 
-便携版需要完整解压后运行 `启动播放器.cmd`，个人数据保存在 `Portable\Data`。MSIX 版安装后使用 `%LOCALAPPDATA%\HydrogenPlayer` 保存数据。程序不会删除音乐源文件，除非在删除确认中单独勾选。
+便携版需要完整解压后运行 `Portable\HydrogenPlayer.exe`，个人数据保存在 `Portable\Data`。MSIX 版安装后使用 `%LOCALAPPDATA%\HydrogenPlayer` 保存数据。程序不会删除音乐源文件，除非在删除确认中单独勾选。
 
 ## 从源码构建
 
