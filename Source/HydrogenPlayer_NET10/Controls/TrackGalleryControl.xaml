@@ -1,0 +1,110 @@
+<UserControl
+    x:Class="HydrogenPlayer.Controls.TrackGalleryControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+    <GridView
+        x:Name="TrackGridView"
+        ItemsSource="{x:Bind Tracks, Mode=OneWay}"
+        IsItemClickEnabled="True"
+        SelectionMode="None" ItemClick="TrackGridView_ItemClick"
+        HorizontalContentAlignment="Left"
+        VerticalContentAlignment="Top"
+        Padding="0">
+        <GridView.ItemContainerStyle>
+            <Style TargetType="GridViewItem">
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0,0,12,12" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="MinHeight" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="VerticalContentAlignment" Value="Top" />
+            </Style>
+        </GridView.ItemContainerStyle>
+        <GridView.ItemTemplate>
+            <DataTemplate>
+                <Border
+                    Width="180"
+                    Height="224"
+                    Padding="10"
+                    Background="{ThemeResource CardBackgroundBrush}"
+                    CornerRadius="8">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="160" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Border
+                            Width="160"
+                            Height="160"
+                            HorizontalAlignment="Center"
+                            CornerRadius="6"
+                            Background="{ThemeResource SubtleBackgroundBrush}">
+                            <Grid>
+                                <FontIcon
+                                    FontFamily="Segoe Fluent Icons"
+                                    Glyph="&#xE8D6;"
+                                    FontSize="48"
+                                    Foreground="{ThemeResource SecondaryTextBrush}" />
+                                <Image
+                                    Source="{Binding AlbumArtPath, Converter={StaticResource AlbumArtConverter}}"
+                                    Stretch="UniformToFill" />
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Row="1" Margin="0,10,0,0" VerticalAlignment="Top">
+                            <TextBlock
+                                Text="{Binding Title}"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Text="{Binding Artist}"
+                                FontSize="11"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <Button
+                            Width="30"
+                            Height="30"
+                            Padding="0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ToolTipService.ToolTip="{Binding IsFavorite, Converter={StaticResource FavoriteDescriptionConverter}, ConverterParameter=ToolTip}"
+                            AutomationProperties.Name="{Binding IsFavorite, Converter={StaticResource FavoriteDescriptionConverter}, ConverterParameter=AutomationName}"
+                            Click="FavoriteButton_Click">
+                            <FontIcon
+                                FontFamily="Segoe Fluent Icons"
+                                Glyph="{Binding IsFavorite, Converter={StaticResource FavoriteGlyphConverter}}"
+                                FontSize="14"
+                                Foreground="{ThemeResource AccentBlueBrush}" />
+                        </Button>
+                        <CheckBox x:Name="HoverSelectionCheckBox" Width="24" Height="24" Margin="8"
+                            HorizontalAlignment="Left" VerticalAlignment="Top" IsTabStop="False"
+                            Canvas.ZIndex="10" Visibility="Collapsed" MinWidth="0" MinHeight="0" AutomationProperties.Name="{Binding Title}"
+                            Background="Transparent" Click="SelectionCheckBox_Click">
+                            <CheckBox.Template>
+                                <ControlTemplate TargetType="CheckBox">
+                                    <Grid>
+                                        <Border Width="20" Height="20" CornerRadius="4"
+                                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                            BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1" />
+                                        <Border Width="20" Height="20" CornerRadius="4" Background="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE73E;" FontSize="12"
+                                            Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                            Visibility="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    </Grid>
+                                </ControlTemplate>
+                            </CheckBox.Template>
+                        </CheckBox>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </GridView.ItemTemplate>
+    </GridView>
+        <CommandBar Grid.Row="1" x:Name="SelectionBar" Visibility="Collapsed" DefaultLabelPosition="Right" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,705 @@
+<Page
+    x:Class="HydrogenPlayer.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+    <Page.Resources>
+        <Style x:Key="KeyRowStyle" TargetType="Grid">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundBrush}"/>
+        </Style>
+        <Thickness x:Key="ExpanderHeaderBorderThickness">1</Thickness>
+        <Thickness x:Key="ExpanderContentDownBorderThickness">0</Thickness>
+        <Thickness x:Key="ExpanderContentUpBorderThickness">0</Thickness>
+    </Page.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <NavigationView
+            x:Name="SettingsNav"
+            PaneDisplayMode="Left"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsSettingsVisible="False"
+            SelectionChanged="SettingsNav_SelectionChanged"
+            Background="{ThemeResource PaneBackgroundBrush}">
+            <NavigationView.MenuItems>
+                <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_1" Tag="files" IsSelected="True">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8B7;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_2" Tag="appearance">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE771;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_3" Tag="audio">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE767;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_4" Tag="lyricsfx">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8D3;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_ShortcutsNavigationItem_Content')}" Tag="keys">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE765;"/></NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_5" Tag="about">
+                    <NavigationViewItem.Icon>
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE946;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+        </NavigationView>
+
+        <ScrollViewer
+            x:Name="SettingsScrollViewer"
+            Grid.Column="1"
+            Margin="28,24,28,24"
+            HorizontalContentAlignment="Stretch" VerticalScrollBarVisibility="Auto">
+            <Grid x:Name="SettingsContentGrid" HorizontalAlignment="Stretch">
+                <StackPanel
+                    MaxWidth="1040" HorizontalAlignment="Stretch"
+                    Spacing="12">
+                <TextBlock x:Uid="PageSettings" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,4" />
+
+                <StackPanel x:Name="KeysPanel" Visibility="Collapsed" Spacing="10">
+                    <Grid Margin="0,0,0,6">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_KeysHeading_Text')}" FontSize="20" FontWeight="SemiBold"/>
+                            <TextBlock Text="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_KeysDescription_Text')}" Foreground="{ThemeResource SecondaryTextBrush}"/>
+                        </StackPanel>
+                        <Button Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_ResetKeysButton_Content')}" Click="ResetKeys_Click" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel x:Name="KeyRows" Spacing="6"/>
+                </StackPanel>
+                <StackPanel x:Name="FilesPanel" Spacing="8">
+                    <Border CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Padding="16">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_DefaultMusicHeading_Text')}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_DefaultMusicDescription_Text')}" TextWrapping="Wrap" Foreground="{ThemeResource SecondaryTextBrush}"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_RegisterDefaultMusicButton_Content')}" Click="DefaultMusic_Click" Style="{StaticResource AccentButtonStyle}"/>
+                                <Button Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_UnregisterDefaultMusicButton_Content')}" Click="DefaultMusicUnregister_Click"/>
+                                <Button Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_RefreshDefaultMusicStatusButton_Content')}" Click="RefreshFormats_Click"/>
+                                <Button Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_OpenDefaultsButton_Content')}" Click="OpenDefaults_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="DefaultMusicError" Visibility="Collapsed" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="FormatSummary" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="FormatDetails" FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_1"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Name="LibraryStatsText" FontSize="13" />
+                            <TextBlock
+                                x:Name="DataPathText"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                TextTrimming="CharacterEllipsis" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Uid="SettingsPage_Button_1" Padding="16,7" Click="OpenDataFolder_Click" />
+                                <Button x:Uid="SettingsPage_Button_2" Padding="16,7" Click="ClearLibrary_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsExpander Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsExpander_1"
+                        IsExpanded="False">
+                        <toolkit:SettingsExpander.Items>
+                        <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" ContentAlignment="Vertical" HorizontalContentAlignment="Stretch">
+                            <StackPanel Spacing="12">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button x:Uid="SettingsPage_Button_3" Padding="16,7" Click="AddFolder_Click" />
+                                    <Button x:Uid="SettingsPage_Button_4" Padding="16,7" Click="ScanFolders_Click" />
+                                    <Button x:Uid="SettingsPage_Button_5" Padding="16,7" Click="RemoveMissingTracks_Click" />
+                                </StackPanel>
+                                <ListView
+                                    x:Name="FoldersList"
+                                    MaxHeight="240"
+                                    SelectionMode="Single"
+                                    HorizontalContentAlignment="Stretch">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Height="44" Padding="6,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <FontIcon
+                                                    FontFamily="Segoe Fluent Icons"
+                                                    Glyph="&#xE8B7;"
+                                                    FontSize="16"
+                                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                                    VerticalAlignment="Center" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    Text="{Binding}"
+                                                    Margin="10,0"
+                                                    FontSize="13"
+                                                    VerticalAlignment="Center"
+                                                    TextTrimming="CharacterEllipsis" />
+                                                <Button x:Uid="SettingsPage_Button_6"
+                                                    Grid.Column="2"
+                                                    Padding="14,5"
+                                                    VerticalAlignment="Center"
+                                                    DataContext="{Binding}"
+                                                    Click="RemoveFolder_Click" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                                <TextBlock x:Uid="SettingsPage_TextBlock_1"
+                                    x:Name="FolderEmptyText"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource SecondaryTextBrush}" />
+                                <TextBlock
+                                    x:Name="FolderStatusText"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </toolkit:SettingsCard>
+                        </toolkit:SettingsExpander.Items>
+                    </toolkit:SettingsExpander>
+                </StackPanel>
+
+                <StackPanel x:Name="AppearancePanel" Spacing="8" Visibility="Collapsed">
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_2"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ComboBox
+                            x:Name="ThemeComboBox"
+                            MinWidth="220"
+                            SelectedIndex="0"
+                            SelectionChanged="ThemeComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_1" Tag="System" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_2" Tag="Light" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_3" Tag="Dark" />
+                        </ComboBox>
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_LanguageCard"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ComboBox
+                            x:Name="LanguageComboBox"
+                            MinWidth="220"
+                            SelectedIndex="0"
+                            SelectionChanged="LanguageComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPage_LanguageSystem" Tag="System" />
+                            <ComboBoxItem x:Uid="SettingsPage_LanguageChinese" Tag="zh-CN" />
+                            <ComboBoxItem x:Uid="SettingsPage_LanguageEnglish" Tag="en-US" />
+                        </ComboBox>
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_TrayIconCard"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ToggleSwitch Foreground="{ThemeResource PrimaryTextBrush}" x:Name="TrayIconToggle"
+                            IsOn="True"
+                            Toggled="TrayIconToggle_Toggled" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_BackdropCard"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ComboBox
+                            x:Name="BackdropComboBox"
+                            MinWidth="220"
+                            SelectedIndex="0"
+                            SelectionChanged="BackdropComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPage_BackdropNone" Tag="None" />
+                            <ComboBoxItem x:Uid="SettingsPage_BackdropAcrylic" Tag="Acrylic" />
+                            <ComboBoxItem x:Uid="SettingsPage_BackdropBlur" Tag="Blur" />
+                            <ComboBoxItem x:Uid="SettingsPage_BackdropMica" Tag="Mica" />
+                        </ComboBox>
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_3"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="10">
+                            <TextBlock x:Uid="SettingsPage_TextBlock_2"
+                                x:Name="RecentAccentHeading"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                Visibility="Collapsed" />
+                            <ItemsRepeater
+                                x:Name="RecentAccentRepeater"
+                                ItemsSource="{x:Bind RecentAccentSwatches, Mode=OneWay}"
+                                Visibility="Collapsed">
+                                <ItemsRepeater.Layout>
+                                    <UniformGridLayout MinItemWidth="40" MinItemHeight="40" MinColumnSpacing="4" MinRowSpacing="4" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                            Width="36"
+                                            Height="36"
+                                            Padding="0"
+                                            Background="{Binding Brush}"
+                                            BorderThickness="0"
+                                            CornerRadius="6"
+                                            Click="AccentSwatch_Click"
+                                            AutomationProperties.Name="{Binding Hex}"
+                                            ToolTipService.ToolTip="{Binding Hex}">
+                                            <FontIcon
+                                                FontFamily="Segoe Fluent Icons"
+                                                Glyph="{Binding CheckGlyph}"
+                                                FontSize="16"
+                                                Foreground="{Binding CheckBrush}" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+
+                            <TextBlock x:Uid="SettingsPage_TextBlock_3" FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" />
+                            <ItemsRepeater x:Name="WindowsAccentRepeater" ItemsSource="{x:Bind WindowsAccentSwatches, Mode=OneWay}">
+                                <ItemsRepeater.Layout>
+                                    <UniformGridLayout MinItemWidth="40" MinItemHeight="40" MinColumnSpacing="4" MinRowSpacing="4" />
+                                </ItemsRepeater.Layout>
+                                <ItemsRepeater.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button
+                                            Width="36"
+                                            Height="36"
+                                            Padding="0"
+                                            Background="{Binding Brush}"
+                                            BorderThickness="0"
+                                            CornerRadius="6"
+                                            Click="AccentSwatch_Click"
+                                            AutomationProperties.Name="{Binding Hex}"
+                                            ToolTipService.ToolTip="{Binding Hex}">
+                                            <FontIcon
+                                                FontFamily="Segoe Fluent Icons"
+                                                Glyph="{Binding CheckGlyph}"
+                                                FontSize="16"
+                                                Foreground="{Binding CheckBrush}" />
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsRepeater.ItemTemplate>
+                            </ItemsRepeater>
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button x:Name="CustomColorButton" Padding="12,6">
+                                    <Button.Flyout>
+                                        <Flyout x:Name="CustomColorFlyout" Opening="CustomColorFlyout_Opening">
+                                            <StackPanel MinWidth="320" Spacing="12">
+                                                <ColorPicker x:Name="CustomColorPicker" IsAlphaEnabled="False" ColorChanged="CustomColorPicker_ColorChanged" />
+                                                <Button x:Uid="SettingsPage_Button_7" HorizontalAlignment="Left" Click="CustomColorDone_Click" />
+                                            </StackPanel>
+                                        </Flyout>
+                                    </Button.Flyout>
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Border x:Name="CustomColorPreview" Width="28" Height="28" CornerRadius="4" Background="{ThemeResource AccentBlueBrush}" />
+                                        <TextBlock x:Uid="SettingsPage_TextBlock_4" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Uid="SettingsPage_Button_8"
+                                    x:Name="SystemAccentButton"
+                                    Padding="16,7"
+                                    Click="SystemAccentButton_Click" />
+                            </StackPanel>
+                        </StackPanel>
+                    </toolkit:SettingsCard>
+                </StackPanel>
+
+                <StackPanel x:Name="AudioPanel" Spacing="8" Visibility="Collapsed">
+                    <Border CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" BorderBrush="{ThemeResource BorderBrush}"
+                        BorderThickness="1" Padding="16">
+                        <StackPanel Spacing="14">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsExpander_2.Header')}"
+                                    FontSize="20" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsExpander_2.Description')}"
+                                    Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="120" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="72" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="48" />
+                                    <RowDefinition Height="48" />
+                                    <RowDefinition Height="48" />
+                                    <RowDefinition Height="48" />
+                                    <RowDefinition Height="48" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_6.Header')}"
+                                    VerticalAlignment="Center" />
+                                <ComboBox Grid.Row="0" Grid.Column="1" x:Name="EqPresetComboBox" MinWidth="220"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center" SelectedIndex="0"
+                                    SelectionChanged="EqPresetComboBox_SelectionChanged">
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_4" Tag="Flat" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_5" Tag="Pop" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_6" Tag="Rock" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_7" Tag="Jazz" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_8" Tag="Bass" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_9" Tag="Custom" />
+                                </ComboBox>
+
+                                <TextBlock Grid.Row="1" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_7.Header')}"
+                                    VerticalAlignment="Center" />
+                                <Slider Grid.Row="1" Grid.Column="1" x:Name="EqBand0Slider" Minimum="-12" Maximum="12"
+                                    Value="0" StepFrequency="1" VerticalAlignment="Center" ValueChanged="EqBand_ValueChanged" />
+                                <TextBlock Grid.Row="1" Grid.Column="2" x:Uid="SettingsPage_TextBlock_5" x:Name="EqBand0Text"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Row="2" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_8.Header')}"
+                                    VerticalAlignment="Center" />
+                                <Slider Grid.Row="2" Grid.Column="1" x:Name="EqBand1Slider" Minimum="-12" Maximum="12"
+                                    Value="0" StepFrequency="1" VerticalAlignment="Center" ValueChanged="EqBand_ValueChanged" />
+                                <TextBlock Grid.Row="2" Grid.Column="2" x:Uid="SettingsPage_TextBlock_6" x:Name="EqBand1Text"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Row="3" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_9.Header')}"
+                                    VerticalAlignment="Center" />
+                                <Slider Grid.Row="3" Grid.Column="1" x:Name="EqBand2Slider" Minimum="-12" Maximum="12"
+                                    Value="0" StepFrequency="1" VerticalAlignment="Center" ValueChanged="EqBand_ValueChanged" />
+                                <TextBlock Grid.Row="3" Grid.Column="2" x:Uid="SettingsPage_TextBlock_7" x:Name="EqBand2Text"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Row="4" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_10.Header')}"
+                                    VerticalAlignment="Center" />
+                                <Slider Grid.Row="4" Grid.Column="1" x:Name="EqBand3Slider" Minimum="-12" Maximum="12"
+                                    Value="0" StepFrequency="1" VerticalAlignment="Center" ValueChanged="EqBand_ValueChanged" />
+                                <TextBlock Grid.Row="4" Grid.Column="2" x:Uid="SettingsPage_TextBlock_8" x:Name="EqBand3Text"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Row="5" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_11.Header')}"
+                                    VerticalAlignment="Center" />
+                                <Slider Grid.Row="5" Grid.Column="1" x:Name="EqBand4Slider" Minimum="-12" Maximum="12"
+                                    Value="0" StepFrequency="1" VerticalAlignment="Center" ValueChanged="EqBand_ValueChanged" />
+                                <TextBlock Grid.Row="5" Grid.Column="2" x:Uid="SettingsPage_TextBlock_9" x:Name="EqBand4Text"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" />
+
+                                <TextBlock Grid.Row="6" Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_12.Header')}"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="6"
+                                    VerticalAlignment="Center">
+                                    <Button x:Uid="SettingsPage_Button_9" Tag="261.63" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_10" Tag="293.66" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_11" Tag="329.63" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_12" Tag="349.23" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_13" Tag="392.00" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_14" Tag="440.00" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_15" Tag="493.88" Padding="14,8" Click="SynthNote_Click" />
+                                    <Button x:Uid="SettingsPage_Button_16" Tag="523.25" Padding="14,8" Click="SynthNote_Click" />
+                                </StackPanel>
+                                <Button Grid.Row="7" Grid.Column="1" x:Uid="SettingsPage_Button_17"
+                                    Padding="16,7" HorizontalAlignment="Left" Click="SynthPreview_Click" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel x:Name="LyricsEffectsPanel" Spacing="8" Visibility="Collapsed">
+                    <Button x:Uid="SettingsPage_Button_18" Padding="16,7" HorizontalAlignment="Left" Click="ResetLyricsStyle_Click" />
+
+                    <toolkit:SettingsExpander Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsExpander_3"
+                        IsExpanded="False">
+                        <toolkit:SettingsExpander.Items>
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_13"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <ComboBox
+                                    x:Name="LyricsFontComboBox"
+                                    MinWidth="220"
+                                    SelectedIndex="0"
+                                    SelectionChanged="LyricsEffectComboBox_SelectionChanged">
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_10" Tag="Microsoft YaHei UI" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_11" Tag="Segoe UI" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_12" Tag="Arial" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_13" Tag="DengXian" />
+                                </ComboBox>
+                            </toolkit:SettingsCard>
+
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_14"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <Slider
+                                    x:Name="LyricsFontSizeSlider"
+                                    Minimum="16"
+                                    Maximum="56"
+                                    Value="24"
+                                    StepFrequency="1"
+                                    ValueChanged="LyricsFontSizeSlider_ValueChanged" />
+                            </toolkit:SettingsCard>
+
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_15"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <Slider
+                                    x:Name="LyricsFontWeightSlider"
+                                    Minimum="100"
+                                    Maximum="900"
+                                    Value="600"
+                                    StepFrequency="100"
+                                    ValueChanged="LyricsNumericSetting_ValueChanged" />
+                            </toolkit:SettingsCard>
+
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_16"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <ToggleSwitch Foreground="{ThemeResource PrimaryTextBrush}" x:Name="LyricsCurrentLineScaleToggle"
+                                    IsOn="True"
+                                    Toggled="LyricsToggle_Toggled" />
+                            </toolkit:SettingsCard>
+
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_17"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <StackPanel Spacing="10">
+                                    <TextBlock x:Uid="SettingsPage_TextBlock_10"
+                                        x:Name="RecentLyricsColorHeading"
+                                        FontSize="12"
+                                        Foreground="{ThemeResource SecondaryTextBrush}"
+                                        Visibility="Collapsed" />
+                                    <ItemsRepeater
+                                        x:Name="RecentLyricsColorRepeater"
+                                        ItemsSource="{x:Bind RecentLyricsColorSwatches, Mode=OneWay}"
+                                        Visibility="Collapsed">
+                                        <ItemsRepeater.Layout>
+                                            <UniformGridLayout MinItemWidth="40" MinItemHeight="40" MinColumnSpacing="4" MinRowSpacing="4" />
+                                        </ItemsRepeater.Layout>
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button
+                                                    Width="36"
+                                                    Height="36"
+                                                    Padding="0"
+                                                    Background="{Binding Brush}"
+                                                    BorderThickness="0"
+                                                    CornerRadius="6"
+                                                    Click="LyricsColorSwatch_Click"
+                                                    AutomationProperties.Name="{Binding Hex}"
+                                                    ToolTipService.ToolTip="{Binding Hex}">
+                                                    <FontIcon
+                                                        FontFamily="Segoe Fluent Icons"
+                                                        Glyph="{Binding CheckGlyph}"
+                                                        FontSize="16"
+                                                        Foreground="{Binding CheckBrush}" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+
+                                    <TextBlock x:Uid="SettingsPage_TextBlock_11" FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" />
+                                    <ItemsRepeater x:Name="LyricsColorRepeater" ItemsSource="{x:Bind LyricsColorSwatches, Mode=OneWay}">
+                                        <ItemsRepeater.Layout>
+                                            <UniformGridLayout MinItemWidth="40" MinItemHeight="40" MinColumnSpacing="4" MinRowSpacing="4" />
+                                        </ItemsRepeater.Layout>
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button
+                                                    Width="36"
+                                                    Height="36"
+                                                    Padding="0"
+                                                    Background="{Binding Brush}"
+                                                    BorderThickness="0"
+                                                    CornerRadius="6"
+                                                    Click="LyricsColorSwatch_Click"
+                                                    AutomationProperties.Name="{Binding Hex}"
+                                                    ToolTipService.ToolTip="{Binding Hex}">
+                                                    <FontIcon
+                                                        FontFamily="Segoe Fluent Icons"
+                                                        Glyph="{Binding CheckGlyph}"
+                                                        FontSize="16"
+                                                        Foreground="{Binding CheckBrush}" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                </StackPanel>
+                            </toolkit:SettingsCard>
+
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_18"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <ComboBox
+                                    x:Name="LyricsAlignmentComboBox"
+                                    MinWidth="220"
+                                    SelectedIndex="0"
+                                    SelectionChanged="LyricsEffectComboBox_SelectionChanged">
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_14" Tag="Left" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_15" Tag="Center" />
+                                    <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_16" Tag="Right" />
+                                </ComboBox>
+                            </toolkit:SettingsCard>
+
+                            <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_19"
+                                ContentAlignment="Vertical"
+                                HorizontalContentAlignment="Stretch">
+                                <Slider
+                                    x:Name="LyricsLineSpacingSlider"
+                                    Minimum="0"
+                                    Maximum="48"
+                                    Value="20"
+                                    StepFrequency="1"
+                                    ValueChanged="LyricsLineSpacingSlider_ValueChanged" />
+                            </toolkit:SettingsCard>
+                        </toolkit:SettingsExpander.Items>
+                    </toolkit:SettingsExpander>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_20"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ToggleSwitch Foreground="{ThemeResource PrimaryTextBrush}" x:Name="LyricsKaraokeToggle"
+                            IsOn="True"
+                            Toggled="LyricsToggle_Toggled" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_21"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ToggleSwitch Foreground="{ThemeResource PrimaryTextBrush}" x:Name="LyricsDimSurroundingToggle"
+                            IsOn="True"
+                            Toggled="LyricsToggle_Toggled" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_22"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ToggleSwitch Foreground="{ThemeResource PrimaryTextBrush}" x:Name="LyricsShowTranslationToggle"
+                            IsOn="True"
+                            Toggled="LyricsToggle_Toggled" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_23"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ToggleSwitch Foreground="{ThemeResource PrimaryTextBrush}" x:Name="LyricsShowTranslationLabelToggle"
+                            IsOn="False"
+                            Toggled="LyricsToggle_Toggled" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_24"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <Slider
+                            x:Name="LyricsHorizontalOffsetSlider"
+                            Minimum="0"
+                            Maximum="200"
+                            Value="10"
+                            StepFrequency="1"
+                            ValueChanged="LyricsNumericSetting_ValueChanged" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_25"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <Slider
+                            x:Name="LyricsActiveLinePositionSlider"
+                            Minimum="0.1"
+                            Maximum="0.9"
+                            Value="0.25"
+                            StepFrequency="0.05"
+                            ValueChanged="LyricsNumericSetting_ValueChanged" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_26"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <Slider
+                            x:Name="LyricsOffsetSlider"
+                            Minimum="-5000"
+                            Maximum="5000"
+                            Value="0"
+                            StepFrequency="100"
+                            ValueChanged="LyricsNumericSetting_ValueChanged" />
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_27"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ComboBox
+                            x:Name="LyricsTransitionComboBox"
+                            MinWidth="220"
+                            SelectedIndex="0"
+                            SelectionChanged="LyricsEffectComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_17" Tag="Fade" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_18" Tag="Slide" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_19" Tag="Scale" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_20" Tag="None" />
+                        </ComboBox>
+                    </toolkit:SettingsCard>
+
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_28"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <ComboBox
+                            x:Name="LyricsBackgroundComboBox"
+                            MinWidth="220"
+                            SelectedIndex="0"
+                            SelectionChanged="LyricsEffectComboBox_SelectionChanged">
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_21" Tag="Cover" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_22" Tag="Gradient" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_23" Tag="Solid" />
+                            <ComboBoxItem x:Uid="SettingsPage_ComboBoxItem_24" Tag="Animated" />
+                        </ComboBox>
+                    </toolkit:SettingsCard>
+                </StackPanel>
+
+                <StackPanel x:Name="AboutPanel" Spacing="8" Visibility="Collapsed">
+                    <toolkit:SettingsCard CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}" Foreground="{ThemeResource PrimaryTextBrush}" x:Uid="SettingsPage_SettingsCard_29"
+                        ContentAlignment="Vertical"
+                        HorizontalContentAlignment="Stretch">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Uid="AboutVersion"
+                                FontSize="12"
+                                Foreground="{ThemeResource MutedTextBrush}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </toolkit:SettingsCard>
+
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsExpander_4.Header')}"
+                            FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsExpander_4.Description')}"
+                            Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                        <Border CornerRadius="10" Background="{ThemeResource CardBackgroundBrush}"
+                            BorderBrush="{ThemeResource BorderBrush}" BorderThickness="1" Padding="16">
+                            <StackPanel Spacing="14">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_30.Header')}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_30.Description')}"
+                                        Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_31.Header')}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_31.Description')}"
+                                        Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_32.Header')}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('SettingsPage_SettingsCard_32.Description')}"
+                                        Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

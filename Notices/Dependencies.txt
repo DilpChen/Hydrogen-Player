@@ -1,0 +1,30 @@
+CommunityToolkit.Common/8.2.1   Microsoft   MIT   https://www.nuget.org/packages/CommunityToolkit.Common/8.2.1
+CommunityToolkit.WinUI.Controls.Segmented/8.3.261208   Microsoft.Toolkit   MIT   https://www.nuget.org/packages/CommunityToolkit.WinUI.Controls.Segmented/8.3.261208
+CommunityToolkit.WinUI.Controls.SettingsControls/8.3.261208   Microsoft.Toolkit   MIT   https://www.nuget.org/packages/CommunityToolkit.WinUI.Controls.SettingsControls/8.3.261208
+CommunityToolkit.WinUI.Extensions/8.3.261208   Microsoft.Toolkit   MIT   https://www.nuget.org/packages/CommunityToolkit.WinUI.Extensions/8.3.261208
+CommunityToolkit.WinUI.Helpers/8.3.261208   Microsoft.Toolkit   MIT   https://www.nuget.org/packages/CommunityToolkit.WinUI.Helpers/8.3.261208
+CommunityToolkit.WinUI.Triggers/8.3.261208   Microsoft.Toolkit   MIT   https://www.nuget.org/packages/CommunityToolkit.WinUI.Triggers/8.3.261208
+H.GeneratedIcons.System.Drawing/2.4.1   havendv   MIT   https://www.nuget.org/packages/H.GeneratedIcons.System.Drawing/2.4.1
+H.NotifyIcon/2.4.1   havendv   MIT   https://www.nuget.org/packages/H.NotifyIcon/2.4.1
+H.NotifyIcon.WinUI/2.4.1   havendv   MIT   https://www.nuget.org/packages/H.NotifyIcon.WinUI/2.4.1
+Microsoft.Web.WebView2/1.0.3719.77   Microsoft   LICENSE.txt   https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3719.77
+Microsoft.Win32.SystemEvents/10.0.0   Microsoft   MIT   https://www.nuget.org/packages/Microsoft.Win32.SystemEvents/10.0.0
+Microsoft.Windows.AI.MachineLearning/2.5.103   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.Windows.AI.MachineLearning/2.5.103
+Microsoft.Windows.SDK.BuildTools/10.0.26100.4654   Microsoft      https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools/10.0.26100.4654
+Microsoft.Windows.SDK.BuildTools.MSIX/1.7.251221100   Microsoft   sdk_license.txt   https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools.MSIX/1.7.251221100
+Microsoft.WindowsAppSDK/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2
+Microsoft.WindowsAppSDK.AI/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.AI/2.7.2
+Microsoft.WindowsAppSDK.Base/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Base/2.7.2
+Microsoft.WindowsAppSDK.DWrite/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.DWrite/2.7.2
+Microsoft.WindowsAppSDK.Foundation/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Foundation/2.7.2
+Microsoft.WindowsAppSDK.InteractiveExperiences/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.InteractiveExperiences/2.7.2
+Microsoft.WindowsAppSDK.ML/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.ML/2.7.2
+Microsoft.WindowsAppSDK.Runtime/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Runtime/2.7.2
+Microsoft.WindowsAppSDK.Search/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Search/2.7.2
+Microsoft.WindowsAppSDK.Widgets/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.Widgets/2.7.2
+Microsoft.WindowsAppSDK.WinUI/2.7.2   Microsoft   license.txt   https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI/2.7.2
+System.Drawing.Common/10.0.0   Microsoft   MIT   https://www.nuget.org/packages/System.Drawing.Common/10.0.0
+System.Numerics.Tensors/9.0.0   Microsoft   MIT   https://www.nuget.org/packages/System.Numerics.Tensors/9.0.0
+Microsoft.NETCore.App.Runtime.win-x64/10.0.8   Microsoft   MIT   https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.8
+
+Portable runtime servicing version: Microsoft.NETCore.App.Runtime.win-x64/10.0.16 (build target 10.0.8).

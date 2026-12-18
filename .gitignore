@@ -1,0 +1,36 @@
+# Generated portable distribution and personal data
+/Portable/
+
+# Source build, package, publish, and local data outputs
+/Source/.packages/
+/Source/.publish-staging-*/
+/Source/Portable/
+/Source/Data/
+/Source/**/bin/
+/Source/**/obj/
+/Source/.vs/
+/Source/HydrogenPlayer_NET10_Publish/
+/Source/artifacts/
+/Source/publish/
+/Source/TestResults/
+/Source/coverage/
+
+# Diagnostic and crash-analysis artifacts
+/.wer-*
+/.smoke-*/
+/.checkbox-crop.png
+/.artist-shot.png
+/.pri-dump.xml
+
+# OS and editor files
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+*.log
+*.trx
+*.coverage
+*.coveragexml
+.DS_Store
+Thumbs.db

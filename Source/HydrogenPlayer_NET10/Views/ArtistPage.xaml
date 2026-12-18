@@ -1,0 +1,151 @@
+<Page
+    x:Class="HydrogenPlayer.Views.ArtistPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    xmlns:controls="using:HydrogenPlayer.Controls"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+    <Grid Margin="36,24,36,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Button
+            Width="48"
+            Height="48"
+            Margin="0,0,0,12"
+            Padding="0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Background="Transparent"
+            BorderThickness="0"
+            AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_ArtistPage_BackButton_AutomationName')}"
+            Click="Back_Click">
+            <Grid Width="48" Height="48" Background="Transparent"
+                PointerMoved="BackButton_PointerMoved"
+                PointerExited="BackButton_PointerExited"
+                PointerPressed="BackButton_PointerPressed"
+                PointerReleased="BackButton_PointerReleased">
+                <Border
+                    x:Name="BackButtonSurface"
+                    CornerRadius="6"
+                    Background="{ThemeResource SubtleBackgroundBrush}"
+                    BorderBrush="{ThemeResource BorderBrush}"
+                    BorderThickness="1"
+                    IsHitTestVisible="False" />
+                <Border
+                    x:Name="BackButtonHover"
+                    CornerRadius="5"
+                    Background="{ThemeResource PrimaryTextBrush}"
+                    Opacity="0"
+                    IsHitTestVisible="False" />
+                <SymbolIcon Symbol="Back" Foreground="{ThemeResource PrimaryTextBrush}" IsHitTestVisible="False" />
+            </Grid>
+        </Button>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border
+                Width="160"
+                Height="160"
+                CornerRadius="80"
+                Background="{ThemeResource SubtleBackgroundBrush}"
+                ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_ArtistPage_ArtistImage_ToolTip')}">
+                <Border.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuFlyoutItem Text="{x:Bind helpers:Loc.Get('Xaml_ArtistPage_ChangeArtistImageMenuItem_Text')}" Click="ChangeArtistImage_Click" />
+                    </MenuFlyout>
+                </Border.ContextFlyout>
+                <Grid>
+                    <Image
+                        x:Name="ArtistImage"
+                        Stretch="UniformToFill" />
+                </Grid>
+            </Border>
+            <StackPanel
+                Grid.Column="1"
+                Margin="28,0,0,0"
+                VerticalAlignment="Center"
+                Spacing="14">
+                <TextBlock
+                    x:Name="ArtistNameText"
+                    FontSize="36"
+                    FontWeight="SemiBold"
+                    TextTrimming="CharacterEllipsis" />
+                <StackPanel Orientation="Horizontal" Spacing="28">
+                    <TextBlock x:Name="SongCountText" FontSize="14" Foreground="{ThemeResource SecondaryTextBrush}" />
+                    <TextBlock x:Name="AlbumCountText" FontSize="14" Foreground="{ThemeResource SecondaryTextBrush}" />
+                </StackPanel>
+                <Button
+                    x:Uid="ArtistPage_Play"
+                    Padding="18,8"
+                    HorizontalAlignment="Left"
+                    Click="PlayAll_Click" />
+            </StackPanel>
+        </Grid>
+
+        <toolkit:Segmented
+            x:Name="ArtistTabs"
+            Grid.Row="2"
+            Margin="0,24,0,0"
+            SelectedIndex="0"
+            SelectionChanged="ArtistTabs_SelectionChanged">
+            <toolkit:SegmentedItem x:Uid="ArtistPage_Songs" />
+            <toolkit:SegmentedItem x:Uid="ArtistPage_Albums" />
+        </toolkit:Segmented>
+
+        <controls:TrackListControl
+            x:Name="TrackList"
+            Grid.Row="3"
+            Margin="0,16,0,0"
+            TrackActivated="TrackList_TrackActivated" />
+
+        <GridView
+            x:Name="AlbumsGrid"
+            Grid.Row="3"
+            Margin="0,16,0,0"
+            IsItemClickEnabled="True"
+            ItemClick="AlbumsGrid_ItemClick"
+            SelectionMode="None"
+            HorizontalContentAlignment="Left"
+            VerticalContentAlignment="Top"
+            Visibility="Collapsed">
+            <GridView.ItemContainerStyle>
+                <Style TargetType="GridViewItem">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,16,16" />
+                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                </Style>
+            </GridView.ItemContainerStyle>
+            <GridView.ItemTemplate>
+                <DataTemplate>
+                    <Border Width="180" Height="210" Padding="10" Background="{ThemeResource CardBackgroundBrush}" CornerRadius="8">
+                        <StackPanel Spacing="10">
+                            <Border Width="160" Height="160" CornerRadius="6" Background="{ThemeResource SubtleBackgroundBrush}">
+                                <Grid>
+                                    <FontIcon
+                                        FontFamily="Segoe Fluent Icons"
+                                        Glyph="&#xE8D6;"
+                                        FontSize="48"
+                                        Foreground="{ThemeResource SecondaryTextBrush}" />
+                                    <Image Source="{Binding CoverPath, Converter={StaticResource AlbumArtConverter}}" Stretch="UniformToFill" />
+                                </Grid>
+                            </Border>
+                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding TrackCountText}" FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+    </Grid>
+</Page>

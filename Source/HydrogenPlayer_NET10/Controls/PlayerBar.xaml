@@ -1,0 +1,355 @@
+<UserControl
+    x:Class="HydrogenPlayer.Controls.PlayerBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    Loaded="PlayerBar_Loaded"
+    Unloaded="PlayerBar_Unloaded"
+    SizeChanged="PlayerBar_SizeChanged">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="16" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid
+            x:Name="SeekTrack"
+            Grid.Row="0"
+            Height="16"
+            Background="Transparent"
+            IsTabStop="True"
+            AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_SeekTrack_AutomationName')}"
+            ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_SeekTrack_ToolTip')}"
+            ToolTipService.Placement="Bottom"
+            PointerEntered="SeekTrack_PointerEntered"
+            PointerExited="SeekTrack_PointerExited"
+            PointerMoved="SeekTrack_PointerMoved"
+            PointerPressed="SeekTrack_PointerPressed"
+            PointerReleased="SeekTrack_PointerReleased"
+            PointerCaptureLost="SeekTrack_PointerCaptureLost"
+            KeyDown="SeekTrack_KeyDown">
+            <Border
+                Height="4"
+                VerticalAlignment="Center"
+                Background="{ThemeResource SubtleBackgroundBrush}"
+                CornerRadius="2"
+                IsHitTestVisible="False" />
+            <Border
+                x:Name="SeekFill"
+                Height="4"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Background="{ThemeResource AccentBlueBrush}"
+                CornerRadius="2"
+                IsHitTestVisible="False" />
+            <Border
+                x:Name="SeekThumb"
+                Width="12"
+                Height="12"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Background="{ThemeResource AccentBlueBrush}"
+                CornerRadius="6"
+                Visibility="Collapsed"
+                IsHitTestVisible="False" />
+        </Grid>
+        <Grid Grid.Row="1" Margin="16,0,16,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel
+                x:Name="TrackInfoPanel"
+                Orientation="Horizontal"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Spacing="10">
+                <Button
+                    x:Name="TrackInfoButton"
+                    Padding="0"
+                    HorizontalContentAlignment="Left"
+                    VerticalAlignment="Center"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_TrackInfoButton_ToolTip')}"
+                    Click="TrackInfoButton_Click">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="10">
+                        <Border
+                            Width="48"
+                            Height="48"
+                            CornerRadius="6"
+                            Background="{ThemeResource SubtleBackgroundBrush}">
+                            <Grid>
+                                <FontIcon
+                                    FontFamily="Segoe Fluent Icons"
+                                    Glyph="&#xE8D6;"
+                                    FontSize="22"
+                                    Foreground="{ThemeResource SecondaryTextBrush}" />
+                                <Image
+                                    x:Name="TrackArtImage"
+                                    Stretch="UniformToFill"
+                                    Visibility="Collapsed" />
+                            </Grid>
+                        </Border>
+                        <StackPanel x:Name="TrackMetaPanel" MaxWidth="230" VerticalAlignment="Center">
+                            <TextBlock x:Uid="PlayerBar_TextBlock_1"
+                                x:Name="TrackTitleText"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Foreground="{ThemeResource PrimaryTextBrush}"
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Uid="PlayerBar_TextBlock_2"
+                                x:Name="TrackArtistText"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </StackPanel>
+                </Button>
+                <Button
+                    x:Name="FavoriteButton"
+                    Width="36"
+                    Height="36"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_FavoriteButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_FavoriteButton_AutomationName')}"
+                    Click="FavoriteButton_Click">
+                    <FontIcon
+                        x:Name="FavoriteIcon"
+                        FontFamily="Segoe Fluent Icons"
+                        Glyph="&#xE734;"
+                        FontSize="16"
+                        Foreground="{ThemeResource PrimaryTextBrush}" />
+                </Button>
+            </StackPanel>
+
+            <StackPanel
+                Grid.Column="1"
+                Orientation="Horizontal"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="4">
+                <Button
+                    x:Name="ShuffleButton"
+                    Width="38"
+                    Height="38"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_ShuffleButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_ShuffleButton_AutomationName')}"
+                    Click="ShuffleButton_Click">
+                    <SymbolIcon Symbol="Shuffle" Foreground="{ThemeResource PrimaryTextBrush}" />
+                </Button>
+                <Button
+                    Width="38"
+                    Height="38"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_PreviousButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_PreviousButton_AutomationName')}"
+                    x:Name="PreviousButton" Click="PreviousButton_Click">
+                    <SymbolIcon Symbol="Previous" Foreground="{ThemeResource PrimaryTextBrush}" />
+                </Button>
+                <Button
+                    x:Name="PlayButton"
+                    Width="46"
+                    Height="46"
+                    Margin="4,0"
+                    Padding="0"
+                    Background="{ThemeResource AccentBlueBrush}"
+                    BorderThickness="0"
+                    CornerRadius="23"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_PlayButton_ToolTip')}"
+                    Click="PlayButton_Click">
+                    <FontIcon
+                        x:Name="PlayIcon"
+                        FontFamily="Segoe Fluent Icons"
+                        Glyph="&#xE768;"
+                        FontSize="18"
+                        Foreground="White" />
+                </Button>
+                <Button
+                    Width="38"
+                    Height="38"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_NextButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_NextButton_AutomationName')}"
+                    x:Name="NextButton" Click="NextButton_Click">
+                    <SymbolIcon Symbol="Next" Foreground="{ThemeResource PrimaryTextBrush}" />
+                </Button>
+                <Button
+                    x:Name="RepeatButton"
+                    Width="38"
+                    Height="38"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_RepeatButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_RepeatButton_AutomationName')}"
+                    Click="RepeatButton_Click">
+                    <SymbolIcon x:Name="RepeatIcon" Symbol="RepeatAll" Foreground="{ThemeResource PrimaryTextBrush}" />
+                </Button>
+            </StackPanel>
+
+            <StackPanel
+                x:Name="VolumePanel"
+                Grid.Column="2"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Spacing="4">
+                <StackPanel x:Name="TimePanel" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock
+                        x:Name="ElapsedText"
+                        Text="0:00"
+                        FontSize="11"
+                        Foreground="{ThemeResource SecondaryTextBrush}"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        Text=" / "
+                        FontSize="11"
+                        Foreground="{ThemeResource SecondaryTextBrush}"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        x:Name="DurationText"
+                        Text="0:00"
+                        FontSize="11"
+                        Foreground="{ThemeResource SecondaryTextBrush}"
+                        VerticalAlignment="Center" />
+                </StackPanel>
+                <Button
+                    x:Name="VolumeButton"
+                    Width="36"
+                    Height="36"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_VolumeButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_VolumeButton_AutomationName')}">
+                    <FontIcon
+                        x:Name="VolumeIcon"
+                        FontFamily="Segoe Fluent Icons"
+                        Glyph="&#xE995;"
+                        FontSize="16"
+                        Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <Button.Flyout>
+                        <Flyout x:Name="VolumeFlyout" Placement="Top">
+                            <Flyout.FlyoutPresenterStyle>
+                                <Style TargetType="FlyoutPresenter">
+                                    <Setter Property="Padding" Value="8" />
+                                    <Setter Property="CornerRadius" Value="10" />
+                                    <Setter Property="MinWidth" Value="240" />
+                                    <Setter Property="MaxWidth" Value="240" />
+                                    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+                                    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+                                </Style>
+                            </Flyout.FlyoutPresenterStyle>
+                            <StackPanel Width="216" Height="40" Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Name="VolumeMuteButton"
+                                    Width="28"
+                                    Height="28"
+                                    Padding="0"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_VolumeMuteButton_AutomationName')}"
+                                    Click="MuteButton_Click">
+                                    <FontIcon
+                                        x:Name="VolumeMuteIcon"
+                                        FontFamily="Segoe Fluent Icons"
+                                        Glyph="&#xE995;"
+                                        FontSize="14"
+                                        Foreground="{ThemeResource PrimaryTextBrush}" />
+                                </Button>
+                                <Slider
+                                    x:Name="VolumeSlider"
+                                    Width="140"
+                                    Height="32"
+                                    Padding="0"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Minimum="0"
+                                    Maximum="1"
+                                    Value="0.7"
+                                    StepFrequency="0.01"
+                                    IsThumbToolTipEnabled="False"
+                                    Foreground="{ThemeResource AccentBlueBrush}"
+                                    ValueChanged="VolumeSlider_ValueChanged" />
+                                <TextBlock
+                                    x:Name="VolumeText"
+                                    Width="40"
+                                    FontSize="13"
+                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                    VerticalAlignment="Center"
+                                    Text="70%" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+                <Button
+                    x:Name="TimerButton"
+                    Width="36"
+                    Height="36"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Code_MainWindow_ListeningToolsToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_MainWindow_ListeningTools_AutomationName')}"
+                    Click="TimerButton_Click">
+                    <FontIcon
+                        FontFamily="Segoe Fluent Icons"
+                        Glyph="&#xE916;"
+                        FontSize="16"
+                        Foreground="{ThemeResource PrimaryTextBrush}" />
+                </Button>
+                <Button
+                    x:Name="QueueButton"
+                    Width="36"
+                    Height="36"
+                    Padding="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    HorizontalAlignment="Right"
+                    ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_QueueButton_ToolTip')}"
+                    AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_QueueButton_AutomationName')}">
+                    <FontIcon
+                        FontFamily="Segoe Fluent Icons"
+                        Glyph="&#xE8FD;"
+                        FontSize="16"
+                        Foreground="{ThemeResource PrimaryTextBrush}" />
+                    <Button.Flyout>
+                        <Flyout x:Name="QueueFlyout" Opening="QueueFlyout_Opening">
+                            <ListView
+                                x:Name="QueueList"
+                                MaxHeight="320"
+                                MinWidth="280"
+                                IsItemClickEnabled="True"
+                                ItemClick="QueueList_ItemClick">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,4" Spacing="2">
+                                            <TextBlock Text="{Binding Title}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                Text="{Binding Artist}"
+                                                FontSize="11"
+                                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                                TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

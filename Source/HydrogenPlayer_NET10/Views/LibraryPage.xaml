@@ -1,0 +1,437 @@
+<Page
+    x:Class="HydrogenPlayer.Views.LibraryPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    xmlns:controls="using:HydrogenPlayer.Controls"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    NavigationCacheMode="Required"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded"
+    SizeChanged="Page_SizeChanged">
+    <Grid x:Name="LibraryRoot" Margin="36,24,36,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock
+                x:Uid="PageLibrary"
+                FontSize="30"
+                FontWeight="SemiBold"
+                VerticalAlignment="Center" />
+            <CommandBar
+                x:Name="LibraryCommandBar"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                DefaultLabelPosition="Right">
+                <AppBarButton Icon="Add" Label="{x:Bind helpers:Loc.Get('Xaml_LibraryPage_AddFilesButton_Label')}" Click="AddFiles_Click" />
+                <AppBarButton Icon="Folder" Label="{x:Bind helpers:Loc.Get('Xaml_LibraryPage_AddFolderButton_Label')}" Click="AddFolder_Click" />
+                <AppBarButton Icon="Refresh" Label="{x:Bind helpers:Loc.Get('Xaml_LibraryPage_RefreshButton_Label')}" Click="Refresh_Click" />
+            </CommandBar>
+            <controls:ViewModeSelector
+                x:Name="ViewSelector"
+                Grid.Column="2"
+                Margin="12,0,0,0"
+                VerticalAlignment="Center"
+                SelectionChanged="ViewMode_SelectionChanged" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <toolkit:Segmented
+                x:Name="LibrarySegmented"
+                SelectedIndex="0"
+                VerticalAlignment="Center"
+                SelectionChanged="LibrarySegmented_SelectionChanged">
+                <toolkit:SegmentedItem x:Uid="LibraryPage_SegmentedItem_1" />
+                <toolkit:SegmentedItem x:Uid="LibraryPage_SegmentedItem_2" />
+                <toolkit:SegmentedItem x:Uid="LibraryPage_SegmentedItem_3" />
+            </toolkit:Segmented>
+            <StackPanel
+                x:Name="FilterSummaryPanel"
+                Grid.Column="2"
+                Orientation="Horizontal"
+                Spacing="10"
+                VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <TextBlock x:Uid="LibraryPage_TextBlock_2"
+                        x:Name="SortLabel"
+                        FontSize="12"
+                        Foreground="{ThemeResource SecondaryTextBrush}"
+                        VerticalAlignment="Center" />
+                    <ComboBox
+                        x:Name="SortComboBox"
+                        MinWidth="132"
+                        SelectedIndex="0"
+                        SelectionChanged="Sort_SelectionChanged">
+                        <ComboBoxItem x:Uid="LibraryPage_ComboBoxItem_1" Tag="date" />
+                        <ComboBoxItem x:Uid="LibraryPage_ComboBoxItem_2" Tag="alpha" />
+                        <ComboBoxItem x:Uid="LibraryPage_ComboBoxItem_3" Tag="title" />
+                        <ComboBoxItem x:Uid="LibraryPage_ComboBoxItem_4" Tag="artist" />
+                        <ComboBoxItem x:Uid="LibraryPage_ComboBoxItem_5" Tag="album" />
+                        <ComboBoxItem x:Uid="LibraryPage_ComboBoxItem_6" Tag="duration" />
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,10,0,10">
+            <TextBlock x:Uid="LibraryPage_TextBlock_1"
+                x:Name="SummaryText"
+                FontSize="12"
+                Foreground="{ThemeResource SecondaryTextBrush}"
+                VerticalAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="3">
+            <controls:TrackListControl
+                x:Name="TrackList"
+                TrackActivated="TrackList_TrackActivated" />
+
+            <controls:TrackGalleryControl
+                x:Name="TrackGallery"
+                TrackActivated="TrackList_TrackActivated"
+                Visibility="Collapsed" />
+
+            <ListView
+                x:Name="ArtistsView"
+                Visibility="Collapsed"
+                IsItemClickEnabled="True"
+                ItemClick="ArtistsView_ItemClick"
+                RightTapped="ArtistsView_RightTapped"
+                SelectionMode="None"
+                HorizontalContentAlignment="Stretch"
+                Padding="0,4,0,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Height="56" Padding="8,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="48" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border
+                                Width="40"
+                                Height="40"
+                                CornerRadius="20"
+                                Background="{ThemeResource SubtleBackgroundBrush}">
+                                <Grid>
+                                    <Image
+                                        Source="{Binding ImagePath, Converter={StaticResource AlbumArtConverter}}"
+                                        Stretch="UniformToFill" />
+                                </Grid>
+                            </Border>
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="12,0,0,0"
+                                Text="{Binding Name}"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                VerticalAlignment="Center"
+                                TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Text="{Binding CountText}"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <ListView
+                x:Name="AlbumsView"
+                Visibility="Collapsed"
+                IsItemClickEnabled="True"
+                ItemClick="AlbumsView_ItemClick"
+                SelectionMode="None"
+                HorizontalContentAlignment="Stretch"
+                Padding="0,4,0,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Height="60" Padding="8,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="48" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Border
+                                Width="44"
+                                Height="44"
+                                CornerRadius="4"
+                                Background="{ThemeResource AccentBlueBrush}">
+                                <Grid>
+                                    <FontIcon
+                                        FontFamily="Segoe Fluent Icons"
+                                        Glyph="&#xE8D6;"
+                                        FontSize="20"
+                                        Foreground="{ThemeResource AccentOnColorBrush}" />
+                                    <Image
+                                        Source="{Binding AlbumArtPath, Converter={StaticResource AlbumArtConverter}}"
+                                        Stretch="UniformToFill" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Spacing="2">
+                                <TextBlock
+                                    Text="{Binding Name}"
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    Text="{Binding Artist}"
+                                    FontSize="12"
+                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                            <TextBlock
+                                Grid.Column="2"
+                                Text="{Binding CountText}"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <GridView
+                x:Name="ArtistsGallery"
+                Visibility="Collapsed"
+                IsItemClickEnabled="True"
+                ItemClick="ArtistsView_ItemClick"
+                RightTapped="ArtistsGallery_RightTapped"
+                SelectionMode="None"
+                HorizontalContentAlignment="Left"
+                Padding="0,4,0,0">
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                        <Setter Property="VerticalContentAlignment" Value="Top" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="GridViewItem">
+                                    <ContentPresenter
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </GridView.ItemContainerStyle>
+                <GridView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Width="150"
+                            Height="176"
+                            Margin="0,0,16,16"
+                            Background="{ThemeResource CardBackgroundBrush}"
+                            BorderBrush="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            RenderTransformOrigin="0.5,0.5"
+                            PointerEntered="GalleryCard_PointerEntered"
+                            PointerMoved="GalleryCard_PointerEntered"
+                            PointerExited="GalleryCard_PointerExited">
+                            <Border.RenderTransform>
+                                <CompositeTransform />
+                            </Border.RenderTransform>
+                            <Grid>
+                                <Border
+                                    Tag="GalleryCardHoverOverlay"
+                                    Background="{ThemeResource GalleryCardHoverOverlayBrush}"
+                                    BorderBrush="{ThemeResource GalleryCardHoverBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Opacity="0"
+                                    IsHitTestVisible="False" />
+                                <Grid Padding="16">
+                                    <StackPanel Spacing="12">
+                                        <Border
+                                            Width="72"
+                                            Height="72"
+                                            HorizontalAlignment="Center"
+                                            CornerRadius="36"
+                                            Background="{ThemeResource SubtleBackgroundBrush}">
+                                            <Grid>
+                                                <Image
+                                                    Source="{Binding ImagePath, Converter={StaticResource AlbumArtConverter}}"
+                                                    Stretch="UniformToFill" />
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock
+                                            Text="{Binding Name}"
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            HorizontalAlignment="Center"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Text="{Binding CountText}"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource SecondaryTextBrush}"
+                                            HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <GridView
+                x:Name="AlbumsGallery"
+                Visibility="Collapsed"
+                IsItemClickEnabled="True"
+                ItemClick="AlbumsView_ItemClick"
+                SelectionMode="None"
+                HorizontalContentAlignment="Left"
+                Padding="0,4,0,0">
+                <GridView.ItemContainerStyle>
+                    <Style TargetType="GridViewItem">
+                        <Setter Property="Padding" Value="0" />
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                        <Setter Property="VerticalContentAlignment" Value="Top" />
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="GridViewItem">
+                                    <ContentPresenter
+                                        Content="{TemplateBinding Content}"
+                                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                                        ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}"
+                                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </GridView.ItemContainerStyle>
+                <GridView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Width="164"
+                            Height="196"
+                            Margin="0,0,16,16"
+                            Background="{ThemeResource CardBackgroundBrush}"
+                            BorderBrush="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            RenderTransformOrigin="0.5,0.5"
+                            PointerEntered="GalleryCard_PointerEntered"
+                            PointerMoved="GalleryCard_PointerEntered"
+                            PointerExited="GalleryCard_PointerExited">
+                            <Border.RenderTransform>
+                                <CompositeTransform />
+                            </Border.RenderTransform>
+                            <Grid>
+                                <Border
+                                    Tag="GalleryCardHoverOverlay"
+                                    Background="{ThemeResource GalleryCardHoverOverlayBrush}"
+                                    BorderBrush="{ThemeResource GalleryCardHoverBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Opacity="0"
+                                    IsHitTestVisible="False" />
+                                <Grid Padding="12">
+                                    <StackPanel Spacing="10">
+                                        <Border
+                                            Width="140"
+                                            Height="140"
+                                            CornerRadius="4"
+                                            Background="{ThemeResource AccentBlueBrush}">
+                                            <Grid>
+                                                <FontIcon
+                                                    FontFamily="Segoe Fluent Icons"
+                                                    Glyph="&#xE8D6;"
+                                                    FontSize="42"
+                                                    Foreground="{ThemeResource AccentOnColorBrush}" />
+                                                <Image
+                                                    Source="{Binding AlbumArtPath, Converter={StaticResource AlbumArtConverter}}"
+                                                    Stretch="UniformToFill" />
+                                            </Grid>
+                                        </Border>
+                                        <TextBlock
+                                            Text="{Binding Name}"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            Text="{Binding Artist}"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource SecondaryTextBrush}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </GridView.ItemTemplate>
+            </GridView>
+
+            <StackPanel
+                x:Name="EmptyState"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Margin="12,0,12,24" Spacing="12">
+                <Grid Width="88" Height="88" Margin="0,0,0,8" IsHitTestVisible="False">
+                    <Ellipse Fill="{ThemeResource AccentBlueBrush}" Opacity="0.09" />
+                    <Ellipse Margin="9" Stroke="{ThemeResource AccentBlueBrush}" Opacity="0.26" />
+                    <Ellipse Margin="14" Fill="{ThemeResource AccentBlueBrush}" Opacity="0.14" />
+                    <FontIcon Glyph="&#xE8D6;" FontSize="28" Foreground="{ThemeResource AccentBlueBrush}" />
+                </Grid>
+                <TextBlock x:Uid="LibraryPage_TextBlock_5" x:Name="EmptyStateTitle" FontSize="22" TextAlignment="Center" FontWeight="SemiBold" />
+                <TextBlock x:Uid="LibraryPage_TextBlock_6"
+                    x:Name="EmptyStateDescription" TextAlignment="Center" TextWrapping="Wrap"
+                    FontSize="13"
+                    Foreground="{ThemeResource SecondaryTextBrush}" />
+                <Button x:Uid="LibraryPage_Button_1"
+                    x:Name="ImportFolderButton" HorizontalAlignment="Center" Style="{StaticResource AccentButtonStyle}"
+                    Margin="0,6,0,0"
+                    Padding="18,8"
+                    Click="AddFolder_Click" />
+            </StackPanel>
+
+            <StackPanel
+                x:Name="ImportStatus"
+                Orientation="Horizontal"
+                Spacing="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Visibility="Collapsed">
+                <ProgressRing IsActive="True" Width="22" Height="22" />
+                <TextBlock x:Uid="LibraryPage_TextBlock_7" x:Name="ImportStatusText" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <InfoBar
+            x:Name="StatusBar"
+            Grid.Row="3"
+            Margin="0,0,0,8"
+            VerticalAlignment="Bottom"
+            Background="{ThemeResource CardBackgroundBrush}"
+            BorderBrush="{ThemeResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="6"
+            IsOpen="False"
+            IsClosable="True" />
+    </Grid>
+</Page>

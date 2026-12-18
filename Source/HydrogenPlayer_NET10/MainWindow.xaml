@@ -1,0 +1,102 @@
+<Window
+    x:Class="HydrogenPlayer.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    Title="Hydrogen Player">
+    <Grid x:Name="RootGrid" FlowDirection="LeftToRight">
+    <Grid.Resources>
+        <Flyout x:Name="TimerPanel" Placement="Top" Opening="TimerPanel_Opening">
+            <StackPanel Width="286" Spacing="12">
+                <TextBlock Text="{x:Bind helpers:Loc.Get('Xaml_MainWindow_TimerPanel_Heading')}" FontSize="19" FontWeight="SemiBold"/>
+                <TextBlock x:Name="TimerStatus" Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_Timer15Button_Content')}" Width="90" Tag="15" Click="StartTimer_Click"/>
+                    <Button Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_Timer30Button_Content')}" Width="90" Tag="30" Click="StartTimer_Click"/>
+                    <Button Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_Timer60Button_Content')}" Width="90" Tag="60" Click="StartTimer_Click"/>
+                </StackPanel>
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <NumberBox x:Name="TimerMinutes" Value="45" Minimum="1" Maximum="720"
+                        SpinButtonPlacementMode="Compact" AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_MainWindow_TimerMinutes_AutomationName')}"/>
+                    <Button Grid.Column="1" Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_TimerStartButton_Content')}" Click="StartTimer_Click"/>
+                </Grid>
+                <Button HorizontalAlignment="Stretch" Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_FinishSongButton_Content')}" x:Name="FinishSong" Click="FinishSong_Click"/>
+                <Button HorizontalAlignment="Stretch" Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_CancelTimerButton_Content')}" x:Name="CancelTimer" Click="CancelTimer_Click"/>
+                <Border Height="1" Background="{ThemeResource BorderBrush}" Margin="0,4"/>
+                <Grid><TextBlock Text="{x:Bind helpers:Loc.Get('Xaml_MainWindow_ShortcutsHeading_Text')}" VerticalAlignment="Center" FontWeight="SemiBold"/><Button Content="{x:Bind helpers:Loc.Get('Xaml_MainWindow_CustomizeShortcutsButton_Content')}" HorizontalAlignment="Right" Click="EditShortcuts_Click"/></Grid>
+            </StackPanel>
+        </Flyout>
+    </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition x:Name="TitleBarRow" Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid
+            x:Name="AppTitleBar"
+            Background="{ThemeResource PaneBackgroundBrush}"
+            BorderBrush="{ThemeResource BorderBrush}"
+            BorderThickness="0,0,0,1">
+            <StackPanel
+                Orientation="Horizontal"
+                Margin="16,0,0,0"
+                VerticalAlignment="Center"
+                Spacing="10">
+                <Image x:Name="AppIconImage" Width="16" Height="16">
+                    <Image.Source>
+                        <SvgImageSource UriSource="ms-appx:///Assets/HydrogenPlayer.svg" />
+                    </Image.Source>
+                </Image>
+                <TextBlock x:Uid="MainWindow_TextBlock_1" Foreground="{ThemeResource PrimaryTextBrush}"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <NavigationView
+                x:Name="Nav"
+                PaneDisplayMode="LeftCompact"
+                IsBackButtonVisible="Collapsed"
+                IsSettingsVisible="True"
+                IsPaneToggleButtonVisible="True"
+                ItemInvoked="Nav_ItemInvoked"
+                Background="{ThemeResource AppBackgroundBrush}">
+                <NavigationView.MenuItems>
+                    <NavigationViewItem x:Uid="NavHome" Icon="Home" Tag="home" />
+                    <NavigationViewItem x:Uid="NavSearch" Icon="Find" Tag="search" />
+                    <NavigationViewItem x:Uid="NavLibrary" Icon="MusicInfo" Tag="library" IsSelected="True" />
+                    <NavigationViewItem x:Uid="NavFavorites" Tag="favorites">
+                        <NavigationViewItem.Icon>
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE734;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                    <NavigationViewItem x:Uid="NavRecent" Icon="Clock" Tag="recent" />
+                    <NavigationViewItem x:Uid="NavNowPlaying" Icon="Play" Tag="nowplaying" />
+                    <NavigationViewItemSeparator />
+                    <NavigationViewItem x:Uid="NavPlaylists" Icon="List" Tag="playlists" />
+                </NavigationView.MenuItems>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Frame x:Name="ContentFrame" Grid.Row="0" />
+                    <Border
+                        x:Name="PlayerBarHost"
+                        Grid.Row="1"
+                        Height="92"
+                        Background="{ThemeResource PaneBackgroundBrush}"
+                        BorderBrush="{ThemeResource BorderBrush}"
+                        BorderThickness="0,1,0,0"
+                        Visibility="Collapsed" />
+                </Grid>
+            </NavigationView>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Hydrogen Player</value></data>
+  <data name="FavoritesPage_Button_1.Content" xml:space="preserve"><value>Play all</value></data>
+  <data name="FavoritesPage_Button_2.Content" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="FavoritesPage_ComboBoxItem_1.Content" xml:space="preserve"><value>All favorites</value></data>
+  <data name="FavoritesPage_ComboBoxItem_2.Content" xml:space="preserve"><value>With lyrics</value></data>
+  <data name="FavoritesPage_ComboBoxItem_3.Content" xml:space="preserve"><value>Without lyrics</value></data>
+  <data name="FavoritesPage_TextBlock_1.Text" xml:space="preserve"><value>No favorite songs yet</value></data>
+  <data name="FavoritesPage_TextBlock_2.Text" xml:space="preserve"><value>Click the star button next to a song to add it to your favorites.</value></data>
+  <data name="HomePage_Button_1.Content" xml:space="preserve"><value>Browse music library</value></data>
+  <data name="HomePage_Button_2.Content" xml:space="preserve"><value>View all</value></data>
+  <data name="HomePage_Button_3.Content" xml:space="preserve"><value>Manage playlists</value></data>
+  <data name="HomePage_TextBlock_1.Text" xml:space="preserve"><value>All your local music at a glance</value></data>
+  <data name="HomePage_TextBlock_2.Text" xml:space="preserve"><value>Songs</value></data>
+  <data name="HomePage_TextBlock_3.Text" xml:space="preserve"><value>Albums</value></data>
+  <data name="HomePage_TextBlock_4.Text" xml:space="preserve"><value>Artists</value></data>
+  <data name="HomePage_TextBlock_5.Text" xml:space="preserve"><value>Favorites</value></data>
+  <data name="HomePage_TextBlock_6.Text" xml:space="preserve"><value>Songs you like</value></data>
+  <data name="HomePage_TextBlock_7.Text" xml:space="preserve"><value>You have no favorite songs yet. Click the star next to a song to add it.</value></data>
+  <data name="HomePage_TextBlock_8.Text" xml:space="preserve"><value>Playlists</value></data>
+  <data name="HomePage_TextBlock_9.Text" xml:space="preserve"><value>No playlists yet. Create and manage local playlists in the sidebar.</value></data>
+  <data name="LibraryPage_Button_1.Content" xml:space="preserve"><value>Choose music folder</value></data>
+  <data name="LibraryPage_ComboBoxItem_1.Content" xml:space="preserve"><value>Date added</value></data>
+  <data name="LibraryPage_ComboBoxItem_2.Content" xml:space="preserve"><value>Alphabetical</value></data>
+  <data name="LibraryPage_ComboBoxItem_3.Content" xml:space="preserve"><value>Title</value></data>
+  <data name="LibraryPage_ComboBoxItem_4.Content" xml:space="preserve"><value>Artist</value></data>
+  <data name="LibraryPage_ComboBoxItem_5.Content" xml:space="preserve"><value>Album</value></data>
+  <data name="LibraryPage_ComboBoxItem_6.Content" xml:space="preserve"><value>Duration</value></data>
+  <data name="LibraryPage_SegmentedItem_1.Content" xml:space="preserve"><value>Songs</value></data>
+  <data name="LibraryPage_SegmentedItem_2.Content" xml:space="preserve"><value>Artists</value></data>
+  <data name="LibraryPage_SegmentedItem_3.Content" xml:space="preserve"><value>Albums</value></data>
+  <data name="LibraryPage_TextBlock_1.Text" xml:space="preserve"><value>0 songs</value></data>
+  <data name="LibraryPage_TextBlock_2.Text" xml:space="preserve"><value>Sort by</value></data>
+  <data name="LibraryPage_TextBlock_5.Text" xml:space="preserve"><value>Add some music</value></data>
+  <data name="LibraryPage_TextBlock_6.Text" xml:space="preserve"><value>Add local audio files to your library to browse and play offline.</value></data>
+  <data name="LibraryPage_TextBlock_7.Text" xml:space="preserve"><value>Importing music…</value></data>
+  <data name="MainWindow_TextBlock_1.Text" xml:space="preserve"><value>Hydrogen Player</value></data>
+  <data name="NavFavorites.Content" xml:space="preserve"><value>Favorites</value></data>
+  <data name="NavHome.Content" xml:space="preserve"><value>Home</value></data>
+  <data name="NavLibrary.Content" xml:space="preserve"><value>My Music</value></data>
+  <data name="NavNowPlaying.Content" xml:space="preserve"><value>Now Playing</value></data>
+  <data name="NavPlaylists.Content" xml:space="preserve"><value>Playlists</value></data>
+  <data name="NavRecent.Content" xml:space="preserve"><value>Recently Played</value></data>
+  <data name="NavSearch.Content" xml:space="preserve"><value>Search</value></data>
+  <data name="NowPlayingPage_Button_1.Content" xml:space="preserve"><value>Shuffle all</value></data>
+  <data name="NowPlayingPage_Button_2.Content" xml:space="preserve"><value>Import lyrics</value></data>
+  <data name="NowPlayingPage_MenuFlyoutItem_1.Text" xml:space="preserve"><value>Reimport lyrics</value></data>
+  <data name="NowPlayingPage_MenuFlyoutItem_2.Text" xml:space="preserve"><value>Lyric effect settings</value></data>
+  <data name="NowPlayingPage_TextBlock_1.Text" xml:space="preserve"><value>Here you'll see the currently playing song and its lyrics.</value></data>
+  <data name="NowPlayingPage_TextBlock_2.Text" xml:space="preserve"><value>No lyrics found for this song</value></data>
+  <data name="NowPlayingPage_TextBlock_3.Text" xml:space="preserve"><value>Tried reading lyrics embedded in the music file. You can also place an .lrc file in the same folder as the song or import lyrics manually.</value></data>
+  <data name="PageFavorites.Text" xml:space="preserve"><value>Favorites</value></data>
+  <data name="PageHome.Text" xml:space="preserve"><value>Home</value></data>
+  <data name="PageLibrary.Text" xml:space="preserve"><value>My Music</value></data>
+  <data name="PagePlaylists.Text" xml:space="preserve"><value>Playlists</value></data>
+  <data name="PageSearch.Text" xml:space="preserve"><value>Search</value></data>
+  <data name="PageSettings.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="PlayerBar_TextBlock_1.Text" xml:space="preserve"><value>Nothing playing</value></data>
+  <data name="PlayerBar_TextBlock_2.Text" xml:space="preserve"><value>Select a song from your local music library</value></data>
+  <data name="PlaylistPage_Button_1.Content" xml:space="preserve"><value>Play all</value></data>
+  <data name="PlaylistPage_Button_2.Content" xml:space="preserve"><value>Add songs</value></data>
+  <data name="PlaylistPage_Button_3.Content" xml:space="preserve"><value>Rename</value></data>
+  <data name="PlaylistPage_Button_4.Content" xml:space="preserve"><value>Delete</value></data>
+  <data name="PlaylistPage_Button_5.Content" xml:space="preserve"><value>Add songs</value></data>
+  <data name="PlaylistPage_TextBlock_1.Text" xml:space="preserve"><value>Playlist</value></data>
+  <data name="PlaylistPage_TextBlock_2.Text" xml:space="preserve"><value>This playlist has no songs yet</value></data>
+  <data name="PlaylistPage_TextBlock_3.Text" xml:space="preserve"><value>Add songs from your local music library. All changes are saved on this device.</value></data>
+  <data name="PlaylistsPage_Button_2.Content" xml:space="preserve"><value>Delete</value></data>
+  <data name="PlaylistsPage_Button_3.Content" xml:space="preserve"><value>New playlist</value></data>
+  <data name="PlaylistsPage_TextBlock_1.Text" xml:space="preserve"><value>No playlists yet</value></data>
+  <data name="PlaylistsPage_TextBlock_2.Text" xml:space="preserve"><value>Create playlists to organize your local music. All playlists are stored only on this device.</value></data>
+  <data name="PlaylistsPage_TextBox_1.PlaceholderText" xml:space="preserve"><value>Search playlists</value></data>
+  <data name="RecentPage_Button_1.Content" xml:space="preserve"><value>Play your music</value></data>
+  <data name="RecentPage_TextBlock_1.Text" xml:space="preserve"><value>Recently played</value></data>
+  <data name="RecentPage_TextBlock_2.Text" xml:space="preserve"><value>Local songs you've recently played will appear here.</value></data>
+  <data name="RecentPage_TextBlock_3.Text" xml:space="preserve"><value>No listening history</value></data>
+  <data name="RecentPage_TextBlock_4.Text" xml:space="preserve"><value>Your history is saved on this device after you add and play local music.</value></data>
+  <data name="SearchPage_AutoSuggestBox_1.PlaceholderText" xml:space="preserve"><value>Search songs, artists, albums, or file names</value></data>
+  <data name="SearchPage_TextBlock_1.Text" xml:space="preserve"><value>Search local music</value></data>
+  <data name="SearchPage_TextBlock_2.Text" xml:space="preserve"><value>Enter a song, artist, album, or file name.</value></data>
+  <data name="SettingsPage_Button_1.Content" xml:space="preserve"><value>Open data folder</value></data>
+  <data name="SettingsPage_Button_10.Content" xml:space="preserve"><value>D4</value></data>
+  <data name="SettingsPage_Button_11.Content" xml:space="preserve"><value>E4</value></data>
+  <data name="SettingsPage_Button_12.Content" xml:space="preserve"><value>F4</value></data>
+  <data name="SettingsPage_Button_13.Content" xml:space="preserve"><value>G4</value></data>
+  <data name="SettingsPage_Button_14.Content" xml:space="preserve"><value>A4</value></data>
+  <data name="SettingsPage_Button_15.Content" xml:space="preserve"><value>B4</value></data>
+  <data name="SettingsPage_Button_16.Content" xml:space="preserve"><value>C5</value></data>
+  <data name="SettingsPage_Button_17.Content" xml:space="preserve"><value>Preview current tone</value></data>
+  <data name="SettingsPage_Button_18.Content" xml:space="preserve"><value>Restore default style</value></data>
+  <data name="SettingsPage_Button_2.Content" xml:space="preserve"><value>Clear music library</value></data>
+  <data name="SettingsPage_Button_3.Content" xml:space="preserve"><value>Add folder</value></data>
+  <data name="SettingsPage_Button_4.Content" xml:space="preserve"><value>Scan now</value></data>
+  <data name="SettingsPage_Button_5.Content" xml:space="preserve"><value>Remove missing songs</value></data>
+  <data name="SettingsPage_Button_6.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="SettingsPage_Button_7.Content" xml:space="preserve"><value>Done</value></data>
+  <data name="SettingsPage_Button_8.Content" xml:space="preserve"><value>Use system accent color</value></data>
+  <data name="SettingsPage_Button_9.Content" xml:space="preserve"><value>C4</value></data>
+  <data name="SettingsPage_ComboBoxItem_1.Content" xml:space="preserve"><value>Follow system</value></data>
+  <data name="SettingsPage_ComboBoxItem_10.Content" xml:space="preserve"><value>Microsoft YaHei UI</value></data>
+  <data name="SettingsPage_ComboBoxItem_11.Content" xml:space="preserve"><value>Segoe UI</value></data>
+  <data name="SettingsPage_ComboBoxItem_12.Content" xml:space="preserve"><value>Arial</value></data>
+  <data name="SettingsPage_ComboBoxItem_13.Content" xml:space="preserve"><value>DengXian</value></data>
+  <data name="SettingsPage_ComboBoxItem_14.Content" xml:space="preserve"><value>Align left</value></data>
+  <data name="SettingsPage_ComboBoxItem_15.Content" xml:space="preserve"><value>Center</value></data>
+  <data name="SettingsPage_ComboBoxItem_16.Content" xml:space="preserve"><value>Align right</value></data>
+  <data name="SettingsPage_ComboBoxItem_17.Content" xml:space="preserve"><value>Fade</value></data>
+  <data name="SettingsPage_ComboBoxItem_18.Content" xml:space="preserve"><value>Slide</value></data>
+  <data name="SettingsPage_ComboBoxItem_19.Content" xml:space="preserve"><value>Zoom</value></data>
+  <data name="SettingsPage_ComboBoxItem_2.Content" xml:space="preserve"><value>Light</value></data>
+  <data name="SettingsPage_ComboBoxItem_20.Content" xml:space="preserve"><value>None</value></data>
+  <data name="SettingsPage_ComboBoxItem_21.Content" xml:space="preserve"><value>Artwork</value></data>
+  <data name="SettingsPage_ComboBoxItem_22.Content" xml:space="preserve"><value>Gradient</value></data>
+  <data name="SettingsPage_ComboBoxItem_23.Content" xml:space="preserve"><value>Solid color</value></data>
+  <data name="SettingsPage_ComboBoxItem_24.Content" xml:space="preserve"><value>Animated light spots</value></data>
+  <data name="SettingsPage_ComboBoxItem_3.Content" xml:space="preserve"><value>Dark</value></data>
+  <data name="SettingsPage_ComboBoxItem_4.Content" xml:space="preserve"><value>Smooth</value></data>
+  <data name="SettingsPage_ComboBoxItem_5.Content" xml:space="preserve"><value>Pop</value></data>
+  <data name="SettingsPage_ComboBoxItem_6.Content" xml:space="preserve"><value>Rock</value></data>
+  <data name="SettingsPage_ComboBoxItem_7.Content" xml:space="preserve"><value>Jazz</value></data>
+  <data name="SettingsPage_ComboBoxItem_8.Content" xml:space="preserve"><value>Bass boost</value></data>
+  <data name="SettingsPage_ComboBoxItem_9.Content" xml:space="preserve"><value>Custom</value></data>
+  <data name="SettingsPage_NavigationViewItem_1.Content" xml:space="preserve"><value>File locations</value></data>
+  <data name="SettingsPage_NavigationViewItem_2.Content" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsPage_NavigationViewItem_3.Content" xml:space="preserve"><value>Audio settings</value></data>
+  <data name="SettingsPage_NavigationViewItem_4.Content" xml:space="preserve"><value>Lyric effects</value></data>
+  <data name="SettingsPage_NavigationViewItem_5.Content" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsPage_SettingsCard_1.Description" xml:space="preserve"><value>Music files, playlists, and listening history are stored on this device. No online music services are connected.</value></data>
+  <data name="SettingsPage_SettingsCard_1.Header" xml:space="preserve"><value>Offline and storage</value></data>
+  <data name="SettingsPage_SettingsCard_10.Header" xml:space="preserve"><value>Upper midrange</value></data>
+  <data name="SettingsPage_SettingsCard_11.Header" xml:space="preserve"><value>Treble</value></data>
+  <data name="SettingsPage_SettingsCard_12.Header" xml:space="preserve"><value>Preview</value></data>
+  <data name="SettingsPage_SettingsCard_13.Description" xml:space="preserve"><value>Choose a font for lyrics.</value></data>
+  <data name="SettingsPage_SettingsCard_13.Header" xml:space="preserve"><value>Font</value></data>
+  <data name="SettingsPage_SettingsCard_14.Description" xml:space="preserve"><value>Adjust the lyric text size.</value></data>
+  <data name="SettingsPage_SettingsCard_14.Header" xml:space="preserve"><value>Font size</value></data>
+  <data name="SettingsPage_SettingsCard_15.Description" xml:space="preserve"><value>Adjust the lyric font weight from 100 to 900.</value></data>
+  <data name="SettingsPage_SettingsCard_15.Header" xml:space="preserve"><value>Font weight</value></data>
+  <data name="SettingsPage_SettingsCard_16.Description" xml:space="preserve"><value>Bold the current lyric line to emphasize it without changing the layout.</value></data>
+  <data name="SettingsPage_SettingsCard_16.Header" xml:space="preserve"><value>Bold current line</value></data>
+  <data name="SettingsPage_SettingsCard_17.Description" xml:space="preserve"><value>Choose a recently used or preset color.</value></data>
+  <data name="SettingsPage_SettingsCard_17.Header" xml:space="preserve"><value>Font color</value></data>
+  <data name="SettingsPage_SettingsCard_18.Description" xml:space="preserve"><value>Choose the text alignment for lyrics.</value></data>
+  <data name="SettingsPage_SettingsCard_18.Header" xml:space="preserve"><value>Alignment</value></data>
+  <data name="SettingsPage_SettingsCard_19.Description" xml:space="preserve"><value>Adjust the spacing between lyric lines.</value></data>
+  <data name="SettingsPage_SettingsCard_19.Header" xml:space="preserve"><value>Line spacing</value></data>
+  <data name="SettingsPage_SettingsCard_2.Description" xml:space="preserve"><value>Choose light or dark, or follow the Windows system theme.</value></data>
+  <data name="SettingsPage_SettingsCard_2.Header" xml:space="preserve"><value>Theme</value></data>
+  <data name="SettingsPage_SettingsCard_20.Description" xml:space="preserve"><value>The current lyric line lights up gradually as playback progresses.</value></data>
+  <data name="SettingsPage_SettingsCard_20.Header" xml:space="preserve"><value>Gradient highlight</value></data>
+  <data name="SettingsPage_SettingsCard_21.Description" xml:space="preserve"><value>Fade surrounding lyrics based on their distance from the current line.</value></data>
+  <data name="SettingsPage_SettingsCard_21.Header" xml:space="preserve"><value>Fade surrounding lyrics</value></data>
+  <data name="SettingsPage_SettingsCard_22.Description" xml:space="preserve"><value>Show translated lines marked "translation" in LRC files.</value></data>
+  <data name="SettingsPage_SettingsCard_22.Header" xml:space="preserve"><value>Show translated lyrics</value></data>
+  <data name="SettingsPage_SettingsCard_23.Description" xml:space="preserve"><value>Show the word "Translation" before translated lines.</value></data>
+  <data name="SettingsPage_SettingsCard_23.Header" xml:space="preserve"><value>Show "Translation" label</value></data>
+  <data name="SettingsPage_SettingsCard_24.Description" xml:space="preserve"><value>Shift the entire lyrics area to the right.</value></data>
+  <data name="SettingsPage_SettingsCard_24.Header" xml:space="preserve"><value>Horizontal offset</value></data>
+  <data name="SettingsPage_SettingsCard_25.Description" xml:space="preserve"><value>Adjust the current lyric line's vertical position in the lyrics area.</value></data>
+  <data name="SettingsPage_SettingsCard_25.Header" xml:space="preserve"><value>Current line position</value></data>
+  <data name="SettingsPage_SettingsCard_26.Description" xml:space="preserve"><value>Shift all lyric timings earlier or later in milliseconds.</value></data>
+  <data name="SettingsPage_SettingsCard_26.Header" xml:space="preserve"><value>Lyric offset</value></data>
+  <data name="SettingsPage_SettingsCard_27.Description" xml:space="preserve"><value>Choose a transition effect for the current lyric line.</value></data>
+  <data name="SettingsPage_SettingsCard_27.Header" xml:space="preserve"><value>Transition animation</value></data>
+  <data name="SettingsPage_SettingsCard_28.Description" xml:space="preserve"><value>Choose a background effect for the Now Playing page.</value></data>
+  <data name="SettingsPage_SettingsCard_28.Header" xml:space="preserve"><value>Playback background</value></data>
+  <data name="SettingsPage_SettingsCard_29.Description" xml:space="preserve"><value>Built with WinUI 3, Windows App SDK, and Windows Community Toolkit.</value></data>
+  <data name="SettingsPage_SettingsCard_29.Header" xml:space="preserve"><value>Hydrogen Player</value></data>
+  <data name="SettingsPage_SettingsCard_3.Description" xml:space="preserve"><value>Choose a recently used or preset color, or customize your own.</value></data>
+  <data name="SettingsPage_SettingsCard_3.Header" xml:space="preserve"><value>Accent color</value></data>
+  <data name="SettingsPage_SettingsCard_30.Description" xml:space="preserve"><value>2.7.2 · MIT License · Desktop window, navigation, and user interface.</value></data>
+  <data name="SettingsPage_SettingsCard_30.Header" xml:space="preserve"><value>Microsoft.WindowsAppSDK / WinUI 3</value></data>
+  <data name="SettingsPage_SettingsCard_31.Description" xml:space="preserve"><value>8.3.261208 · MIT License · Segmented, SettingsCard, SettingsExpander, and other controls.</value></data>
+  <data name="SettingsPage_SettingsCard_31.Header" xml:space="preserve"><value>Windows Community Toolkit</value></data>
+  <data name="SettingsPage_SettingsCard_32.Description" xml:space="preserve"><value>MIT License · Application runtime and base libraries.</value></data>
+  <data name="SettingsPage_SettingsCard_32.Header" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="SettingsPage_SettingsCard_6.Header" xml:space="preserve"><value>Tone presets</value></data>
+  <data name="SettingsPage_SettingsCard_7.Header" xml:space="preserve"><value>Low</value></data>
+  <data name="SettingsPage_SettingsCard_8.Header" xml:space="preserve"><value>Low mids</value></data>
+  <data name="SettingsPage_SettingsCard_9.Header" xml:space="preserve"><value>Midrange</value></data>
+  <data name="SettingsPage_SettingsExpander_1.Description" xml:space="preserve"><value>Manage music folders and manually scan for new or changed content. Removing a folder does not delete audio files on your computer.</value></data>
+  <data name="SettingsPage_SettingsExpander_1.Header" xml:space="preserve"><value>Music folders</value></data>
+  <data name="SettingsPage_SettingsExpander_2.Description" xml:space="preserve"><value>Adjust the gain for five frequency bands and click the piano keys to preview the tone.</value></data>
+  <data name="SettingsPage_SettingsExpander_2.Header" xml:space="preserve"><value>Synthesizer</value></data>
+  <data name="SettingsPage_SettingsExpander_3.Description" xml:space="preserve"><value>Adjust lyric font, size, color, and layout in one place.</value></data>
+  <data name="SettingsPage_SettingsExpander_3.Header" xml:space="preserve"><value>Font</value></data>
+  <data name="SettingsPage_SettingsExpander_4.Description" xml:space="preserve"><value>This app uses the following open-source projects and technologies.</value></data>
+  <data name="SettingsPage_SettingsExpander_4.Header" xml:space="preserve"><value>Open-source projects</value></data>
+  <data name="SettingsPage_TextBlock_1.Text" xml:space="preserve"><value>No music folders have been added.</value></data>
+  <data name="SettingsPage_TextBlock_10.Text" xml:space="preserve"><value>Recently used colors</value></data>
+  <data name="SettingsPage_TextBlock_11.Text" xml:space="preserve"><value>Preset colors</value></data>
+  <data name="AboutVersion.Text" xml:space="preserve"><value>Version 0.1.0</value></data>
+  <data name="SettingsPage_TextBlock_2.Text" xml:space="preserve"><value>Recently used colors</value></data>
+  <data name="SettingsPage_TextBlock_3.Text" xml:space="preserve"><value>Preset colors</value></data>
+  <data name="SettingsPage_TextBlock_4.Text" xml:space="preserve"><value>Custom color</value></data>
+  <data name="SettingsPage_TextBlock_5.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_6.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_7.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_8.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_9.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="TrackListControl_TextBlock_1.Text" xml:space="preserve"><value>#</value></data>
+  <data name="TrackListControl_TextBlock_2.Text" xml:space="preserve"><value>Title</value></data>
+  <data name="TrackListControl_TextBlock_3.Text" xml:space="preserve"><value>Artist</value></data>
+  <data name="TrackListControl_TextBlock_4.Text" xml:space="preserve"><value>Album</value></data>
+  <data name="TrackListControl_TextBlock_5.Text" xml:space="preserve"><value>Duration</value></data>
+  <data name="SettingsPage_BackdropCard.Header" xml:space="preserve"><value>Background effect</value></data>
+  <data name="SettingsPage_BackdropCard.Description" xml:space="preserve"><value>Choose none, acrylic, blur, or Mica.</value></data>
+  <data name="SettingsPage_TrayIconCard.Header" xml:space="preserve"><value>Tray icon</value></data>
+  <data name="SettingsPage_TrayIconCard.Description" xml:space="preserve"><value>Show the Hydrogen Player icon in the system tray. Turning this off hides it immediately and keeps it off after restart.</value></data>
+  <data name="SettingsPage_BackdropNone.Content" xml:space="preserve"><value>None</value></data>
+  <data name="SettingsPage_BackdropAcrylic.Content" xml:space="preserve"><value>Acrylic</value></data>
+  <data name="SettingsPage_BackdropBlur.Content" xml:space="preserve"><value>Blur</value></data>
+  <data name="SettingsPage_BackdropMica.Content" xml:space="preserve"><value>Mica</value></data>
+  <data name="SettingsPage_LanguageCard.Header" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsPage_LanguageCard.Description" xml:space="preserve"><value>Choose the interface language. Restart the app to apply it.</value></data>
+  <data name="SettingsPage_LanguageSystem.Content" xml:space="preserve"><value>Follow system</value></data>
+  <data name="SettingsPage_LanguageChinese.Content" xml:space="preserve"><value>Chinese</value></data>
+  <data name="SettingsPage_LanguageEnglish.Content" xml:space="preserve"><value>English</value></data>
+  <data name="ArtistPage_Play.Content" xml:space="preserve"><value>Play</value></data>
+  <data name="ArtistPage_Songs.Content" xml:space="preserve"><value>Songs</value></data>
+  <data name="ArtistPage_Albums.Content" xml:space="preserve"><value>Albums</value></data>
+  <data name="AlbumPage_Play.Content" xml:space="preserve"><value>Play</value></data>
+  <data name="MixLabel.Text" xml:space="preserve"><value>Shuffle play</value></data>
+  <data name="HomeHint.Text" xml:space="preserve"><value>Open your library and add local music to start listening.</value></data>
+  <data name="Xaml_MainWindow_ListeningTools_AutomationName" xml:space="preserve"><value>Sleep timer</value></data>
+  <data name="Xaml_MainWindow_TimerPanel_Heading" xml:space="preserve"><value>Sleep timer</value></data>
+  <data name="Xaml_MainWindow_Timer15Button_Content" xml:space="preserve"><value>15 minutes</value></data>
+  <data name="Xaml_MainWindow_Timer30Button_Content" xml:space="preserve"><value>30 minutes</value></data>
+  <data name="Xaml_MainWindow_Timer60Button_Content" xml:space="preserve"><value>60 minutes</value></data>
+  <data name="Xaml_MainWindow_TimerMinutes_AutomationName" xml:space="preserve"><value>Custom minutes</value></data>
+  <data name="Xaml_MainWindow_TimerStartButton_Content" xml:space="preserve"><value>min</value></data>
+  <data name="Xaml_MainWindow_FinishSongButton_Content" xml:space="preserve"><value>Pause after this song</value></data>
+  <data name="Xaml_MainWindow_CancelTimerButton_Content" xml:space="preserve"><value>Cancel timer</value></data>
+  <data name="Xaml_MainWindow_ShortcutsHeading_Text" xml:space="preserve"><value>Window shortcuts</value></data>
+  <data name="Xaml_MainWindow_CustomizeShortcutsButton_Content" xml:space="preserve"><value>Customize</value></data>
+  <data name="Xaml_ViewModeSelector_Segmented_AutomationName" xml:space="preserve"><value>Switch view</value></data>
+  <data name="Xaml_ViewModeSelector_ListItem_AutomationName" xml:space="preserve"><value>List view</value></data>
+  <data name="Xaml_ViewModeSelector_ListItem_ToolTip" xml:space="preserve"><value>List view</value></data>
+  <data name="Xaml_ViewModeSelector_ThumbnailItem_AutomationName" xml:space="preserve"><value>Thumbnail view</value></data>
+  <data name="Xaml_ViewModeSelector_ThumbnailItem_ToolTip" xml:space="preserve"><value>Thumbnail view</value></data>
+  <data name="Xaml_PlayerBar_SeekTrack_AutomationName" xml:space="preserve"><value>Playback position</value></data>
+  <data name="Xaml_PlayerBar_SeekTrack_ToolTip" xml:space="preserve"><value>Playback position</value></data>
+  <data name="Xaml_PlayerBar_TrackInfoButton_ToolTip" xml:space="preserve"><value>Open Now Playing</value></data>
+  <data name="Xaml_PlayerBar_FavoriteButton_ToolTip" xml:space="preserve"><value>Add to / remove from favorites</value></data>
+  <data name="Xaml_PlayerBar_FavoriteButton_AutomationName" xml:space="preserve"><value>Add to or remove from favorites</value></data>
+  <data name="Xaml_PlayerBar_ShuffleButton_ToolTip" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="Xaml_PlayerBar_ShuffleButton_AutomationName" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="Xaml_PlayerBar_PreviousButton_ToolTip" xml:space="preserve"><value>Previous track</value></data>
+  <data name="Xaml_PlayerBar_PreviousButton_AutomationName" xml:space="preserve"><value>Previous track</value></data>
+  <data name="Xaml_PlayerBar_PlayButton_ToolTip" xml:space="preserve"><value>Play / pause</value></data>
+  <data name="Xaml_PlayerBar_NextButton_ToolTip" xml:space="preserve"><value>Next track</value></data>
+  <data name="Xaml_PlayerBar_NextButton_AutomationName" xml:space="preserve"><value>Next track</value></data>
+  <data name="Xaml_PlayerBar_RepeatButton_ToolTip" xml:space="preserve"><value>Repeat mode</value></data>
+  <data name="Xaml_PlayerBar_RepeatButton_AutomationName" xml:space="preserve"><value>Repeat mode</value></data>
+  <data name="Xaml_PlayerBar_VolumeButton_ToolTip" xml:space="preserve"><value>Volume</value></data>
+  <data name="Xaml_PlayerBar_VolumeButton_AutomationName" xml:space="preserve"><value>Volume</value></data>
+  <data name="Xaml_PlayerBar_VolumeMuteButton_AutomationName" xml:space="preserve"><value>Mute or unmute</value></data>
+  <data name="Xaml_PlayerBar_QueueButton_ToolTip" xml:space="preserve"><value>Play queue</value></data>
+  <data name="Xaml_PlayerBar_QueueButton_AutomationName" xml:space="preserve"><value>Play queue</value></data>
+  <data name="Xaml_TrackListControl_FavoriteButton_AutomationName" xml:space="preserve"><value>Add to or remove from favorites</value></data>
+  <data name="Xaml_TrackListControl_FavoriteButton_ToolTip" xml:space="preserve"><value>Add to / remove from favorites</value></data>
+  <data name="Xaml_TrackGalleryControl_FavoriteButton_ToolTip" xml:space="preserve"><value>Add to / remove from favorites</value></data>
+  <data name="Xaml_TrackGalleryControl_FavoriteButton_AutomationName" xml:space="preserve"><value>Add to or remove from favorites</value></data>
+  <data name="Xaml_AlbumPage_BackButton_AutomationName" xml:space="preserve"><value>Back to My Music</value></data>
+  <data name="Xaml_ArtistPage_BackButton_AutomationName" xml:space="preserve"><value>Back to My Music</value></data>
+  <data name="Xaml_ArtistPage_ArtistImage_ToolTip" xml:space="preserve"><value>Right-click to change artist image</value></data>
+  <data name="Xaml_ArtistPage_ChangeArtistImageMenuItem_Text" xml:space="preserve"><value>Change artist image</value></data>
+  <data name="Xaml_LibraryPage_AddFilesButton_Label" xml:space="preserve"><value>Add files</value></data>
+  <data name="Xaml_LibraryPage_AddFolderButton_Label" xml:space="preserve"><value>Add folder</value></data>
+  <data name="Xaml_LibraryPage_RefreshButton_Label" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Xaml_NowPlayingPage_FullscreenButton_AutomationName" xml:space="preserve"><value>Toggle full screen</value></data>
+  <data name="Xaml_NowPlayingPage_PreviousButton_ToolTip" xml:space="preserve"><value>Previous track</value></data>
+  <data name="Xaml_NowPlayingPage_PreviousButton_AutomationName" xml:space="preserve"><value>Previous track</value></data>
+  <data name="Xaml_NowPlayingPage_PlayPauseButton_ToolTip" xml:space="preserve"><value>Play / pause</value></data>
+  <data name="Xaml_NowPlayingPage_PlayPauseButton_AutomationName" xml:space="preserve"><value>Play or pause</value></data>
+  <data name="Xaml_NowPlayingPage_NextButton_ToolTip" xml:space="preserve"><value>Next track</value></data>
+  <data name="Xaml_NowPlayingPage_NextButton_AutomationName" xml:space="preserve"><value>Next track</value></data>
+  <data name="Xaml_NowPlayingPage_QueueButton_ToolTip" xml:space="preserve"><value>Playlist</value></data>
+  <data name="Xaml_NowPlayingPage_QueueButton_AutomationName" xml:space="preserve"><value>Playlist</value></data>
+  <data name="Xaml_PlaylistPage_BackButton_AutomationName" xml:space="preserve"><value>Back to playlists</value></data>
+  <data name="Xaml_PlaylistPage_AddTracksDialog_Title" xml:space="preserve"><value>Add local songs</value></data>
+  <data name="Xaml_PlaylistPage_AddTracksDialog_PrimaryButtonText" xml:space="preserve"><value>Add</value></data>
+  <data name="Xaml_PlaylistPage_AddTracksDialog_CloseButtonText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Xaml_SettingsPage_ShortcutsNavigationItem_Content" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="Xaml_SettingsPage_KeysHeading_Text" xml:space="preserve"><value>Window shortcuts</value></data>
+  <data name="Xaml_SettingsPage_KeysDescription_Text" xml:space="preserve"><value>Click a shortcut combination to record it. It only works while the player window is active.</value></data>
+  <data name="Xaml_SettingsPage_ResetKeysButton_Content" xml:space="preserve"><value>Reset all to defaults</value></data>
+  <data name="Xaml_SettingsPage_DefaultMusicHeading_Text" xml:space="preserve"><value>Default music player</value></data>
+  <data name="Xaml_SettingsPage_DefaultMusicDescription_Text" xml:space="preserve"><value>Register this version as an option for the current user. Registering again updates the path to Hydrogen Player; Windows confirms the default app.</value></data>
+  <data name="Xaml_SettingsPage_RegisterDefaultMusicButton_Content" xml:space="preserve"><value>Register this version</value></data>
+  <data name="Xaml_SettingsPage_UnregisterDefaultMusicButton_Content" xml:space="preserve"><value>Unregister</value></data>
+  <data name="Xaml_SettingsPage_RefreshDefaultMusicStatusButton_Content" xml:space="preserve"><value>Refresh status</value></data>
+  <data name="Xaml_SettingsPage_OpenDefaultsButton_Content" xml:space="preserve"><value>Windows default apps ↗</value></data>
+  <data name="Code_SettingsPage_LanguageRestartTitle" xml:space="preserve"><value>Restart to apply language</value></data>
+  <data name="Code_SettingsPage_LanguageRestartContent" xml:space="preserve"><value>Save the new language and restart now? Cancel keeps the current language.</value></data>
+  <data name="Code_SettingsPage_LanguageRestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="Code_App_UnhandledExceptionTitle" xml:space="preserve"><value>An error occurred</value></data>
+  <data name="Code_ArtistPage_CannotChangeArtistImage" xml:space="preserve"><value>Unable to change artist image</value></data>
+  <data name="Code_Common_AlbumCount" xml:space="preserve"><value>{0} albums</value></data>
+  <data name="Code_Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Code_Common_ChooseArtistImage" xml:space="preserve"><value>Choose artist image</value></data>
+  <data name="Code_Common_ChooseMusicFolder" xml:space="preserve"><value>Choose music folder</value></data>
+  <data name="Code_Common_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Code_Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Code_Common_ImageFiles" xml:space="preserve"><value>Image files</value></data>
+  <data name="Code_Common_NextTrack" xml:space="preserve"><value>Next track</value></data>
+  <data name="Code_Common_None" xml:space="preserve"><value>None</value></data>
+  <data name="Code_Common_NothingPlaying" xml:space="preserve"><value>Nothing playing</value></data>
+  <data name="Code_Common_OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Code_Common_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Code_Common_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Code_Common_PreviousTrack" xml:space="preserve"><value>Previous track</value></data>
+  <data name="Code_Common_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Code_Common_Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Code_Common_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Code_Common_Shuffle" xml:space="preserve"><value>Shuffle</value></data>
+  <data name="Code_Common_TrackCount" xml:space="preserve"><value>{0} songs</value></data>
+  <data name="Code_Common_UnknownAlbum" xml:space="preserve"><value>Unknown album</value></data>
+  <data name="Code_Common_UnknownArtist" xml:space="preserve"><value>Unknown artist</value></data>
+  <data name="Code_FavoritesPage_Summary" xml:space="preserve"><value>{0} / {1} favorite songs</value></data>
+  <data name="Code_Import_ImportedWithFailures" xml:space="preserve"><value>Valid songs were imported, but {0} items failed or were skipped.</value></data>
+  <data name="Code_Import_ImportFailed" xml:space="preserve"><value>Import failed: {0}</value></data>
+  <data name="Code_Import_ScanFailed" xml:space="preserve"><value>Scan failed: {0}</value></data>
+  <data name="Code_LibraryPage_AddingAndScanningFolder" xml:space="preserve"><value>Adding and scanning the music folder…</value></data>
+  <data name="Code_LibraryPage_AudioFiles" xml:space="preserve"><value>Audio files</value></data>
+  <data name="Code_LibraryPage_CannotAddFolder" xml:space="preserve"><value>Unable to add folder: {0}</value></data>
+  <data name="Code_LibraryPage_CannotOpenFilePicker" xml:space="preserve"><value>Unable to open the file picker: {0}</value></data>
+  <data name="Code_LibraryPage_CannotOpenImagePicker" xml:space="preserve"><value>Unable to open the image picker: {0}</value></data>
+  <data name="Code_LibraryPage_ChangeArtistImage" xml:space="preserve"><value>Change artist image</value></data>
+  <data name="Code_LibraryPage_ChooseMusicFiles" xml:space="preserve"><value>Choose music files</value></data>
+  <data name="Code_LibraryPage_EmptyStateDescription" xml:space="preserve"><value>Add local audio files to your library to browse and play them offline.</value></data>
+  <data name="Code_LibraryPage_EmptyStateTitle" xml:space="preserve"><value>Add some music</value></data>
+  <data name="Code_LibraryPage_FolderAdded" xml:space="preserve"><value>Music folder added.</value></data>
+  <data name="Code_LibraryPage_ImportAlreadyRunning" xml:space="preserve"><value>An import is already in progress. Please wait for it to finish.</value></data>
+  <data name="Code_LibraryPage_ImportedWithFailures" xml:space="preserve"><value>Imported {0} valid songs, but {1} items failed or were skipped.</value></data>
+  <data name="Code_LibraryPage_ImportingProgress" xml:space="preserve"><value>Importing {0}/{1}: {2}</value></data>
+  <data name="Code_LibraryPage_LibraryRefreshed" xml:space="preserve"><value>Music library refreshed.</value></data>
+  <data name="Code_LibraryPage_LoadFailed" xml:space="preserve"><value>Unable to load the music library: {0}</value></data>
+  <data name="Code_LibraryPage_LocalSongsAdded" xml:space="preserve"><value>Added {0} local songs.</value></data>
+  <data name="Code_LibraryPage_NoNewAudioFiles" xml:space="preserve"><value>No new audio files were found.</value></data>
+  <data name="Code_LibraryPage_NoSongsImportedWithFailures" xml:space="preserve"><value>No valid songs were imported; {0} items failed or were skipped.</value></data>
+  <data name="Code_LibraryPage_ScanningFolder" xml:space="preserve"><value>Scanning folder…</value></data>
+  <data name="Code_LibraryPage_ScanningMetadata" xml:space="preserve"><value>Scanning and reading music information…</value></data>
+  <data name="Code_LibraryRepository_BackupFailed" xml:space="preserve"><value>The corrupt library could not be backed up. The original file has been left untouched: {0}</value></data>
+  <data name="Code_LibraryRepository_BackupPreserved" xml:space="preserve"><value>Backup saved to {0}. Rebuilding recovers readable tracks, playlists and settings. Unreadable data may be lost or reset.</value></data>
+  <data name="Code_LibraryRepository_LoadFailed" xml:space="preserve"><value>Unable to load the music library: the JSON data is corrupt. {0}</value></data>
+  <data name="Code_LyricDisplayLine_TranslationLabel" xml:space="preserve"><value>Translation {0}</value></data>
+  <data name="Code_LyricsService_RestoreFailed" xml:space="preserve"><value>The lyrics file was replaced, but restoring it failed. The original backup has been kept at: {0}</value></data>
+  <data name="Code_MainWindow_BackupAndRebuildLibrary" xml:space="preserve"><value>Back up and rebuild library</value></data>
+  <data name="Code_MainWindow_CannotOpenAudioFile" xml:space="preserve"><value>Unable to open the current audio file.</value></data>
+  <data name="Code_MainWindow_CannotPlayTitle" xml:space="preserve"><value>Unable to play</value></data>
+  <data name="Code_MainWindow_LibraryLoadFailedTitle" xml:space="preserve"><value>Unable to load music library</value></data>
+  <data name="Code_MainWindow_LibraryRebuildFailedTitle" xml:space="preserve"><value>Unable to rebuild music library</value></data>
+  <data name="Code_MainWindow_ListeningToolsToolTip" xml:space="preserve"><value>Sleep timer</value></data>
+  <data name="Code_MainWindow_TimerAfterTrackStatus" xml:space="preserve"><value>Playback will pause when the current track ends naturally, before repeating.</value></data>
+  <data name="Code_MainWindow_TimerDefaultStatus" xml:space="preserve"><value>Choose a duration or enter a value from 1 to 720 minutes.</value></data>
+  <data name="Code_MainWindow_TimerScheduledPauseStatus" xml:space="preserve"><value>Pauses at {0} · {1} remaining</value></data>
+  <data name="Code_MusicLibraryService_AddFolderFailed" xml:space="preserve"><value>Failed to add folder: {0}</value></data>
+  <data name="Code_MusicLibraryService_EnumerateSubfoldersFailed" xml:space="preserve"><value>Failed to enumerate subfolders: {0}: {1}</value></data>
+  <data name="Code_MusicLibraryService_FolderUnavailableSkipped" xml:space="preserve"><value>Folder unavailable; skipped: {0}</value></data>
+  <data name="Code_MusicLibraryService_InvalidExistingTrackPath" xml:space="preserve"><value>An existing track has an invalid path and was ignored: {0}</value></data>
+  <data name="Code_MusicLibraryService_LibraryNotLoaded" xml:space="preserve"><value>The music library has not loaded successfully and cannot be saved.</value></data>
+  <data name="Code_MusicLibraryService_LinkFolderSkipped" xml:space="preserve"><value>Skipped a linked or junction folder: {0}</value></data>
+  <data name="Code_MusicLibraryService_PathError" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Code_MusicLibraryService_ReadFolderFailed" xml:space="preserve"><value>Failed to read folder: {0}: {1}</value></data>
+  <data name="Code_MusicLibraryService_ScanDepthLimitReached" xml:space="preserve"><value>The maximum scan depth was reached; skipped: {0}</value></data>
+  <data name="Code_MusicLibraryService_UIThreadSnapshotUnavailable" xml:space="preserve"><value>Unable to create a music library snapshot on the UI thread.</value></data>
+  <data name="Code_MusicLibraryService_UnsupportedOrInaccessibleFile" xml:space="preserve"><value>The file is inaccessible or is not a supported audio file: {0}</value></data>
+  <data name="Code_NowPlayingPage_CannotImportLyrics" xml:space="preserve"><value>Unable to import lyrics</value></data>
+  <data name="Code_NowPlayingPage_ChooseLyricsFile" xml:space="preserve"><value>Choose lyrics file</value></data>
+  <data name="Code_NowPlayingPage_EnterFullscreen" xml:space="preserve"><value>Full screen</value></data>
+  <data name="Code_NowPlayingPage_ExitFullscreen" xml:space="preserve"><value>Exit full screen</value></data>
+  <data name="Code_NowPlayingPage_ImportLyrics" xml:space="preserve"><value>Import lyrics</value></data>
+  <data name="Code_NowPlayingPage_LrcLyricsFiles" xml:space="preserve"><value>LRC lyrics files</value></data>
+  <data name="Code_PlaybackService_RepeatAll" xml:space="preserve"><value>Repeat all</value></data>
+  <data name="Code_PlaybackService_RepeatOff" xml:space="preserve"><value>Repeat: off</value></data>
+  <data name="Code_PlaybackService_RepeatOne" xml:space="preserve"><value>Repeat one</value></data>
+  <data name="Code_PlaybackService_SelectSong" xml:space="preserve"><value>Select a song from your local music library</value></data>
+  <data name="Code_PlaylistPage_DeletePlaylistContent" xml:space="preserve"><value>Delete "{0}"? The music files will not be deleted from your computer.</value></data>
+  <data name="Code_PlaylistPage_DeletePlaylistTitle" xml:space="preserve"><value>Delete playlist</value></data>
+  <data name="Code_PlaylistPage_RemoveFromPlaylist" xml:space="preserve"><value>Remove from playlist</value></data>
+  <data name="Code_PlaylistPage_RenamePlaylistTitle" xml:space="preserve"><value>Rename playlist</value></data>
+  <data name="Code_PlaylistsPage_CannotChangeCover" xml:space="preserve"><value>Unable to change playlist cover</value></data>
+  <data name="Code_PlaylistsPage_ChangeCover" xml:space="preserve"><value>Change cover</value></data>
+  <data name="Code_PlaylistsPage_ChoosePlaylistCover" xml:space="preserve"><value>Choose playlist cover</value></data>
+  <data name="Code_PlaylistsPage_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Code_PlaylistsPage_NewPlaylistTitle" xml:space="preserve"><value>New playlist</value></data>
+  <data name="Code_PlaylistsPage_PlaylistNamePlaceholder" xml:space="preserve"><value>Playlist name</value></data>
+  <data name="Code_PlaylistsPage_UnsupportedImageContent" xml:space="preserve"><value>Custom covers must be square images.&#xA;Supported formats: JPG, JPEG, PNG, BMP, WEBP.&#xA;Choose an image with equal width and height.</value></data>
+  <data name="Code_PlaylistsPage_UnsupportedImageTitle" xml:space="preserve"><value>Unsupported image</value></data>
+  <data name="Code_SearchPage_ResultSummary" xml:space="preserve"><value>{0} results</value></data>
+  <data name="Code_SettingsPage_AddingAndScanningFolder" xml:space="preserve"><value>Adding and scanning the folder…</value></data>
+  <data name="Code_SettingsPage_AssociatedFormats" xml:space="preserve"><value>Associated   {0}</value></data>
+  <data name="Code_SettingsPage_CannotSelectOrAddFolder" xml:space="preserve"><value>Unable to select or add folder: {0}</value></data>
+  <data name="Code_SettingsPage_CleanupFailed" xml:space="preserve"><value>Cleanup failed: {0}</value></data>
+  <data name="Code_SettingsPage_CleanupNoMissingSongs" xml:space="preserve"><value>Cleanup completed. No missing songs were found.</value></data>
+  <data name="Code_SettingsPage_CleanupRemovedSongs" xml:space="preserve"><value>Cleanup completed. Removed {0} missing songs.</value></data>
+  <data name="Code_SettingsPage_CleanupSkipped" xml:space="preserve"><value>Cleanup skipped: {0} folders are currently unavailable. Offline songs have been kept.</value></data>
+  <data name="Code_SettingsPage_ClearLibraryContent" xml:space="preserve"><value>Clear song records, playlists, and listening history? Audio files will not be deleted from your computer.</value></data>
+  <data name="Code_SettingsPage_ClearLibraryTitle" xml:space="preserve"><value>Clear music library</value></data>
+  <data name="Code_SettingsPage_DefaultFormatsSummary" xml:space="preserve"><value>This version opens {0} / {1} formats by default</value></data>
+  <data name="Code_SettingsPage_DefaultMusicRegistered" xml:space="preserve"><value>Registered for the current user. You still need to confirm the default app in Windows.</value></data>
+  <data name="Code_SettingsPage_DefaultMusicUnregistered" xml:space="preserve"><value>Hydrogen Player has been unregistered for the current user. Windows default app choices may still retain previous settings.</value></data>
+  <data name="Code_SettingsPage_FolderAddedScanComplete" xml:space="preserve"><value>Folder added and scan completed.</value></data>
+  <data name="Code_SettingsPage_FolderRemoved" xml:space="preserve"><value>Folder removed.</value></data>
+  <data name="Code_SettingsPage_LibraryStats" xml:space="preserve"><value>{0} songs · {1} playlists</value></data>
+  <data name="Code_SettingsPage_OtherFormats" xml:space="preserve"><value>Other formats   {0}</value></data>
+  <data name="Code_SettingsPage_RemoveFolderContent" xml:space="preserve"><value>Remove "{0}"? Imported songs will be kept, and files on your computer will not be deleted.</value></data>
+  <data name="Code_SettingsPage_RemoveFolderTitle" xml:space="preserve"><value>Remove music folder</value></data>
+  <data name="Code_SettingsPage_RemovingMissingSongs" xml:space="preserve"><value>Removing missing songs…</value></data>
+  <data name="Code_SettingsPage_ScanComplete" xml:space="preserve"><value>Scan completed.</value></data>
+  <data name="Code_SettingsPage_ScanCompleteSkippedFolders" xml:space="preserve"><value>Scan completed; skipped {0} folders that are currently unavailable.</value></data>
+  <data name="Code_SettingsPage_ScanCompleteWithFailures" xml:space="preserve"><value>Scan completed and valid songs were imported, but {0} items failed or were skipped.</value></data>
+  <data name="Code_SettingsPage_ScanningManagedFolders" xml:space="preserve"><value>Scanning managed folders…</value></data>
+  <data name="Code_SettingsPage_Shortcuts_Conflict" xml:space="preserve"><value>Already used for "{0}". Choose a different key combination.</value></data>
+  <data name="Code_SettingsPage_Shortcuts_Help" xml:space="preserve"><value>Press Ctrl or Alt with a letter, number, arrow key, or Space, and add Shift if needed. You can also use F1–F12 directly. Esc cancels.</value></data>
+  <data name="Code_SettingsPage_Shortcuts_InvalidKey" xml:space="preserve"><value>This key combination is not available.</value></data>
+  <data name="Code_SettingsPage_Shortcuts_PressCombination" xml:space="preserve"><value>Press a key combination</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ReadyToSave" xml:space="preserve"><value>Save it, or press another key combination to record again.</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ResetButton" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ResetContent" xml:space="preserve"><value>Customized and cleared shortcuts will be restored to their original settings.</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ResetTitle" xml:space="preserve"><value>Reset all shortcuts to defaults?</value></data>
+  <data name="Code_Shortcut_NotSet" xml:space="preserve"><value>Not set</value></data>
+  <data name="Code_Shortcut_PlayPause" xml:space="preserve"><value>Play / pause</value></data>
+  <data name="Code_Shortcut_Search" xml:space="preserve"><value>Search music</value></data>
+  <data name="Code_Shortcut_SleepTimer" xml:space="preserve"><value>Sleep timer</value></data>
+  <data name="Code_Shortcut_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Code_Shortcut_VolumeDown" xml:space="preserve"><value>Volume down</value></data>
+  <data name="Code_Shortcut_VolumeUp" xml:space="preserve"><value>Volume up</value></data>
+  <data name="Code_TrackContextMenu_AddToPlaylist" xml:space="preserve"><value>Add to playlist</value></data>
+  <data name="Code_TrackContextMenu_AddToFavorites" xml:space="preserve"><value>Add to favorites</value></data>
+  <data name="Code_TrackContextMenu_DeleteFailedTitle" xml:space="preserve"><value>Delete failed</value></data>
+  <data name="Code_TrackContextMenu_DeleteMusicContent" xml:space="preserve"><value>Delete this item?</value></data>
+  <data name="Code_TrackContextMenu_DeleteMusicFile" xml:space="preserve"><value>Delete music file</value></data>
+  <data name="Code_TrackContextMenu_DeleteMusicTitle" xml:space="preserve"><value>Delete music</value></data>
+  <data name="Code_TrackContextMenu_PlayNext" xml:space="preserve"><value>Play next</value></data>
+  <data name="Code_TrackContextMenu_Properties" xml:space="preserve"><value>Properties</value></data>
+  <data name="Code_TrackContextMenu_PropertyAlbum" xml:space="preserve"><value>Album: {0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyArtist" xml:space="preserve"><value>Artist: {0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyDuration" xml:space="preserve"><value>Duration: {0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyFilePath" xml:space="preserve"><value>File path: {0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyFileSize" xml:space="preserve"><value>File size: {0:0.00} MB</value></data>
+  <data name="Code_TrackContextMenu_PropertyFormat" xml:space="preserve"><value>Format: {0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyTitle" xml:space="preserve"><value>Title: {0}</value></data>
+  <data name="Code_TrackContextMenu_RemoveFromList" xml:space="preserve"><value>Remove from list</value></data>
+  <data name="Code_TrackContextMenu_SongPropertiesTitle" xml:space="preserve"><value>Song properties</value></data>
+  <data name="Code_TrackListControl_AddFavoriteToolTip" xml:space="preserve"><value>Add to favorites</value></data>
+  <data name="Code_TrackListControl_RemoveFavoriteToolTip" xml:space="preserve"><value>Remove from favorites</value></data>
+  <data name="Code_TrayIconService_AddToFavorites" xml:space="preserve"><value>Add to favorites</value></data>
+  <data name="Code_TrayIconService_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Code_TrayIconService_GlobalSettings" xml:space="preserve"><value>Global settings</value></data>
+  <data name="Code_TrayIconService_NextTrack" xml:space="preserve"><value>Next track</value></data>
+  <data name="Code_TrayIconService_PausedToolTipPrefix" xml:space="preserve"><value>Paused - </value></data>
+  <data name="Code_TrayIconService_PreviousTrack" xml:space="preserve"><value>Previous track</value></data>
+  <data name="Code_TrayIconService_RemoveFromFavorites" xml:space="preserve"><value>Remove from favorites</value></data>
+  <data name="Code_TrayIconService_RepeatAll" xml:space="preserve"><value>Repeat all</value></data>
+  <data name="Code_TrayIconService_RepeatOff" xml:space="preserve"><value>Repeat off</value></data>
+  <data name="Code_TrayIconService_RepeatOne" xml:space="preserve"><value>Repeat one</value></data>
+  <data name="Code_TrayIconService_ShowMainWindow" xml:space="preserve"><value>Show main window</value></data>
+  <data name="Code_ArtworkCleanup" xml:space="preserve"><value>Library refreshed. Removed {0} unused thumbnails.</value></data>
+<data name="Code_SelectAllTracks" xml:space="preserve"><value>Select all</value></data>
+<data name="Code_SelectedTracks" xml:space="preserve"><value>{0} selected</value></data>
+<data name="Code_TrackActions" xml:space="preserve"><value>Actions</value></data>
+<data name="Code_UnfavoriteTracks" xml:space="preserve"><value>Remove from favorites</value></data>
+<data name="Code_SelectTrack" xml:space="preserve"><value>Select</value></data>
+<data name="Code_DeleteFilesOption" xml:space="preserve"><value>Also delete audio files (Recycle Bin when available)</value></data>
+<data name="Code_DeleteScope" xml:space="preserve"><value>Remove these tracks from your library, favorites, all playlists and recent history. Local files are kept by default.</value></data>
+<data name="Code_DeleteSelection" xml:space="preserve"><value>Delete selected tracks ({0})?</value></data>
+<data name="Code_RemoveLibrary" xml:space="preserve"><value>Remove from library</value></data>
+<data name="Code_RecycleFailed" xml:space="preserve"><value>Removed from library, but {0} files could not be deleted.</value></data>
+  <data name="Code_RecoveryChanged" xml:space="preserve"><value>Library changed or backup unavailable. Restart the player and try again.</value></data>
+</root>

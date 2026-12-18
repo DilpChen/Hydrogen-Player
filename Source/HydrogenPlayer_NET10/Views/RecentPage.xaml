@@ -1,0 +1,43 @@
+<Page
+    x:Class="HydrogenPlayer.Views.RecentPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HydrogenPlayer.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+    <Grid Margin="36,24,36,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Uid="RecentPage_TextBlock_1" FontSize="30" FontWeight="Light" />
+        <TextBlock x:Uid="RecentPage_TextBlock_2"
+            Grid.Row="1"
+            Margin="0,6,0,18"
+            FontSize="13"
+            Foreground="{ThemeResource SecondaryTextBrush}" />
+
+        <controls:TrackListControl
+            x:Name="RecentTrackList"
+            Grid.Row="2"
+            TrackActivated="RecentTrackList_TrackActivated" />
+
+        <StackPanel
+            x:Name="EmptyState"
+            Grid.Row="2"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="0,24,0,0"
+            Spacing="14">
+            <TextBlock x:Uid="RecentPage_TextBlock_3" FontSize="20" />
+            <Button x:Uid="RecentPage_Button_1"
+                Padding="18,8"
+                Click="ShowLibrary_Click" />
+            <TextBlock x:Uid="RecentPage_TextBlock_4"
+                FontSize="13"
+                Foreground="{ThemeResource SecondaryTextBrush}" />
+        </StackPanel>
+    </Grid>
+</Page>

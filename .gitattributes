@@ -1,0 +1,28 @@
+* text=auto
+
+# Source and project files
+*.cs text
+*.xaml text
+*.resw text
+*.json text
+*.md text
+*.txt text
+*.slnx text
+*.csproj text
+*.manifest text
+*.svg text
+
+# Windows scripts
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets and runtime files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.dll binary
+*.exe binary
+*.winmd binary
+*.pri binary
+*.mui binary

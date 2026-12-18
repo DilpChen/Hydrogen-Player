@@ -1,0 +1,60 @@
+<Page
+    x:Class="HydrogenPlayer.Views.SearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HydrogenPlayer.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    Loaded="Page_Loaded">
+    <Page.Resources>
+        <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="{ThemeResource SystemAccentColor}" />
+        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{ThemeResource SystemAccentColor}" />
+        <Thickness x:Key="TextControlBorderThemeThicknessFocused">0,0,0,1</Thickness>
+        <Style x:Key="AccentSearchTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource AutoSuggestBoxTextBoxStyle}">
+            <Setter Property="BorderBrush" Value="{ThemeResource AccentFillColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+        </Style>
+    </Page.Resources>
+    <Grid Margin="36,24,36,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock x:Uid="PageSearch" FontSize="30" FontWeight="Light" />
+        <AutoSuggestBox x:Uid="SearchPage_AutoSuggestBox_1"
+            x:Name="SearchBoxControl"
+            Grid.Row="1"
+            Margin="0,14,0,12"
+            Width="620"
+            MinWidth="620"
+            HorizontalAlignment="Left"
+            TextBoxStyle="{StaticResource AccentSearchTextBoxStyle}" />
+        <TextBlock
+            x:Name="ResultSummary"
+            Grid.Row="1"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            FontSize="12"
+            Foreground="{ThemeResource SecondaryTextBrush}" />
+        <controls:TrackListControl
+            x:Name="SearchResults"
+            Grid.Row="2"
+            TrackActivated="SearchResults_TrackActivated" />
+        <StackPanel
+            x:Name="SearchEmptyState"
+            Grid.Row="2"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="0,24,0,0"
+            Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="14">
+                <TextBlock x:Uid="SearchPage_TextBlock_1"
+                    FontSize="20"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock x:Uid="SearchPage_TextBlock_2"
+                FontSize="13"
+                Foreground="{ThemeResource SecondaryTextBrush}" />
+        </StackPanel>
+    </Grid>
+</Page>

@@ -1,0 +1,271 @@
+<Page
+    x:Class="HydrogenPlayer.Views.NowPlayingPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    Background="#111111"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+    <Grid>
+        <Border x:Name="SolidBackground" Background="#111111" Visibility="Collapsed" />
+        <Border x:Name="GradientBackground" Visibility="Collapsed">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop x:Name="GradientStartStop" Color="#1B3A57" Offset="0" />
+                    <GradientStop Color="#111111" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+        </Border>
+        <Grid x:Name="AnimatedBackground" Background="#111111" Visibility="Collapsed">
+            <Ellipse
+                x:Name="GlowOne"
+                Width="620"
+                Height="620"
+                Margin="-180,-220,0,0"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Opacity="0.25">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop x:Name="GlowOneStartStop" Color="#4CC2FF" Offset="0" />
+                        <GradientStop x:Name="GlowOneEndStop" Color="#004CC2FF" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+            <Ellipse
+                x:Name="GlowTwo"
+                Width="720"
+                Height="720"
+                Margin="0,0,-260,-180"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Opacity="0.30">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop x:Name="GlowTwoStartStop" Color="#FF5C8A" Offset="0" />
+                        <GradientStop x:Name="GlowTwoEndStop" Color="#00FF5C8A" Offset="1" />
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+        </Grid>
+        <Image
+            x:Name="BackgroundArtImage"
+            Stretch="UniformToFill"
+            Opacity="0.22"
+            Visibility="Collapsed" />
+        <Border x:Name="CoverOverlay" Background="#99000000" />
+
+        <Grid Margin="48,32,48,32">
+            <Button
+                x:Name="FullscreenButton"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Width="42"
+                Height="42"
+                Padding="0"
+                Background="Transparent"
+                BorderThickness="0"
+                AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_FullscreenButton_AutomationName')}"
+                Click="Fullscreen_Click">
+                <SymbolIcon x:Name="FullscreenIcon" Symbol="FullScreen" Foreground="White" />
+            </Button>
+
+            <StackPanel
+                x:Name="EmptyState"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="16">
+                <TextBlock x:Uid="NowPlayingPage_TextBlock_1" FontSize="22" Foreground="White" />
+                <Button x:Uid="NowPlayingPage_Button_1" Padding="12,5" HorizontalAlignment="Center" Click="ShuffleAll_Click" />
+            </StackPanel>
+
+            <Grid
+                x:Name="NowPlayingPanel"
+                Margin="0,54,0,0"
+                Visibility="Collapsed">
+                <Grid.ContextFlyout>
+                    <MenuFlyout>
+                        <MenuFlyoutItem x:Uid="NowPlayingPage_MenuFlyoutItem_1" x:Name="ReimportLyricsMenuItem" IsEnabled="False" Click="ReimportLyrics_Click" />
+                        <MenuFlyoutItem x:Uid="NowPlayingPage_MenuFlyoutItem_2" Click="LyricsEffectSettings_Click" />
+                    </MenuFlyout>
+                </Grid.ContextFlyout>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Width="320" VerticalAlignment="Center" Spacing="22">
+                <Border Width="320" Height="320" CornerRadius="12" Background="{ThemeResource AccentBlueBrush}">
+                    <Grid>
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8D6;" FontSize="96" Foreground="{ThemeResource AccentOnColorBrush}" />
+                        <Image x:Name="TrackArtImage" Stretch="UniformToFill" Visibility="Collapsed" />
+                    </Grid>
+                </Border>
+                <StackPanel Spacing="8">
+                    <TextBlock x:Name="TrackTitle" FontSize="32" FontWeight="SemiBold" Foreground="White" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="TrackArtist" FontSize="17" Foreground="#D0D0D0" />
+                    <TextBlock x:Name="TrackAlbum" FontSize="14" Foreground="#9E9E9E" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,6" Spacing="8">
+                        <Button
+                            Width="40"
+                            Height="40"
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_PreviousButton_ToolTip')}"
+                            AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_PreviousButton_AutomationName')}"
+                            x:Name="PreviousButton" Click="PreviousButton_Click">
+                            <SymbolIcon Symbol="Previous" Foreground="White" />
+                        </Button>
+                        <Button
+                            x:Name="PlayPauseButton"
+                            Width="48"
+                            Height="48"
+                            Padding="0"
+                            Background="{ThemeResource AccentBlueBrush}"
+                            BorderThickness="0"
+                            CornerRadius="24"
+                            ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_PlayPauseButton_ToolTip')}"
+                            AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_PlayPauseButton_AutomationName')}"
+                            Click="PlayPauseButton_Click">
+                            <FontIcon
+                                x:Name="PlayPauseIcon"
+                                FontFamily="Segoe Fluent Icons"
+                                Glyph="&#xE768;"
+                                FontSize="19"
+                                Foreground="{ThemeResource AccentOnColorBrush}" />
+                        </Button>
+                        <Button
+                            Width="40"
+                            Height="40"
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_NextButton_ToolTip')}"
+                            AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_NextButton_AutomationName')}"
+                            x:Name="NextButton" Click="NextButton_Click">
+                            <SymbolIcon Symbol="Next" Foreground="White" />
+                        </Button>
+                        <Button
+                            x:Name="QueueButton"
+                            Width="40"
+                            Height="40"
+                            Padding="0"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_QueueButton_ToolTip')}"
+                            AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_QueueButton_AutomationName')}">
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8FD;" FontSize="17" Foreground="White" />
+                            <Button.Flyout>
+                                <Flyout x:Name="QueueFlyout" Placement="Top" Opening="QueueFlyout_Opening">
+                                    <Flyout.FlyoutPresenterStyle>
+                                        <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="RequestedTheme" Value="Dark" />
+                                        </Style>
+                                    </Flyout.FlyoutPresenterStyle>
+                                    <ListView
+                                        x:Name="QueueList"
+                                        MaxHeight="320"
+                                        MinWidth="280"
+                                        IsItemClickEnabled="True"
+                                        ItemClick="QueueList_ItemClick">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,4" Spacing="2">
+                                                    <TextBlock Text="{Binding Title}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock
+                                                        Text="{Binding Artist}"
+                                                        FontSize="11"
+                                                        Foreground="{ThemeResource SecondaryTextBrush}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+            <Grid Grid.Column="1" Margin="48,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <ListView
+                    x:Name="LyricsList"
+                    Grid.Row="0"
+                    Margin="0,18,0,12"
+                    ItemsSource="{x:Bind LyricLines, Mode=OneWay}"
+                    IsItemClickEnabled="True"
+                    ItemClick="LyricsList_ItemClick"
+                    SelectionMode="None"
+                    Loaded="LyricsList_Loaded"
+                    HorizontalContentAlignment="Stretch"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                    ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                    ContainerContentChanging="LyricsList_ContainerContentChanging">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="{Binding Margin}" HorizontalAlignment="Stretch" Spacing="4" RenderTransformOrigin="0.5,0">
+                                <Grid>
+                                    <TextBlock
+                                        HorizontalAlignment="Stretch"
+                                        Text="{Binding Text}"
+                                        FontSize="{Binding FontSize}"
+                                        FontFamily="{Binding FontFamily}"
+                                        TextAlignment="{Binding TextAlignment}"
+                                        FontWeight="{Binding FontWeight}"
+                                        Foreground="{Binding Foreground}"
+                                        Opacity="{Binding BaseTextOpacity}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        HorizontalAlignment="Stretch"
+                                        Text="{Binding Text}"
+                                        FontSize="{Binding FontSize}"
+                                        FontFamily="{Binding FontFamily}"
+                                        TextAlignment="{Binding TextAlignment}"
+                                        FontWeight="{Binding CurrentFontWeight}"
+                                        Foreground="{Binding Foreground}"
+                                        Opacity="{Binding CurrentLineBoldOpacity}"
+                                        IsHitTestVisible="False"
+                                        TextWrapping="Wrap" />
+                                </Grid>
+                                <TextBlock
+                                    Text="{Binding TranslationText}"
+                                    Visibility="{Binding HasTranslation, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    HorizontalAlignment="Stretch"
+                                    FontSize="{Binding SecondaryFontSize}"
+                                    FontFamily="{Binding FontFamily}"
+                                    TextAlignment="{Binding TextAlignment}"
+                                    Foreground="{Binding SecondaryBrush}"
+                                    Opacity="{Binding SecondaryOpacity}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    Text="{Binding Romanization}"
+                                    Visibility="{Binding HasRomanization, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    HorizontalAlignment="Stretch"
+                                    FontSize="{Binding SecondaryFontSize}"
+                                    FontFamily="{Binding FontFamily}"
+                                    TextAlignment="{Binding TextAlignment}"
+                                    Foreground="{Binding SecondaryBrush}"
+                                    Opacity="{Binding SecondaryOpacity}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <StackPanel x:Name="LyricsEmptyState" Grid.Row="0" Width="360" HorizontalAlignment="Left" Margin="0,24,0,12" Spacing="10">
+                    <TextBlock x:Uid="NowPlayingPage_TextBlock_2" FontSize="15" Foreground="White" />
+                    <TextBlock x:Uid="NowPlayingPage_TextBlock_3" FontSize="12" Foreground="#9E9E9E" TextWrapping="Wrap" />
+                    <Button x:Uid="NowPlayingPage_Button_2"
+                        x:Name="ImportLyricsButton"
+                        Margin="0,4,0,0"
+                        Padding="16,7"
+                        HorizontalAlignment="Left"
+                        Click="ImportLyrics_Click" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+        </Grid>
+    </Grid>
+</Page>

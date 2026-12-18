@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>HydrogenPlayer</RootNamespace>
+    <Version>0.1.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\HydrogenPlayer.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>14.0</LangVersion>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="H.NotifyIcon.WinUI" Version="2.4.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.Segmented" Version="8.3.261208" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\HydrogenPlayer.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\HydrogenPlayer.light.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\HydrogenPlayer.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\HydrogenPlayer.light.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\DefaultArtist.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\DefaultArtist.dark.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

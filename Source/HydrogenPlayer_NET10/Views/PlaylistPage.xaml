@@ -1,0 +1,104 @@
+<Page
+    x:Class="HydrogenPlayer.Views.PlaylistPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    xmlns:controls="using:HydrogenPlayer.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+    <Grid Margin="36,24,36,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Width="42"
+                Height="42"
+                Padding="0"
+                Background="Transparent"
+                BorderThickness="0"
+                AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlaylistPage_BackButton_AutomationName')}"
+                Click="Back_Click">
+                <SymbolIcon Symbol="Back" />
+            </Button>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                <TextBlock x:Uid="PlaylistPage_TextBlock_1"
+                    x:Name="PlaylistTitle"
+                    FontSize="28"
+                    FontWeight="Light" />
+                <TextBlock
+                    x:Name="PlaylistSummary"
+                    FontSize="12"
+                    Foreground="{ThemeResource SecondaryTextBrush}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <Button x:Uid="PlaylistPage_Button_1" x:Name="PlayAllButton" Padding="16,7" IsEnabled="False" Click="PlayAll_Click" />
+                <Button x:Uid="PlaylistPage_Button_2" Padding="16,7" Click="AddTracks_Click" />
+                <Button x:Uid="PlaylistPage_Button_3" Padding="16,7" Click="Rename_Click" />
+                <Button x:Uid="PlaylistPage_Button_4" Padding="16,7" Click="Delete_Click" />
+            </StackPanel>
+        </Grid>
+
+        <controls:TrackListControl
+            x:Name="TrackList"
+            Grid.Row="2"
+            Margin="0,16,0,0"
+            TrackActivated="TrackList_TrackActivated"
+            />
+
+        <StackPanel
+            x:Name="EmptyState"
+            Grid.Row="2"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="0,36,0,0"
+            Spacing="14">
+            <TextBlock x:Uid="PlaylistPage_TextBlock_2" FontSize="22" FontWeight="Light" />
+            <TextBlock x:Uid="PlaylistPage_TextBlock_3"
+                FontSize="13"
+                Foreground="{ThemeResource SecondaryTextBrush}" />
+            <Button x:Uid="PlaylistPage_Button_5" Padding="18,8" Click="AddTracks_Click" />
+        </StackPanel>
+
+        <ContentDialog
+            x:Name="AddTracksDialog"
+            Title="{x:Bind helpers:Loc.Get('Xaml_PlaylistPage_AddTracksDialog_Title')}"
+            PrimaryButtonText="{x:Bind helpers:Loc.Get('Xaml_PlaylistPage_AddTracksDialog_PrimaryButtonText')}"
+            CloseButtonText="{x:Bind helpers:Loc.Get('Xaml_PlaylistPage_AddTracksDialog_CloseButtonText')}"
+            DefaultButton="Primary">
+            <ListView
+                x:Name="AddTracksList"
+                MaxHeight="360"
+                SelectionMode="Multiple"
+                HorizontalContentAlignment="Stretch">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Height="42" Padding="6,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding Title}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="{Binding Artist}"
+                                FontSize="12"
+                                Foreground="{ThemeResource SecondaryTextBrush}"
+                                VerticalAlignment="Center"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </ContentDialog>
+    </Grid>
+</Page>

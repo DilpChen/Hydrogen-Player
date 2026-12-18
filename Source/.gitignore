@@ -1,0 +1,34 @@
+# Build outputs (dotnet / MSBuild / Visual Studio)
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Local publish artifacts
+/HydrogenPlayer_NET10_Publish/
+/artifacts/
+/publish/
+
+# Legacy and diagnostic archive (keep its README tracked)
+/archive/*
+!/archive/README.md
+
+# Test and coverage outputs
+TestResults/
+coverage/
+*.trx
+*.coverage
+*.coveragexml
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+
+/.packages/
+/.publish-staging-*/
+/Data/
+/Portable/

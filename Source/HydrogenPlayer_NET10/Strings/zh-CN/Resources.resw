@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Hydrogen Player</value></data>
+  <data name="FavoritesPage_Button_1.Content" xml:space="preserve"><value>播放全部</value></data>
+  <data name="FavoritesPage_Button_2.Content" xml:space="preserve"><value>随机播放</value></data>
+  <data name="FavoritesPage_ComboBoxItem_1.Content" xml:space="preserve"><value>全部收藏</value></data>
+  <data name="FavoritesPage_ComboBoxItem_2.Content" xml:space="preserve"><value>有歌词</value></data>
+  <data name="FavoritesPage_ComboBoxItem_3.Content" xml:space="preserve"><value>无歌词</value></data>
+  <data name="FavoritesPage_TextBlock_1.Text" xml:space="preserve"><value>还没有收藏的歌曲</value></data>
+  <data name="FavoritesPage_TextBlock_2.Text" xml:space="preserve"><value>在歌曲列表中点击五角星按钮，即可把喜欢的音乐添加到收藏夹。</value></data>
+  <data name="HomePage_Button_1.Content" xml:space="preserve"><value>浏览音乐库</value></data>
+  <data name="HomePage_Button_2.Content" xml:space="preserve"><value>查看全部</value></data>
+  <data name="HomePage_Button_3.Content" xml:space="preserve"><value>管理播放列表</value></data>
+  <data name="HomePage_TextBlock_1.Text" xml:space="preserve"><value>你的本地音乐，一目了然</value></data>
+  <data name="HomePage_TextBlock_2.Text" xml:space="preserve"><value>歌曲</value></data>
+  <data name="HomePage_TextBlock_3.Text" xml:space="preserve"><value>专辑</value></data>
+  <data name="HomePage_TextBlock_4.Text" xml:space="preserve"><value>艺术家</value></data>
+  <data name="HomePage_TextBlock_5.Text" xml:space="preserve"><value>收藏</value></data>
+  <data name="HomePage_TextBlock_6.Text" xml:space="preserve"><value>我喜欢的歌曲</value></data>
+  <data name="HomePage_TextBlock_7.Text" xml:space="preserve"><value>你还没有收藏的歌曲，点击歌曲右侧的五角星进行添加</value></data>
+  <data name="HomePage_TextBlock_8.Text" xml:space="preserve"><value>播放列表</value></data>
+  <data name="HomePage_TextBlock_9.Text" xml:space="preserve"><value>还没有播放列表，可以在左侧创建并管理本地歌单。</value></data>
+  <data name="LibraryPage_Button_1.Content" xml:space="preserve"><value>选择音乐文件夹</value></data>
+  <data name="LibraryPage_ComboBoxItem_1.Content" xml:space="preserve"><value>添加日期</value></data>
+  <data name="LibraryPage_ComboBoxItem_2.Content" xml:space="preserve"><value>字母顺序</value></data>
+  <data name="LibraryPage_ComboBoxItem_3.Content" xml:space="preserve"><value>标题</value></data>
+  <data name="LibraryPage_ComboBoxItem_4.Content" xml:space="preserve"><value>艺术家</value></data>
+  <data name="LibraryPage_ComboBoxItem_5.Content" xml:space="preserve"><value>专辑</value></data>
+  <data name="LibraryPage_ComboBoxItem_6.Content" xml:space="preserve"><value>时长</value></data>
+  <data name="LibraryPage_SegmentedItem_1.Content" xml:space="preserve"><value>歌曲</value></data>
+  <data name="LibraryPage_SegmentedItem_2.Content" xml:space="preserve"><value>歌手</value></data>
+  <data name="LibraryPage_SegmentedItem_3.Content" xml:space="preserve"><value>专辑</value></data>
+  <data name="LibraryPage_TextBlock_1.Text" xml:space="preserve"><value>0 首歌曲</value></data>
+  <data name="LibraryPage_TextBlock_2.Text" xml:space="preserve"><value>排序依据</value></data>
+  <data name="LibraryPage_TextBlock_5.Text" xml:space="preserve"><value>添加一些音乐</value></data>
+  <data name="LibraryPage_TextBlock_6.Text" xml:space="preserve"><value>将本机音频文件添加到音乐库，即可离线浏览和播放。</value></data>
+  <data name="LibraryPage_TextBlock_7.Text" xml:space="preserve"><value>正在导入音乐…</value></data>
+  <data name="MainWindow_TextBlock_1.Text" xml:space="preserve"><value>Hydrogen Player</value></data>
+  <data name="NavFavorites.Content" xml:space="preserve"><value>收藏夹</value></data>
+  <data name="NavHome.Content" xml:space="preserve"><value>主页</value></data>
+  <data name="NavLibrary.Content" xml:space="preserve"><value>我的音乐</value></data>
+  <data name="NavNowPlaying.Content" xml:space="preserve"><value>正在播放</value></data>
+  <data name="NavPlaylists.Content" xml:space="preserve"><value>播放列表</value></data>
+  <data name="NavRecent.Content" xml:space="preserve"><value>最近播放</value></data>
+  <data name="NavSearch.Content" xml:space="preserve"><value>搜索</value></data>
+  <data name="NowPlayingPage_Button_1.Content" xml:space="preserve"><value>全部随机播放</value></data>
+  <data name="NowPlayingPage_Button_2.Content" xml:space="preserve"><value>导入歌词</value></data>
+  <data name="NowPlayingPage_MenuFlyoutItem_1.Text" xml:space="preserve"><value>重新导入歌词</value></data>
+  <data name="NowPlayingPage_MenuFlyoutItem_2.Text" xml:space="preserve"><value>歌词效果设置</value></data>
+  <data name="NowPlayingPage_TextBlock_1.Text" xml:space="preserve"><value>在这里，你将看到正在播放的歌曲以及歌词。</value></data>
+  <data name="NowPlayingPage_TextBlock_2.Text" xml:space="preserve"><value>未找到这首歌的歌词</value></data>
+  <data name="NowPlayingPage_TextBlock_3.Text" xml:space="preserve"><value>已尝试读取音乐文件内嵌歌词；也可将 .lrc 文件放在歌曲同目录，或手动导入。</value></data>
+  <data name="PageFavorites.Text" xml:space="preserve"><value>收藏夹</value></data>
+  <data name="PageHome.Text" xml:space="preserve"><value>主页</value></data>
+  <data name="PageLibrary.Text" xml:space="preserve"><value>我的音乐</value></data>
+  <data name="PagePlaylists.Text" xml:space="preserve"><value>播放列表</value></data>
+  <data name="PageSearch.Text" xml:space="preserve"><value>搜索</value></data>
+  <data name="PageSettings.Text" xml:space="preserve"><value>设置</value></data>
+  <data name="PlayerBar_TextBlock_1.Text" xml:space="preserve"><value>没有播放内容</value></data>
+  <data name="PlayerBar_TextBlock_2.Text" xml:space="preserve"><value>从本地音乐库中选择歌曲</value></data>
+  <data name="PlaylistPage_Button_1.Content" xml:space="preserve"><value>播放全部</value></data>
+  <data name="PlaylistPage_Button_2.Content" xml:space="preserve"><value>添加歌曲</value></data>
+  <data name="PlaylistPage_Button_3.Content" xml:space="preserve"><value>重命名</value></data>
+  <data name="PlaylistPage_Button_4.Content" xml:space="preserve"><value>删除</value></data>
+  <data name="PlaylistPage_Button_5.Content" xml:space="preserve"><value>添加歌曲</value></data>
+  <data name="PlaylistPage_TextBlock_1.Text" xml:space="preserve"><value>播放列表</value></data>
+  <data name="PlaylistPage_TextBlock_2.Text" xml:space="preserve"><value>这个播放列表还没有歌曲</value></data>
+  <data name="PlaylistPage_TextBlock_3.Text" xml:space="preserve"><value>从本地音乐库中添加歌曲，所有更改都会保存在本机。</value></data>
+  <data name="PlaylistsPage_Button_2.Content" xml:space="preserve"><value>删除</value></data>
+  <data name="PlaylistsPage_Button_3.Content" xml:space="preserve"><value>新建播放列表</value></data>
+  <data name="PlaylistsPage_TextBlock_1.Text" xml:space="preserve"><value>还没有播放列表</value></data>
+  <data name="PlaylistsPage_TextBlock_2.Text" xml:space="preserve"><value>创建播放列表来整理本地音乐。所有列表仅保存在本机。</value></data>
+  <data name="PlaylistsPage_TextBox_1.PlaceholderText" xml:space="preserve"><value>搜索播放列表</value></data>
+  <data name="RecentPage_Button_1.Content" xml:space="preserve"><value>播放自己的音乐</value></data>
+  <data name="RecentPage_TextBlock_1.Text" xml:space="preserve"><value>最近播放</value></data>
+  <data name="RecentPage_TextBlock_2.Text" xml:space="preserve"><value>你最近听过的本地歌曲会保存在这里。</value></data>
+  <data name="RecentPage_TextBlock_3.Text" xml:space="preserve"><value>还没有播放记录</value></data>
+  <data name="RecentPage_TextBlock_4.Text" xml:space="preserve"><value>添加并播放本地音乐后，记录会自动保存在本机。</value></data>
+  <data name="SearchPage_AutoSuggestBox_1.PlaceholderText" xml:space="preserve"><value>搜索歌曲、歌手、专辑或文件名称</value></data>
+  <data name="SearchPage_TextBlock_1.Text" xml:space="preserve"><value>搜索本地音乐</value></data>
+  <data name="SearchPage_TextBlock_2.Text" xml:space="preserve"><value>输入歌曲、歌手、专辑或文件名称。</value></data>
+  <data name="SettingsPage_Button_1.Content" xml:space="preserve"><value>打开数据文件夹</value></data>
+  <data name="SettingsPage_Button_10.Content" xml:space="preserve"><value>D4</value></data>
+  <data name="SettingsPage_Button_11.Content" xml:space="preserve"><value>E4</value></data>
+  <data name="SettingsPage_Button_12.Content" xml:space="preserve"><value>F4</value></data>
+  <data name="SettingsPage_Button_13.Content" xml:space="preserve"><value>G4</value></data>
+  <data name="SettingsPage_Button_14.Content" xml:space="preserve"><value>A4</value></data>
+  <data name="SettingsPage_Button_15.Content" xml:space="preserve"><value>B4</value></data>
+  <data name="SettingsPage_Button_16.Content" xml:space="preserve"><value>C5</value></data>
+  <data name="SettingsPage_Button_17.Content" xml:space="preserve"><value>试听当前音色</value></data>
+  <data name="SettingsPage_Button_18.Content" xml:space="preserve"><value>恢复原本样式</value></data>
+  <data name="SettingsPage_Button_2.Content" xml:space="preserve"><value>清除音乐库</value></data>
+  <data name="SettingsPage_Button_3.Content" xml:space="preserve"><value>添加文件夹</value></data>
+  <data name="SettingsPage_Button_4.Content" xml:space="preserve"><value>立即扫描</value></data>
+  <data name="SettingsPage_Button_5.Content" xml:space="preserve"><value>清理缺失歌曲</value></data>
+  <data name="SettingsPage_Button_6.Content" xml:space="preserve"><value>移除</value></data>
+  <data name="SettingsPage_Button_7.Content" xml:space="preserve"><value>完成</value></data>
+  <data name="SettingsPage_Button_8.Content" xml:space="preserve"><value>跟随系统强调色</value></data>
+  <data name="SettingsPage_Button_9.Content" xml:space="preserve"><value>C4</value></data>
+  <data name="SettingsPage_ComboBoxItem_1.Content" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="SettingsPage_ComboBoxItem_10.Content" xml:space="preserve"><value>微软雅黑</value></data>
+  <data name="SettingsPage_ComboBoxItem_11.Content" xml:space="preserve"><value>Segoe UI</value></data>
+  <data name="SettingsPage_ComboBoxItem_12.Content" xml:space="preserve"><value>Arial</value></data>
+  <data name="SettingsPage_ComboBoxItem_13.Content" xml:space="preserve"><value>等线</value></data>
+  <data name="SettingsPage_ComboBoxItem_14.Content" xml:space="preserve"><value>向左</value></data>
+  <data name="SettingsPage_ComboBoxItem_15.Content" xml:space="preserve"><value>居中</value></data>
+  <data name="SettingsPage_ComboBoxItem_16.Content" xml:space="preserve"><value>向右</value></data>
+  <data name="SettingsPage_ComboBoxItem_17.Content" xml:space="preserve"><value>淡入淡出</value></data>
+  <data name="SettingsPage_ComboBoxItem_18.Content" xml:space="preserve"><value>滑动</value></data>
+  <data name="SettingsPage_ComboBoxItem_19.Content" xml:space="preserve"><value>缩放</value></data>
+  <data name="SettingsPage_ComboBoxItem_2.Content" xml:space="preserve"><value>浅色</value></data>
+  <data name="SettingsPage_ComboBoxItem_20.Content" xml:space="preserve"><value>无</value></data>
+  <data name="SettingsPage_ComboBoxItem_21.Content" xml:space="preserve"><value>封面</value></data>
+  <data name="SettingsPage_ComboBoxItem_22.Content" xml:space="preserve"><value>渐变</value></data>
+  <data name="SettingsPage_ComboBoxItem_23.Content" xml:space="preserve"><value>纯色</value></data>
+  <data name="SettingsPage_ComboBoxItem_24.Content" xml:space="preserve"><value>动态光斑</value></data>
+  <data name="SettingsPage_ComboBoxItem_3.Content" xml:space="preserve"><value>深色</value></data>
+  <data name="SettingsPage_ComboBoxItem_4.Content" xml:space="preserve"><value>平缓</value></data>
+  <data name="SettingsPage_ComboBoxItem_5.Content" xml:space="preserve"><value>流行</value></data>
+  <data name="SettingsPage_ComboBoxItem_6.Content" xml:space="preserve"><value>摇滚</value></data>
+  <data name="SettingsPage_ComboBoxItem_7.Content" xml:space="preserve"><value>爵士</value></data>
+  <data name="SettingsPage_ComboBoxItem_8.Content" xml:space="preserve"><value>重低音</value></data>
+  <data name="SettingsPage_ComboBoxItem_9.Content" xml:space="preserve"><value>自定义</value></data>
+  <data name="SettingsPage_NavigationViewItem_1.Content" xml:space="preserve"><value>文件位置</value></data>
+  <data name="SettingsPage_NavigationViewItem_2.Content" xml:space="preserve"><value>外观</value></data>
+  <data name="SettingsPage_NavigationViewItem_3.Content" xml:space="preserve"><value>声音设置</value></data>
+  <data name="SettingsPage_NavigationViewItem_4.Content" xml:space="preserve"><value>歌词效果</value></data>
+  <data name="SettingsPage_NavigationViewItem_5.Content" xml:space="preserve"><value>关于</value></data>
+  <data name="SettingsPage_SettingsCard_1.Description" xml:space="preserve"><value>音乐文件、播放列表和播放记录都保存在本机，不连接任何在线音乐服务。</value></data>
+  <data name="SettingsPage_SettingsCard_1.Header" xml:space="preserve"><value>离线与存储</value></data>
+  <data name="SettingsPage_SettingsCard_10.Header" xml:space="preserve"><value>中高音</value></data>
+  <data name="SettingsPage_SettingsCard_11.Header" xml:space="preserve"><value>高音</value></data>
+  <data name="SettingsPage_SettingsCard_12.Header" xml:space="preserve"><value>试听</value></data>
+  <data name="SettingsPage_SettingsCard_13.Description" xml:space="preserve"><value>选择歌词字体。</value></data>
+  <data name="SettingsPage_SettingsCard_13.Header" xml:space="preserve"><value>字体</value></data>
+  <data name="SettingsPage_SettingsCard_14.Description" xml:space="preserve"><value>调整歌词显示大小。</value></data>
+  <data name="SettingsPage_SettingsCard_14.Header" xml:space="preserve"><value>字号</value></data>
+  <data name="SettingsPage_SettingsCard_15.Description" xml:space="preserve"><value>调整歌词字重，范围为 100–900。</value></data>
+  <data name="SettingsPage_SettingsCard_15.Header" xml:space="preserve"><value>字体粗细</value></data>
+  <data name="SettingsPage_SettingsCard_16.Description" xml:space="preserve"><value>加粗当前歌词行，突出显示且不影响布局。</value></data>
+  <data name="SettingsPage_SettingsCard_16.Header" xml:space="preserve"><value>当前行加粗</value></data>
+  <data name="SettingsPage_SettingsCard_17.Description" xml:space="preserve"><value>选择最近使用或预选颜色。</value></data>
+  <data name="SettingsPage_SettingsCard_17.Header" xml:space="preserve"><value>字体颜色</value></data>
+  <data name="SettingsPage_SettingsCard_18.Description" xml:space="preserve"><value>选择歌词文字对齐方式。</value></data>
+  <data name="SettingsPage_SettingsCard_18.Header" xml:space="preserve"><value>对齐</value></data>
+  <data name="SettingsPage_SettingsCard_19.Description" xml:space="preserve"><value>调整歌词行与行之间的间距。</value></data>
+  <data name="SettingsPage_SettingsCard_19.Header" xml:space="preserve"><value>行间距</value></data>
+  <data name="SettingsPage_SettingsCard_2.Description" xml:space="preserve"><value>选择浅色、深色，或跟随 Windows 系统主题。</value></data>
+  <data name="SettingsPage_SettingsCard_2.Header" xml:space="preserve"><value>主题</value></data>
+  <data name="SettingsPage_SettingsCard_20.Description" xml:space="preserve"><value>当前歌词行随播放进度逐步点亮。</value></data>
+  <data name="SettingsPage_SettingsCard_20.Header" xml:space="preserve"><value>渐变高亮</value></data>
+  <data name="SettingsPage_SettingsCard_21.Description" xml:space="preserve"><value>按与当前行的距离降低周围歌词透明度。</value></data>
+  <data name="SettingsPage_SettingsCard_21.Header" xml:space="preserve"><value>周围歌词渐隐</value></data>
+  <data name="SettingsPage_SettingsCard_22.Description" xml:space="preserve"><value>显示 LRC 中带有“翻译”标记的译文行。</value></data>
+  <data name="SettingsPage_SettingsCard_22.Header" xml:space="preserve"><value>显示翻译歌词</value></data>
+  <data name="SettingsPage_SettingsCard_23.Description" xml:space="preserve"><value>在译文前显示“翻译”字样。</value></data>
+  <data name="SettingsPage_SettingsCard_23.Header" xml:space="preserve"><value>显示“翻译”标签</value></data>
+  <data name="SettingsPage_SettingsCard_24.Description" xml:space="preserve"><value>调整歌词区域整体向右偏移。</value></data>
+  <data name="SettingsPage_SettingsCard_24.Header" xml:space="preserve"><value>水平偏移</value></data>
+  <data name="SettingsPage_SettingsCard_25.Description" xml:space="preserve"><value>调整当前歌词行在歌词区域中的垂直位置。</value></data>
+  <data name="SettingsPage_SettingsCard_25.Header" xml:space="preserve"><value>当前行位置</value></data>
+  <data name="SettingsPage_SettingsCard_26.Description" xml:space="preserve"><value>整体提前或延后歌词时间，单位为毫秒。</value></data>
+  <data name="SettingsPage_SettingsCard_26.Header" xml:space="preserve"><value>歌词偏移</value></data>
+  <data name="SettingsPage_SettingsCard_27.Description" xml:space="preserve"><value>选择当前歌词行的切换效果。</value></data>
+  <data name="SettingsPage_SettingsCard_27.Header" xml:space="preserve"><value>切换动画</value></data>
+  <data name="SettingsPage_SettingsCard_28.Description" xml:space="preserve"><value>选择正在播放页的背景效果。</value></data>
+  <data name="SettingsPage_SettingsCard_28.Header" xml:space="preserve"><value>播放背景</value></data>
+  <data name="SettingsPage_SettingsCard_29.Description" xml:space="preserve"><value>使用 WinUI 3、Windows App SDK 与 Windows Community Toolkit 制作。</value></data>
+  <data name="SettingsPage_SettingsCard_29.Header" xml:space="preserve"><value>Hydrogen Player</value></data>
+  <data name="SettingsPage_SettingsCard_3.Description" xml:space="preserve"><value>选择最近使用或预选颜色，也可以自定义。</value></data>
+  <data name="SettingsPage_SettingsCard_3.Header" xml:space="preserve"><value>强调色</value></data>
+  <data name="SettingsPage_SettingsCard_30.Description" xml:space="preserve"><value>2.7.2 · MIT License · 桌面窗口、导航与用户界面。</value></data>
+  <data name="SettingsPage_SettingsCard_30.Header" xml:space="preserve"><value>Microsoft.WindowsAppSDK / WinUI 3</value></data>
+  <data name="SettingsPage_SettingsCard_31.Description" xml:space="preserve"><value>8.3.261208 · MIT License · Segmented、SettingsCard、SettingsExpander 等控件。</value></data>
+  <data name="SettingsPage_SettingsCard_31.Header" xml:space="preserve"><value>Windows Community Toolkit</value></data>
+  <data name="SettingsPage_SettingsCard_32.Description" xml:space="preserve"><value>MIT License · 应用程序运行时与基础类库。</value></data>
+  <data name="SettingsPage_SettingsCard_32.Header" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="SettingsPage_SettingsCard_6.Header" xml:space="preserve"><value>音色预设</value></data>
+  <data name="SettingsPage_SettingsCard_7.Header" xml:space="preserve"><value>低</value></data>
+  <data name="SettingsPage_SettingsCard_8.Header" xml:space="preserve"><value>中低音</value></data>
+  <data name="SettingsPage_SettingsCard_9.Header" xml:space="preserve"><value>中音</value></data>
+  <data name="SettingsPage_SettingsExpander_1.Description" xml:space="preserve"><value>管理音乐文件夹，并可手动扫描新增或变更内容。移除文件夹不会删除电脑中的音频文件。</value></data>
+  <data name="SettingsPage_SettingsExpander_1.Header" xml:space="preserve"><value>音乐文件夹</value></data>
+  <data name="SettingsPage_SettingsExpander_2.Description" xml:space="preserve"><value>调整五个频段的音色增益，并点击琴键试听。</value></data>
+  <data name="SettingsPage_SettingsExpander_2.Header" xml:space="preserve"><value>声音合成器</value></data>
+  <data name="SettingsPage_SettingsExpander_3.Description" xml:space="preserve"><value>集中调整歌词字体、字号、颜色和排版。</value></data>
+  <data name="SettingsPage_SettingsExpander_3.Header" xml:space="preserve"><value>字体</value></data>
+  <data name="SettingsPage_SettingsExpander_4.Description" xml:space="preserve"><value>本软件使用了以下开源项目与技术。</value></data>
+  <data name="SettingsPage_SettingsExpander_4.Header" xml:space="preserve"><value>开源项目</value></data>
+  <data name="SettingsPage_TextBlock_1.Text" xml:space="preserve"><value>尚未添加音乐文件夹。</value></data>
+  <data name="SettingsPage_TextBlock_10.Text" xml:space="preserve"><value>最近使用的颜色</value></data>
+  <data name="SettingsPage_TextBlock_11.Text" xml:space="preserve"><value>预选颜色</value></data>
+  <data name="AboutVersion.Text" xml:space="preserve"><value>版本 0.1.0</value></data>
+  <data name="SettingsPage_TextBlock_2.Text" xml:space="preserve"><value>最近使用的颜色</value></data>
+  <data name="SettingsPage_TextBlock_3.Text" xml:space="preserve"><value>预选颜色</value></data>
+  <data name="SettingsPage_TextBlock_4.Text" xml:space="preserve"><value>自定义颜色</value></data>
+  <data name="SettingsPage_TextBlock_5.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_6.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_7.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_8.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="SettingsPage_TextBlock_9.Text" xml:space="preserve"><value>0 dB</value></data>
+  <data name="TrackListControl_TextBlock_1.Text" xml:space="preserve"><value>#</value></data>
+  <data name="TrackListControl_TextBlock_2.Text" xml:space="preserve"><value>标题</value></data>
+  <data name="TrackListControl_TextBlock_3.Text" xml:space="preserve"><value>艺术家</value></data>
+  <data name="TrackListControl_TextBlock_4.Text" xml:space="preserve"><value>专辑</value></data>
+  <data name="TrackListControl_TextBlock_5.Text" xml:space="preserve"><value>时长</value></data>
+  <data name="SettingsPage_BackdropCard.Header" xml:space="preserve"><value>背景效果</value></data>
+  <data name="SettingsPage_BackdropCard.Description" xml:space="preserve"><value>选择无、亚克力、模糊或云母背景。</value></data>
+  <data name="SettingsPage_TrayIconCard.Header" xml:space="preserve"><value>托盘图标</value></data>
+  <data name="SettingsPage_TrayIconCard.Description" xml:space="preserve"><value>在系统托盘中显示 Hydrogen Player 图标。关闭后立即隐藏，并在下次启动时保持关闭。</value></data>
+  <data name="SettingsPage_BackdropNone.Content" xml:space="preserve"><value>无</value></data>
+  <data name="SettingsPage_BackdropAcrylic.Content" xml:space="preserve"><value>亚克力</value></data>
+  <data name="SettingsPage_BackdropBlur.Content" xml:space="preserve"><value>模糊</value></data>
+  <data name="SettingsPage_BackdropMica.Content" xml:space="preserve"><value>云母</value></data>
+  <data name="SettingsPage_LanguageCard.Header" xml:space="preserve"><value>语言</value></data>
+  <data name="SettingsPage_LanguageCard.Description" xml:space="preserve"><value>选择界面语言，重启后生效。</value></data>
+  <data name="SettingsPage_LanguageSystem.Content" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="SettingsPage_LanguageChinese.Content" xml:space="preserve"><value>中文</value></data>
+  <data name="SettingsPage_LanguageEnglish.Content" xml:space="preserve"><value>English</value></data>
+  <data name="ArtistPage_Play.Content" xml:space="preserve"><value>播放</value></data>
+  <data name="ArtistPage_Songs.Content" xml:space="preserve"><value>单曲</value></data>
+  <data name="ArtistPage_Albums.Content" xml:space="preserve"><value>专辑</value></data>
+  <data name="AlbumPage_Play.Content" xml:space="preserve"><value>播放</value></data>
+  <data name="MixLabel.Text" xml:space="preserve"><value>随机播放</value></data>
+  <data name="HomeHint.Text" xml:space="preserve"><value>打开音乐库，添加本地音乐后即可开始播放。</value></data>
+  <data name="Xaml_MainWindow_ListeningTools_AutomationName" xml:space="preserve"><value>定时暂停</value></data>
+  <data name="Xaml_MainWindow_TimerPanel_Heading" xml:space="preserve"><value>定时暂停</value></data>
+  <data name="Xaml_MainWindow_Timer15Button_Content" xml:space="preserve"><value>15 分钟</value></data>
+  <data name="Xaml_MainWindow_Timer30Button_Content" xml:space="preserve"><value>30 分钟</value></data>
+  <data name="Xaml_MainWindow_Timer60Button_Content" xml:space="preserve"><value>60 分钟</value></data>
+  <data name="Xaml_MainWindow_TimerMinutes_AutomationName" xml:space="preserve"><value>自定义分钟数</value></data>
+  <data name="Xaml_MainWindow_TimerStartButton_Content" xml:space="preserve"><value>分钟后暂停</value></data>
+  <data name="Xaml_MainWindow_FinishSongButton_Content" xml:space="preserve"><value>播完这首后暂停</value></data>
+  <data name="Xaml_MainWindow_CancelTimerButton_Content" xml:space="preserve"><value>取消定时</value></data>
+  <data name="Xaml_MainWindow_ShortcutsHeading_Text" xml:space="preserve"><value>窗口快捷键</value></data>
+  <data name="Xaml_MainWindow_CustomizeShortcutsButton_Content" xml:space="preserve"><value>自定义</value></data>
+  <data name="Xaml_ViewModeSelector_Segmented_AutomationName" xml:space="preserve"><value>视图切换</value></data>
+  <data name="Xaml_ViewModeSelector_ListItem_AutomationName" xml:space="preserve"><value>列表视图</value></data>
+  <data name="Xaml_ViewModeSelector_ListItem_ToolTip" xml:space="preserve"><value>列表视图</value></data>
+  <data name="Xaml_ViewModeSelector_ThumbnailItem_AutomationName" xml:space="preserve"><value>缩略图视图</value></data>
+  <data name="Xaml_ViewModeSelector_ThumbnailItem_ToolTip" xml:space="preserve"><value>缩略图视图</value></data>
+  <data name="Xaml_PlayerBar_SeekTrack_AutomationName" xml:space="preserve"><value>播放进度</value></data>
+  <data name="Xaml_PlayerBar_SeekTrack_ToolTip" xml:space="preserve"><value>播放进度</value></data>
+  <data name="Xaml_PlayerBar_TrackInfoButton_ToolTip" xml:space="preserve"><value>打开正在播放</value></data>
+  <data name="Xaml_PlayerBar_FavoriteButton_ToolTip" xml:space="preserve"><value>收藏/取消收藏</value></data>
+  <data name="Xaml_PlayerBar_FavoriteButton_AutomationName" xml:space="preserve"><value>收藏或取消收藏</value></data>
+  <data name="Xaml_PlayerBar_ShuffleButton_ToolTip" xml:space="preserve"><value>随机播放</value></data>
+  <data name="Xaml_PlayerBar_ShuffleButton_AutomationName" xml:space="preserve"><value>随机播放</value></data>
+  <data name="Xaml_PlayerBar_PreviousButton_ToolTip" xml:space="preserve"><value>上一首</value></data>
+  <data name="Xaml_PlayerBar_PreviousButton_AutomationName" xml:space="preserve"><value>上一首</value></data>
+  <data name="Xaml_PlayerBar_PlayButton_ToolTip" xml:space="preserve"><value>播放/暂停</value></data>
+  <data name="Xaml_PlayerBar_NextButton_ToolTip" xml:space="preserve"><value>下一首</value></data>
+  <data name="Xaml_PlayerBar_NextButton_AutomationName" xml:space="preserve"><value>下一首</value></data>
+  <data name="Xaml_PlayerBar_RepeatButton_ToolTip" xml:space="preserve"><value>循环模式</value></data>
+  <data name="Xaml_PlayerBar_RepeatButton_AutomationName" xml:space="preserve"><value>循环模式</value></data>
+  <data name="Xaml_PlayerBar_VolumeButton_ToolTip" xml:space="preserve"><value>音量</value></data>
+  <data name="Xaml_PlayerBar_VolumeButton_AutomationName" xml:space="preserve"><value>音量</value></data>
+  <data name="Xaml_PlayerBar_VolumeMuteButton_AutomationName" xml:space="preserve"><value>静音或取消静音</value></data>
+  <data name="Xaml_PlayerBar_QueueButton_ToolTip" xml:space="preserve"><value>播放队列</value></data>
+  <data name="Xaml_PlayerBar_QueueButton_AutomationName" xml:space="preserve"><value>播放队列</value></data>
+  <data name="Xaml_TrackListControl_FavoriteButton_AutomationName" xml:space="preserve"><value>收藏或取消收藏</value></data>
+  <data name="Xaml_TrackListControl_FavoriteButton_ToolTip" xml:space="preserve"><value>收藏/取消收藏</value></data>
+  <data name="Xaml_TrackGalleryControl_FavoriteButton_ToolTip" xml:space="preserve"><value>收藏/取消收藏</value></data>
+  <data name="Xaml_TrackGalleryControl_FavoriteButton_AutomationName" xml:space="preserve"><value>收藏或取消收藏</value></data>
+  <data name="Xaml_AlbumPage_BackButton_AutomationName" xml:space="preserve"><value>返回我的音乐</value></data>
+  <data name="Xaml_ArtistPage_BackButton_AutomationName" xml:space="preserve"><value>返回我的音乐</value></data>
+  <data name="Xaml_ArtistPage_ArtistImage_ToolTip" xml:space="preserve"><value>右键更改歌手图片</value></data>
+  <data name="Xaml_ArtistPage_ChangeArtistImageMenuItem_Text" xml:space="preserve"><value>更改歌手图片</value></data>
+  <data name="Xaml_LibraryPage_AddFilesButton_Label" xml:space="preserve"><value>添加文件</value></data>
+  <data name="Xaml_LibraryPage_AddFolderButton_Label" xml:space="preserve"><value>添加文件夹</value></data>
+  <data name="Xaml_LibraryPage_RefreshButton_Label" xml:space="preserve"><value>刷新</value></data>
+  <data name="Xaml_NowPlayingPage_FullscreenButton_AutomationName" xml:space="preserve"><value>切换全屏</value></data>
+  <data name="Xaml_NowPlayingPage_PreviousButton_ToolTip" xml:space="preserve"><value>上一首</value></data>
+  <data name="Xaml_NowPlayingPage_PreviousButton_AutomationName" xml:space="preserve"><value>上一首</value></data>
+  <data name="Xaml_NowPlayingPage_PlayPauseButton_ToolTip" xml:space="preserve"><value>播放/暂停</value></data>
+  <data name="Xaml_NowPlayingPage_PlayPauseButton_AutomationName" xml:space="preserve"><value>播放或暂停</value></data>
+  <data name="Xaml_NowPlayingPage_NextButton_ToolTip" xml:space="preserve"><value>下一首</value></data>
+  <data name="Xaml_NowPlayingPage_NextButton_AutomationName" xml:space="preserve"><value>下一首</value></data>
+  <data name="Xaml_NowPlayingPage_QueueButton_ToolTip" xml:space="preserve"><value>播放列表</value></data>
+  <data name="Xaml_NowPlayingPage_QueueButton_AutomationName" xml:space="preserve"><value>播放列表</value></data>
+  <data name="Xaml_PlaylistPage_BackButton_AutomationName" xml:space="preserve"><value>返回播放列表</value></data>
+  <data name="Xaml_PlaylistPage_AddTracksDialog_Title" xml:space="preserve"><value>添加本地歌曲</value></data>
+  <data name="Xaml_PlaylistPage_AddTracksDialog_PrimaryButtonText" xml:space="preserve"><value>添加</value></data>
+  <data name="Xaml_PlaylistPage_AddTracksDialog_CloseButtonText" xml:space="preserve"><value>取消</value></data>
+  <data name="Xaml_SettingsPage_ShortcutsNavigationItem_Content" xml:space="preserve"><value>快捷键</value></data>
+  <data name="Xaml_SettingsPage_KeysHeading_Text" xml:space="preserve"><value>窗口快捷键</value></data>
+  <data name="Xaml_SettingsPage_KeysDescription_Text" xml:space="preserve"><value>点击组合键进行录制。仅在播放器窗口内生效。</value></data>
+  <data name="Xaml_SettingsPage_ResetKeysButton_Content" xml:space="preserve"><value>恢复全部默认</value></data>
+  <data name="Xaml_SettingsPage_DefaultMusicHeading_Text" xml:space="preserve"><value>默认音乐播放器</value></data>
+  <data name="Xaml_SettingsPage_DefaultMusicDescription_Text" xml:space="preserve"><value>注册供当前用户选择。重新注册会更新 Hydrogen Player 的路径，默认应用由 Windows 确认。</value></data>
+  <data name="Xaml_SettingsPage_RegisterDefaultMusicButton_Content" xml:space="preserve"><value>注册此版本</value></data>
+  <data name="Xaml_SettingsPage_UnregisterDefaultMusicButton_Content" xml:space="preserve"><value>取消注册</value></data>
+  <data name="Xaml_SettingsPage_RefreshDefaultMusicStatusButton_Content" xml:space="preserve"><value>刷新状态</value></data>
+  <data name="Xaml_SettingsPage_OpenDefaultsButton_Content" xml:space="preserve"><value>Windows 默认应用 ↗</value></data>
+  <data name="Code_SettingsPage_LanguageRestartTitle" xml:space="preserve"><value>重启以应用语言</value></data>
+  <data name="Code_SettingsPage_LanguageRestartContent" xml:space="preserve"><value>保存新语言并立即重启播放器？取消将保留原来的语言。</value></data>
+  <data name="Code_SettingsPage_LanguageRestartNow" xml:space="preserve"><value>立即重启</value></data>
+  <data name="Code_App_UnhandledExceptionTitle" xml:space="preserve"><value>发生错误</value></data>
+  <data name="Code_ArtistPage_CannotChangeArtistImage" xml:space="preserve"><value>无法更换歌手图片</value></data>
+  <data name="Code_Common_AlbumCount" xml:space="preserve"><value>{0} 张专辑</value></data>
+  <data name="Code_Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Code_Common_ChooseArtistImage" xml:space="preserve"><value>选择歌手图片</value></data>
+  <data name="Code_Common_ChooseMusicFolder" xml:space="preserve"><value>选择音乐文件夹</value></data>
+  <data name="Code_Common_Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Code_Common_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Code_Common_ImageFiles" xml:space="preserve"><value>图片文件</value></data>
+  <data name="Code_Common_NextTrack" xml:space="preserve"><value>下一首</value></data>
+  <data name="Code_Common_None" xml:space="preserve"><value>无</value></data>
+  <data name="Code_Common_NothingPlaying" xml:space="preserve"><value>没有播放内容</value></data>
+  <data name="Code_Common_OK" xml:space="preserve"><value>确定</value></data>
+  <data name="Code_Common_Pause" xml:space="preserve"><value>暂停</value></data>
+  <data name="Code_Common_Play" xml:space="preserve"><value>播放</value></data>
+  <data name="Code_Common_PreviousTrack" xml:space="preserve"><value>上一首</value></data>
+  <data name="Code_Common_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Code_Common_Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="Code_Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Code_Common_Shuffle" xml:space="preserve"><value>随机播放</value></data>
+  <data name="Code_Common_TrackCount" xml:space="preserve"><value>{0} 首歌曲</value></data>
+  <data name="Code_Common_UnknownAlbum" xml:space="preserve"><value>未知专辑</value></data>
+  <data name="Code_Common_UnknownArtist" xml:space="preserve"><value>未知艺术家</value></data>
+  <data name="Code_FavoritesPage_Summary" xml:space="preserve"><value>{0} / {1} 首收藏歌曲</value></data>
+  <data name="Code_Import_ImportedWithFailures" xml:space="preserve"><value>已导入有效歌曲，但 {0} 项处理失败或跳过。</value></data>
+  <data name="Code_Import_ImportFailed" xml:space="preserve"><value>导入失败：{0}</value></data>
+  <data name="Code_Import_ScanFailed" xml:space="preserve"><value>扫描失败：{0}</value></data>
+  <data name="Code_LibraryPage_AddingAndScanningFolder" xml:space="preserve"><value>正在添加并扫描音乐文件夹…</value></data>
+  <data name="Code_LibraryPage_AudioFiles" xml:space="preserve"><value>音频文件</value></data>
+  <data name="Code_LibraryPage_CannotAddFolder" xml:space="preserve"><value>无法添加文件夹：{0}</value></data>
+  <data name="Code_LibraryPage_CannotOpenFilePicker" xml:space="preserve"><value>无法打开文件选择窗口：{0}</value></data>
+  <data name="Code_LibraryPage_CannotOpenImagePicker" xml:space="preserve"><value>无法打开图片选择窗口：{0}</value></data>
+  <data name="Code_LibraryPage_ChangeArtistImage" xml:space="preserve"><value>更改歌手图片</value></data>
+  <data name="Code_LibraryPage_ChooseMusicFiles" xml:space="preserve"><value>选择音乐文件</value></data>
+  <data name="Code_LibraryPage_EmptyStateDescription" xml:space="preserve"><value>将本机音频文件添加到音乐库，即可离线浏览和播放。</value></data>
+  <data name="Code_LibraryPage_EmptyStateTitle" xml:space="preserve"><value>添加一些音乐</value></data>
+  <data name="Code_LibraryPage_FolderAdded" xml:space="preserve"><value>音乐文件夹已添加。</value></data>
+  <data name="Code_LibraryPage_ImportAlreadyRunning" xml:space="preserve"><value>当前已有导入任务正在运行，请等待完成。</value></data>
+  <data name="Code_LibraryPage_ImportedWithFailures" xml:space="preserve"><value>已导入 {0} 首有效歌曲，但 {1} 项处理失败或跳过。</value></data>
+  <data name="Code_LibraryPage_ImportingProgress" xml:space="preserve"><value>正在导入 {0}/{1}：{2}</value></data>
+  <data name="Code_LibraryPage_LibraryRefreshed" xml:space="preserve"><value>音乐库已刷新。</value></data>
+  <data name="Code_LibraryPage_LoadFailed" xml:space="preserve"><value>无法加载音乐库：{0}</value></data>
+  <data name="Code_LibraryPage_LocalSongsAdded" xml:space="preserve"><value>已添加 {0} 首本地歌曲。</value></data>
+  <data name="Code_LibraryPage_NoNewAudioFiles" xml:space="preserve"><value>没有发现新的音频文件。</value></data>
+  <data name="Code_LibraryPage_NoSongsImportedWithFailures" xml:space="preserve"><value>没有导入有效歌曲，{0} 项处理失败或跳过。</value></data>
+  <data name="Code_LibraryPage_ScanningFolder" xml:space="preserve"><value>正在扫描文件夹…</value></data>
+  <data name="Code_LibraryPage_ScanningMetadata" xml:space="preserve"><value>正在扫描并读取音乐信息…</value></data>
+  <data name="Code_LibraryRepository_BackupFailed" xml:space="preserve"><value>损坏的音乐库无法备份，原文件保持不变：{0}</value></data>
+  <data name="Code_LibraryRepository_BackupPreserved" xml:space="preserve"><value>原文件已备份到 {0}。重建时会尽量恢复可读取的歌曲、歌单和设置，无法恢复的内容可能丢失或恢复默认值。</value></data>
+  <data name="Code_LibraryRepository_LoadFailed" xml:space="preserve"><value>无法加载音乐库：JSON 数据已损坏。{0}</value></data>
+  <data name="Code_LyricDisplayLine_TranslationLabel" xml:space="preserve"><value>翻译 {0}</value></data>
+  <data name="Code_LyricsService_RestoreFailed" xml:space="preserve"><value>歌词文件已替换，但恢复失败；原文件备份保留在：{0}</value></data>
+  <data name="Code_MainWindow_BackupAndRebuildLibrary" xml:space="preserve"><value>备份并重建音乐库</value></data>
+  <data name="Code_MainWindow_CannotOpenAudioFile" xml:space="preserve"><value>无法打开当前音频文件。</value></data>
+  <data name="Code_MainWindow_CannotPlayTitle" xml:space="preserve"><value>无法播放</value></data>
+  <data name="Code_MainWindow_LibraryLoadFailedTitle" xml:space="preserve"><value>无法加载音乐库</value></data>
+  <data name="Code_MainWindow_LibraryRebuildFailedTitle" xml:space="preserve"><value>无法重建音乐库</value></data>
+  <data name="Code_MainWindow_ListeningToolsToolTip" xml:space="preserve"><value>定时暂停</value></data>
+  <data name="Code_MainWindow_TimerAfterTrackStatus" xml:space="preserve"><value>下一次歌曲自然结束时暂停，优先于循环。</value></data>
+  <data name="Code_MainWindow_TimerDefaultStatus" xml:space="preserve"><value>选择时长，或输入 1 到 720 分钟。</value></data>
+  <data name="Code_MainWindow_TimerScheduledPauseStatus" xml:space="preserve"><value>将在 {0} 暂停播放，剩余 {1}</value></data>
+  <data name="Code_MusicLibraryService_AddFolderFailed" xml:space="preserve"><value>添加文件夹失败：{0}</value></data>
+  <data name="Code_MusicLibraryService_EnumerateSubfoldersFailed" xml:space="preserve"><value>枚举子文件夹失败：{0}：{1}</value></data>
+  <data name="Code_MusicLibraryService_FolderUnavailableSkipped" xml:space="preserve"><value>文件夹不可用，已跳过：{0}</value></data>
+  <data name="Code_MusicLibraryService_InvalidExistingTrackPath" xml:space="preserve"><value>已有曲目路径无效，已忽略：{0}</value></data>
+  <data name="Code_MusicLibraryService_LibraryNotLoaded" xml:space="preserve"><value>音乐库尚未成功加载，无法保存。</value></data>
+  <data name="Code_MusicLibraryService_LinkFolderSkipped" xml:space="preserve"><value>已跳过链接或 junction 文件夹：{0}</value></data>
+  <data name="Code_MusicLibraryService_PathError" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="Code_MusicLibraryService_ReadFolderFailed" xml:space="preserve"><value>读取文件夹失败：{0}：{1}</value></data>
+  <data name="Code_MusicLibraryService_ScanDepthLimitReached" xml:space="preserve"><value>已达到扫描深度上限，已跳过：{0}</value></data>
+  <data name="Code_MusicLibraryService_UIThreadSnapshotUnavailable" xml:space="preserve"><value>无法在 UI 线程创建音乐库快照。</value></data>
+  <data name="Code_MusicLibraryService_UnsupportedOrInaccessibleFile" xml:space="preserve"><value>无法访问或不是受支持的音频文件：{0}</value></data>
+  <data name="Code_NowPlayingPage_CannotImportLyrics" xml:space="preserve"><value>无法导入歌词</value></data>
+  <data name="Code_NowPlayingPage_ChooseLyricsFile" xml:space="preserve"><value>选择歌词文件</value></data>
+  <data name="Code_NowPlayingPage_EnterFullscreen" xml:space="preserve"><value>全屏显示</value></data>
+  <data name="Code_NowPlayingPage_ExitFullscreen" xml:space="preserve"><value>退出全屏</value></data>
+  <data name="Code_NowPlayingPage_ImportLyrics" xml:space="preserve"><value>导入歌词</value></data>
+  <data name="Code_NowPlayingPage_LrcLyricsFiles" xml:space="preserve"><value>LRC 歌词文件</value></data>
+  <data name="Code_PlaybackService_RepeatAll" xml:space="preserve"><value>列表循环</value></data>
+  <data name="Code_PlaybackService_RepeatOff" xml:space="preserve"><value>循环：关闭</value></data>
+  <data name="Code_PlaybackService_RepeatOne" xml:space="preserve"><value>单曲循环</value></data>
+  <data name="Code_PlaybackService_SelectSong" xml:space="preserve"><value>从本地音乐库中选择歌曲</value></data>
+  <data name="Code_PlaylistPage_DeletePlaylistContent" xml:space="preserve"><value>确定删除“{0}”吗？音乐文件不会从电脑中删除。</value></data>
+  <data name="Code_PlaylistPage_DeletePlaylistTitle" xml:space="preserve"><value>删除播放列表</value></data>
+  <data name="Code_PlaylistPage_RemoveFromPlaylist" xml:space="preserve"><value>从播放列表移除</value></data>
+  <data name="Code_PlaylistPage_RenamePlaylistTitle" xml:space="preserve"><value>重命名播放列表</value></data>
+  <data name="Code_PlaylistsPage_CannotChangeCover" xml:space="preserve"><value>无法更换播放列表封面</value></data>
+  <data name="Code_PlaylistsPage_ChangeCover" xml:space="preserve"><value>更换封面</value></data>
+  <data name="Code_PlaylistsPage_ChoosePlaylistCover" xml:space="preserve"><value>选择播放列表封面</value></data>
+  <data name="Code_PlaylistsPage_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="Code_PlaylistsPage_NewPlaylistTitle" xml:space="preserve"><value>新建播放列表</value></data>
+  <data name="Code_PlaylistsPage_PlaylistNamePlaceholder" xml:space="preserve"><value>播放列表名称</value></data>
+  <data name="Code_PlaylistsPage_UnsupportedImageContent" xml:space="preserve"><value>自定义封面仅支持方形图片。&#xA;支持格式：JPG、JPEG、PNG、BMP、WEBP。&#xA;请选择宽度与高度相同的图片。</value></data>
+  <data name="Code_PlaylistsPage_UnsupportedImageTitle" xml:space="preserve"><value>不支持的图片</value></data>
+  <data name="Code_SearchPage_ResultSummary" xml:space="preserve"><value>{0} 个结果</value></data>
+  <data name="Code_SettingsPage_AddingAndScanningFolder" xml:space="preserve"><value>正在添加并扫描文件夹…</value></data>
+  <data name="Code_SettingsPage_AssociatedFormats" xml:space="preserve"><value>已关联   {0}</value></data>
+  <data name="Code_SettingsPage_CannotSelectOrAddFolder" xml:space="preserve"><value>无法选择或添加文件夹：{0}</value></data>
+  <data name="Code_SettingsPage_CleanupFailed" xml:space="preserve"><value>清理失败：{0}</value></data>
+  <data name="Code_SettingsPage_CleanupNoMissingSongs" xml:space="preserve"><value>清理完成，没有发现缺失歌曲。</value></data>
+  <data name="Code_SettingsPage_CleanupRemovedSongs" xml:space="preserve"><value>清理完成，已移除 {0} 首缺失歌曲。</value></data>
+  <data name="Code_SettingsPage_CleanupSkipped" xml:space="preserve"><value>已跳过清理：有 {0} 个文件夹当前不可用，离线歌曲已保留。</value></data>
+  <data name="Code_SettingsPage_ClearLibraryContent" xml:space="preserve"><value>确定清除歌曲记录、播放列表和播放历史吗？音频文件不会从电脑中删除。</value></data>
+  <data name="Code_SettingsPage_ClearLibraryTitle" xml:space="preserve"><value>清除音乐库</value></data>
+  <data name="Code_SettingsPage_DefaultFormatsSummary" xml:space="preserve"><value>此版本默认打开 {0} / {1} 种格式</value></data>
+  <data name="Code_SettingsPage_DefaultMusicRegistered" xml:space="preserve"><value>已注册到当前用户。更改默认应用仍需在 Windows 中确认。</value></data>
+  <data name="Code_SettingsPage_DefaultMusicUnregistered" xml:space="preserve"><value>已取消当前用户的 Hydrogen Player 注册。Windows 的默认应用选择可能仍保留原设置。</value></data>
+  <data name="Code_SettingsPage_FolderAddedScanComplete" xml:space="preserve"><value>文件夹已添加，扫描完成。</value></data>
+  <data name="Code_SettingsPage_FolderRemoved" xml:space="preserve"><value>文件夹已移除。</value></data>
+  <data name="Code_SettingsPage_LibraryStats" xml:space="preserve"><value>{0} 首歌曲 · {1} 个播放列表</value></data>
+  <data name="Code_SettingsPage_OtherFormats" xml:space="preserve"><value>其余格式   {0}</value></data>
+  <data name="Code_SettingsPage_RemoveFolderContent" xml:space="preserve"><value>确定移除“{0}”吗？已导入的歌曲会保留，电脑中的文件不会被删除。</value></data>
+  <data name="Code_SettingsPage_RemoveFolderTitle" xml:space="preserve"><value>移除音乐文件夹</value></data>
+  <data name="Code_SettingsPage_RemovingMissingSongs" xml:space="preserve"><value>正在清理缺失歌曲…</value></data>
+  <data name="Code_SettingsPage_ScanComplete" xml:space="preserve"><value>扫描完成。</value></data>
+  <data name="Code_SettingsPage_ScanCompleteSkippedFolders" xml:space="preserve"><value>扫描完成；已跳过 {0} 个当前不可用的文件夹。</value></data>
+  <data name="Code_SettingsPage_ScanCompleteWithFailures" xml:space="preserve"><value>扫描完成，已导入有效歌曲，但 {0} 项处理失败或跳过。</value></data>
+  <data name="Code_SettingsPage_ScanningManagedFolders" xml:space="preserve"><value>正在扫描已管理的文件夹…</value></data>
+  <data name="Code_SettingsPage_Shortcuts_Conflict" xml:space="preserve"><value>已用于「{0}」，请换一个组合键。</value></data>
+  <data name="Code_SettingsPage_Shortcuts_Help" xml:space="preserve"><value>按 Ctrl 或 Alt 加字母、数字、方向键或空格，可叠加 Shift。也可直接使用 F1–F12。Esc 取消。</value></data>
+  <data name="Code_SettingsPage_Shortcuts_InvalidKey" xml:space="preserve"><value>此按键不可用。</value></data>
+  <data name="Code_SettingsPage_Shortcuts_PressCombination" xml:space="preserve"><value>请按下组合键</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ReadyToSave" xml:space="preserve"><value>可以保存，或直接按下其他组合键重新录制。</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ResetButton" xml:space="preserve"><value>恢复默认</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ResetContent" xml:space="preserve"><value>自定义和已清除的快捷键都将恢复为初始设置。</value></data>
+  <data name="Code_SettingsPage_Shortcuts_ResetTitle" xml:space="preserve"><value>恢复全部默认快捷键？</value></data>
+  <data name="Code_Shortcut_NotSet" xml:space="preserve"><value>未设置</value></data>
+  <data name="Code_Shortcut_PlayPause" xml:space="preserve"><value>播放 / 暂停</value></data>
+  <data name="Code_Shortcut_Search" xml:space="preserve"><value>搜索音乐</value></data>
+  <data name="Code_Shortcut_SleepTimer" xml:space="preserve"><value>定时暂停</value></data>
+  <data name="Code_Shortcut_Space" xml:space="preserve"><value>空格</value></data>
+  <data name="Code_Shortcut_VolumeDown" xml:space="preserve"><value>减小音量</value></data>
+  <data name="Code_Shortcut_VolumeUp" xml:space="preserve"><value>增大音量</value></data>
+  <data name="Code_TrackContextMenu_AddToPlaylist" xml:space="preserve"><value>加入到播放列表</value></data>
+  <data name="Code_TrackContextMenu_AddToFavorites" xml:space="preserve"><value>加入到收藏夹</value></data>
+  <data name="Code_TrackContextMenu_DeleteFailedTitle" xml:space="preserve"><value>删除失败</value></data>
+  <data name="Code_TrackContextMenu_DeleteMusicContent" xml:space="preserve"><value>是否要删除此项？</value></data>
+  <data name="Code_TrackContextMenu_DeleteMusicFile" xml:space="preserve"><value>删除音乐文件</value></data>
+  <data name="Code_TrackContextMenu_DeleteMusicTitle" xml:space="preserve"><value>删除音乐</value></data>
+  <data name="Code_TrackContextMenu_PlayNext" xml:space="preserve"><value>下一首播放</value></data>
+  <data name="Code_TrackContextMenu_Properties" xml:space="preserve"><value>属性</value></data>
+  <data name="Code_TrackContextMenu_PropertyAlbum" xml:space="preserve"><value>专辑：{0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyArtist" xml:space="preserve"><value>艺术家：{0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyDuration" xml:space="preserve"><value>时长：{0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyFilePath" xml:space="preserve"><value>文件路径：{0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyFileSize" xml:space="preserve"><value>文件大小：{0:0.00} MB</value></data>
+  <data name="Code_TrackContextMenu_PropertyFormat" xml:space="preserve"><value>格式：{0}</value></data>
+  <data name="Code_TrackContextMenu_PropertyTitle" xml:space="preserve"><value>标题：{0}</value></data>
+  <data name="Code_TrackContextMenu_RemoveFromList" xml:space="preserve"><value>从列表中删除</value></data>
+  <data name="Code_TrackContextMenu_SongPropertiesTitle" xml:space="preserve"><value>歌曲属性</value></data>
+  <data name="Code_TrackListControl_AddFavoriteToolTip" xml:space="preserve"><value>收藏</value></data>
+  <data name="Code_TrackListControl_RemoveFavoriteToolTip" xml:space="preserve"><value>取消收藏</value></data>
+  <data name="Code_TrayIconService_AddToFavorites" xml:space="preserve"><value>添加到我喜欢</value></data>
+  <data name="Code_TrayIconService_Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Code_TrayIconService_GlobalSettings" xml:space="preserve"><value>全局设置</value></data>
+  <data name="Code_TrayIconService_NextTrack" xml:space="preserve"><value>下一曲</value></data>
+  <data name="Code_TrayIconService_PausedToolTipPrefix" xml:space="preserve"><value>已暂停 - </value></data>
+  <data name="Code_TrayIconService_PreviousTrack" xml:space="preserve"><value>上一曲</value></data>
+  <data name="Code_TrayIconService_RemoveFromFavorites" xml:space="preserve"><value>从我喜欢移除</value></data>
+  <data name="Code_TrayIconService_RepeatAll" xml:space="preserve"><value>列表循环</value></data>
+  <data name="Code_TrayIconService_RepeatOff" xml:space="preserve"><value>不循环</value></data>
+  <data name="Code_TrayIconService_RepeatOne" xml:space="preserve"><value>单曲循环</value></data>
+  <data name="Code_TrayIconService_ShowMainWindow" xml:space="preserve"><value>显示主窗口</value></data>
+  <data name="Code_ArtworkCleanup" xml:space="preserve"><value>音乐库已刷新，清理了 {0} 张无用缩略图。</value></data>
+<data name="Code_SelectAllTracks" xml:space="preserve"><value>全选</value></data>
+<data name="Code_SelectedTracks" xml:space="preserve"><value>已选 {0} 首</value></data>
+<data name="Code_TrackActions" xml:space="preserve"><value>批量操作</value></data>
+<data name="Code_UnfavoriteTracks" xml:space="preserve"><value>取消收藏</value></data>
+<data name="Code_SelectTrack" xml:space="preserve"><value>多选</value></data>
+<data name="Code_DeleteFilesOption" xml:space="preserve"><value>同时删除本地音乐文件（优先移至回收站）</value></data>
+<data name="Code_DeleteScope" xml:space="preserve"><value>将从音乐库、收藏、所有歌单和最近播放中移除以下歌曲。默认保留本地文件。</value></data>
+<data name="Code_DeleteSelection" xml:space="preserve"><value>删除选中的 {0} 首歌曲？</value></data>
+<data name="Code_RemoveLibrary" xml:space="preserve"><value>从音乐库移除</value></data>
+<data name="Code_RecycleFailed" xml:space="preserve"><value>已从音乐库移除，但有 {0} 个文件未能删除。</value></data>
+  <data name="Code_RecoveryChanged" xml:space="preserve"><value>音乐库已变化或备份不可用，请重启播放器后重试。</value></data>
+</root>

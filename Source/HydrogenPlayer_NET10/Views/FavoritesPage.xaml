@@ -1,0 +1,81 @@
+<Page
+    x:Class="HydrogenPlayer.Views.FavoritesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HydrogenPlayer.Controls"
+    Background="{ThemeResource AppBackgroundBrush}"
+    Loaded="Page_Loaded"
+    Unloaded="Page_Unloaded">
+    <Grid Margin="36,24,36,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Uid="PageFavorites" FontSize="30" FontWeight="Light" />
+                <TextBlock
+                    x:Name="SummaryText"
+                    Margin="0,4,0,0"
+                    FontSize="12"
+                    Foreground="{ThemeResource SecondaryTextBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <ComboBox
+                    x:Name="FilterComboBox"
+                    MinWidth="160"
+                    SelectedIndex="0"
+                    SelectionChanged="Filter_SelectionChanged">
+                    <ComboBoxItem x:Uid="FavoritesPage_ComboBoxItem_1" Tag="all" />
+                    <ComboBoxItem x:Uid="FavoritesPage_ComboBoxItem_2" Tag="lyrics" />
+                    <ComboBoxItem x:Uid="FavoritesPage_ComboBoxItem_3" Tag="nolyrics" />
+                </ComboBox>
+                <Button x:Uid="FavoritesPage_Button_1" x:Name="PlayAllButton" Padding="16,7" IsEnabled="False" Click="PlayAll_Click" />
+                <Button x:Uid="FavoritesPage_Button_2" x:Name="ShuffleButton" Padding="16,7" IsEnabled="False" Click="Shuffle_Click" />
+            </StackPanel>
+            <controls:ViewModeSelector x:Name="ViewSelector" Grid.Column="1" VerticalAlignment="Center" SelectionChanged="ViewMode_SelectionChanged" />
+        </Grid>
+
+        <controls:TrackListControl
+            x:Name="TrackList"
+            Grid.Row="3"
+            Margin="0,14,0,0"
+            TrackActivated="TrackList_TrackActivated" />
+
+        <controls:TrackGalleryControl
+            x:Name="TrackGallery"
+            Grid.Row="3"
+            Margin="0,14,0,0"
+            TrackActivated="TrackList_TrackActivated"
+            Visibility="Collapsed" />
+
+        <StackPanel
+            x:Name="EmptyState"
+            Grid.Row="3"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Margin="0,36,0,0"
+            Spacing="14">
+            <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+                <TextBlock x:Uid="FavoritesPage_TextBlock_1" FontSize="22" FontWeight="Light" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock x:Uid="FavoritesPage_TextBlock_2"
+                FontSize="13"
+                Foreground="{ThemeResource SecondaryTextBrush}" />
+        </StackPanel>
+    </Grid>
+</Page>
