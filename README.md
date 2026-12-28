@@ -1,7 +1,7 @@
 # Hydrogen Player
 
 Hydrogen Player 是一个面向 Windows 10 (1809及以上版本) 及Windows 11 x64 的本地音乐播放器，使用 C#、WinUI 3、.NET 10 和 Windows App SDK 开发。
-音乐库、播放列表、收藏、歌词和设置均保存在本机，做一个体验好的离线音乐播放器。
+做一个体验好的离线音乐播放器。
 <img width="1628" height="1038" alt="SnowShot_2026-12-28_14-48-57" src="https://github.com/user-attachments/assets/ed3e6cdd-1da6-4b0b-84ab-1a9600da2394" />
 
 ## 功能
