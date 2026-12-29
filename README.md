@@ -34,4 +34,4 @@ Hydrogen Player 的 H 代表氢。点左栏设置上方的「插件中心」，�
 
 从 [源码交接说明](Source/README.md) 开始。解决方案包含 WinUI 3 播放器、共享契约和三个独立扩展项目。开发扩展可以参考 [扩展接口与打包](Source/docs/Plugin-API.md) 和 [播放信息导出示例](Source/samples/NowPlayingFilePlugin)。
 
-本次交付为未签名的便携版。MSIX 的打包和签名步骤另见源码说明。项目采用 [MIT License](LICENSE)，第三方组件声明见 [Notices](Notices)。
+本次交付为未签名的便携版。MSIX 的打包和签名步骤另见源码说明。项目采用 [GPL-3.0-only 许可证](LICENSE)，第三方组件声明见 [Notices](Notices)，各第三方组件仍受其各自许可证约束。

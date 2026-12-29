@@ -21,4 +21,5 @@ Hydrogen Player  0.1.0.2  |  Windows x64
   Source\README.md 说明如何编译、测试和发布。
   Source\docs\Plugin-API.md 介绍扩展接口和打包步骤。
   运行版已带齐依赖，开发需要 Windows x64 和 .NET 10 SDK。
-  此包为未签名便携版。项目授权见 LICENSE，第三方声明见 Notices。
+  此包为未签名便携版。本项目采用 GPL-3.0-only 授权，全文见 LICENSE。
+  第三方组件声明见 Notices，各组件仍受其各自许可证约束。

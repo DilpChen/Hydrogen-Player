@@ -88,7 +88,7 @@ Set-PublishIntegrityLevel -PublishDirectory .\Portable
 | Helpers/ | 封面缓存、主题色、动效和转换器 |
 | Models/、Strings/、Assets/ | 数据模型、中英文资源和图标 |
 
-上述项目内路径相对于 HydrogenPlayer_NET10。NuGet 依赖版本以 csproj 为准，第三方材料见上一级 Notices。交接包保留 .gitignore，省略历史记录、个人数据和编译缓存。项目授权见上一级 LICENSE。
+上述项目内路径相对于 HydrogenPlayer_NET10。NuGet 依赖版本以 csproj 为准，第三方材料见上一级 Notices。交接包保留 .gitignore，省略历史记录、个人数据和编译缓存。项目采用 GPL-3.0-only 授权，全文见上一级 LICENSE；第三方组件仍适用各自许可证。
 
 插件开发说明见 [docs/Plugin-API.md](docs/Plugin-API.md)。插件安装在 `<数据目录>\Plugins`，新插件默认禁用，可在左侧栏“插件中心”页面中管理。
 

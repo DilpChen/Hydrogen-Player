@@ -5,6 +5,7 @@
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>HydrogenPlayer</RootNamespace>
     <Version>0.1.0.2</Version>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\HydrogenPlayer.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
