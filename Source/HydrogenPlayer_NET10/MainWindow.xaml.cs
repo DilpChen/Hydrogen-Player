@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using HydrogenPlayer.Controls;
 using HydrogenPlayer.Helpers;
 using HydrogenPlayer.Models;
+using HydrogenPlayer.Plugins;
 using HydrogenPlayer.Services;
 using HydrogenPlayer.Views;
 using Microsoft.UI;
@@ -41,6 +42,7 @@ public sealed partial class MainWindow : Window
     private bool _libraryLoadFailed;
     private RectInt32? _lastNormalBounds;
     private TrayIconService? _trayIconService;
+    private Task? _applicationServicesTask;
 
     public event EventHandler? FullscreenChanged;
 
@@ -56,8 +58,11 @@ public sealed partial class MainWindow : Window
         ConfigureTitleBar();
         ApplyAppearance();
         InitializeListeningTools();
+        App.Plugins.PluginsChanged += UpdateExtensionBackdrop;
+        App.Plugins.PluginsChanged += UpdateCompoundBadge;
+        App.Plugins.AppearanceChanged += UpdateExtensionBackdrop;
         IconMotion.Attach(RootGrid);
-        Nav.Loaded += MainWindow_Loaded;
+        RootGrid.Loaded += MainWindow_Loaded;
         ContentFrame.Navigated += ContentFrame_Navigated;
         AppWindow.Changed += AppWindow_Changed;
         var playerBar = new PlayerBar
@@ -158,6 +163,16 @@ public sealed partial class MainWindow : Window
         }
 
         return new SizeInt32(width, height);
+    }
+
+    private void UpdateCompoundBadge(object? sender, EventArgs args)
+    {
+        var elements = App.Plugins.ActiveElements();
+        CompoundBadge.Visibility = elements == Elements.None ? Visibility.Collapsed : Visibility.Visible;
+        var formula = elements.Formula();
+        if (CompoundText.Text == formula) return;
+        CompoundText.Text = formula;
+        if (CompoundBadge.IsLoaded && elements != Elements.None) Motion.Reveal(CompoundBadge, 4, 210);
     }
 
     private void ConfigureTitleBar()
@@ -389,6 +404,14 @@ public sealed partial class MainWindow : Window
     }
 
     private async void MainWindow_Loaded(object sender, RoutedEventArgs e)
+    {
+        await InitializeApplicationServicesAsync();
+    }
+
+    private Task InitializeApplicationServicesAsync() =>
+        _applicationServicesTask ??= InitializeApplicationServicesCoreAsync();
+
+    private async Task InitializeApplicationServicesCoreAsync()
     {
         try
         {
@@ -655,6 +678,8 @@ public sealed partial class MainWindow : Window
     {
         if (e.PropertyName is nameof(PlaybackService.CurrentTrack) or nameof(PlaybackService.IsPlaying))
         {
+            if (e.PropertyName == nameof(PlaybackService.CurrentTrack))
+                DispatcherQueue.TryEnqueue(() => UpdateExtensionBackdrop(null, EventArgs.Empty));
             DispatcherQueue.TryEnqueue(UpdatePlayerBarVisibility);
             DispatcherQueue.TryEnqueue(UpdateTrayIcon);
         }
@@ -804,6 +829,11 @@ public sealed partial class MainWindow : Window
 
     private void CompleteShutdown()
     {
+        App.DisposePlugins();
+        App.Plugins.PluginsChanged -= UpdateExtensionBackdrop;
+        App.Plugins.PluginsChanged -= UpdateCompoundBadge;
+        App.Plugins.AppearanceChanged -= UpdateExtensionBackdrop;
+        _backgroundRequest++;
         App.Player.PropertyChanged -= Player_PropertyChanged;
         App.Player.PlaybackError -= Player_PlaybackError;
         App.Player.Dispose();
@@ -848,6 +878,7 @@ public sealed partial class MainWindow : Window
 
     private void ContentFrame_Navigated(object sender, NavigationEventArgs e)
     {
+        _ = InitializeApplicationServicesAsync();
         _pageReveal?.Stop();
         if (e.Parameter == null && e.NavigationMode == NavigationMode.New && ContentFrame.IsLoaded)
             _pageReveal = Motion.Reveal(ContentFrame, 8, 175);
@@ -923,7 +954,8 @@ public sealed partial class MainWindow : Window
 
     private void SelectNavigationItem(string tag)
     {
-        var item = Nav.MenuItems.OfType<NavigationViewItem>().FirstOrDefault(candidate => Equals(candidate.Tag, tag));
+        var item = Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<NavigationViewItem>()
+            .FirstOrDefault(candidate => Equals(candidate.Tag, tag));
         if (item is not null)
         {
             Nav.SelectedItem = item;
@@ -965,13 +997,14 @@ public sealed partial class MainWindow : Window
             : pageType == typeof(RecentPage) ? "recent"
             : pageType == typeof(NowPlayingPage) ? "nowplaying"
             : pageType == typeof(PlaylistsPage) || pageType == typeof(PlaylistPage) ? "playlists"
+            : pageType == typeof(PluginsPage) ? "plugins"
             : null;
         if (tag is null)
         {
             return;
         }
 
-        var item = Nav.MenuItems.OfType<NavigationViewItem>()
+        var item = Nav.MenuItems.Concat(Nav.FooterMenuItems).OfType<NavigationViewItem>()
             .FirstOrDefault(candidate => Equals(candidate.Tag, tag));
         if (item is not null && !ReferenceEquals(Nav.SelectedItem, item))
         {
@@ -1003,6 +1036,9 @@ public sealed partial class MainWindow : Window
                 break;
             case "playlists":
                 Navigate(typeof(PlaylistsPage));
+                break;
+            case "plugins":
+                Navigate(typeof(PluginsPage));
                 break;
         }
     }

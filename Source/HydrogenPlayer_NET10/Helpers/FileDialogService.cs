@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Windows.Storage.Pickers;
 
 namespace HydrogenPlayer.Helpers;
 
@@ -102,36 +103,20 @@ internal static class FileDialogService
         }
     }
 
-    public static string? PickFolder(IntPtr owner, string title)
+    public static async Task<string?> PickFolderAsync(IntPtr owner, string title)
     {
-        var dialog = CreateDialog();
-        try
+        var picker = new FolderPicker
         {
-            dialog.SetTitle(title);
-            dialog.GetOptions(out var options);
-            dialog.SetOptions(options | FosPickFolders | FosForceFileSystem | FosPathMustExist | FosNoChangeDir);
-
-            var result = dialog.Show(owner);
-            if (IsCancelled(result))
-            {
-                return null;
-            }
-
-            Marshal.ThrowExceptionForHR(result);
-            dialog.GetResult(out var item);
-            try
-            {
-                return GetFileSystemPath(item);
-            }
-            finally
-            {
-                _ = Marshal.FinalReleaseComObject(item);
-            }
-        }
-        finally
-        {
-            _ = Marshal.FinalReleaseComObject(dialog);
-        }
+            SuggestedStartLocation = PickerLocationId.MusicLibrary,
+            CommitButtonText = title
+        };
+        picker.FileTypeFilter.Add("*");
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, owner);
+        var folder = await picker.PickSingleFolderAsync();
+        if (folder is null)
+            return null;
+        FolderAccess.TryRemember(folder);
+        return folder.Path;
     }
 
     private static IFileOpenDialog CreateDialog()

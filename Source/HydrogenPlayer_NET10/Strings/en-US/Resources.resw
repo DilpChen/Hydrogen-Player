@@ -45,6 +45,7 @@
   <data name="NavLibrary.Content" xml:space="preserve"><value>My Music</value></data>
   <data name="NavNowPlaying.Content" xml:space="preserve"><value>Now Playing</value></data>
   <data name="NavPlaylists.Content" xml:space="preserve"><value>Playlists</value></data>
+  <data name="NavPlugins.Content" xml:space="preserve"><value>Plugins</value></data>
   <data name="NavRecent.Content" xml:space="preserve"><value>Recently Played</value></data>
   <data name="NavSearch.Content" xml:space="preserve"><value>Search</value></data>
   <data name="NowPlayingPage_Button_1.Content" xml:space="preserve"><value>Shuffle all</value></data>
@@ -194,7 +195,7 @@
   <data name="SettingsPage_TextBlock_1.Text" xml:space="preserve"><value>No music folders have been added.</value></data>
   <data name="SettingsPage_TextBlock_10.Text" xml:space="preserve"><value>Recently used colors</value></data>
   <data name="SettingsPage_TextBlock_11.Text" xml:space="preserve"><value>Preset colors</value></data>
-  <data name="AboutVersion.Text" xml:space="preserve"><value>Version 0.1.0</value></data>
+  <data name="AboutVersion.Text" xml:space="preserve"><value>Version 0.1.0.2</value></data>
   <data name="SettingsPage_TextBlock_2.Text" xml:space="preserve"><value>Recently used colors</value></data>
   <data name="SettingsPage_TextBlock_3.Text" xml:space="preserve"><value>Preset colors</value></data>
   <data name="SettingsPage_TextBlock_4.Text" xml:space="preserve"><value>Custom color</value></data>
@@ -474,4 +475,61 @@
 <data name="Code_RemoveLibrary" xml:space="preserve"><value>Remove from library</value></data>
 <data name="Code_RecycleFailed" xml:space="preserve"><value>Removed from library, but {0} files could not be deleted.</value></data>
   <data name="Code_RecoveryChanged" xml:space="preserve"><value>Library changed or backup unavailable. Restart the player and try again.</value></data>
+  <data name="Xaml_SettingsPage_PluginsHeading_Text" xml:space="preserve"><value>Plugins</value></data>
+  <data name="Xaml_SettingsPage_PluginsDescription_Text" xml:space="preserve"><value>Plugins are discovered from the Plugins folder in your data directory. New plugins are disabled by default. Changes may require a restart.</value></data>
+  <data name="Xaml_SettingsPage_PluginsOpenFolderButton_Content" xml:space="preserve"><value>Open plugins folder</value></data>
+  <data name="Xaml_SettingsPage_PluginsRefreshButton_Content" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Xaml_SettingsPage_PluginsEmpty_Text" xml:space="preserve"><value>No plugins installed.</value></data>
+  <data name="Code_SettingsPage_PluginsLoaded" xml:space="preserve"><value>Loaded</value></data>
+  <data name="Code_SettingsPage_PluginsEnabledRestart" xml:space="preserve"><value>Enabled; restart may be required.</value></data>
+  <data name="Code_SettingsPage_PluginsDisabledRestart" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Code_SettingsPage_PluginsFailed" xml:space="preserve"><value>Failed: {0}</value></data>
+  <data name="Code_MusicLibraryService_FolderAuthorizationRequired" xml:space="preserve"><value>{0}: access is not authorized. Remove this folder and add it again with the folder picker.</value></data>
+  <data name="ExtensionsTitle.Text" xml:space="preserve"><value>Plugins</value></data>
+  <data name="ExtensionsImport.Text" xml:space="preserve"><value>Install from file</value></data>
+  <data name="ExtensionsSearch.PlaceholderText" xml:space="preserve"><value>Search plugins, authors or features</value></data>
+  <data name="ExtAll.Content" xml:space="preserve"><value>All</value></data>
+  <data name="ExtInstalled.Content" xml:space="preserve"><value>Enabled</value></data>
+  <data name="ExtAvailable.Content" xml:space="preserve"><value>Not enabled</value></data>
+  <data name="ExtEmpty.Text" xml:space="preserve"><value>No plugins found. Try another filter or search term.</value></data>
+  <data name="ExtFiles.Content" xml:space="preserve"><value>Open folder</value></data>
+  <data name="ExtUninstall.Content" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Ext_Locale" xml:space="preserve"><value>en</value></data>
+  <data name="Ext_Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Ext_Enable" xml:space="preserve"><value>Enable</value></data>
+  <data name="Ext_Disable" xml:space="preserve"><value>Disable</value></data>
+  <data name="Ext_Available" xml:space="preserve"><value>Not enabled</value></data>
+  <data name="Ext_Active" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Ext_Inactive" xml:space="preserve"><value>Not enabled</value></data>
+  <data name="Ext_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Ext_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Ext_Insights" xml:space="preserve"><value>Insights</value></data>
+  <data name="Ext_Tools" xml:space="preserve"><value>Tools</value></data>
+  <data name="Ext_Trust" xml:space="preserve"><value>Plugins run with the same permissions as the player. Enable only plugins you trust.</value></data>
+  <data name="Ext_BundledHint" xml:space="preserve"><value>Included with the player and available offline. Enabling it for the first time installs it to your data folder.</value></data>
+  <data name="Ext_RemoveHint" xml:space="preserve"><value>Disable and remove this plugin? Its files and settings will be saved under RemovedPlugins in the data folder.</value></data>
+  <data name="Ext_InvalidPackage" xml:space="preserve"><value>Invalid plugin package. Check the manifest and DLL at the root of the package.</value></data>
+  <data name="Ext_Duplicate" xml:space="preserve"><value>A plugin or folder with this name already exists. Uninstall the previous version or check the plugins folder.</value></data>
+  <data name="Ext_BadImage" xml:space="preserve"><value>Use a valid local image up to 32 MB and 80 megapixels.</value></data>
+  <data name="Ext_ChoosePicture" xml:space="preserve"><value>Choose image</value></data>
+  <data name="Ext_ResetPicture" xml:space="preserve"><value>Reset</value></data>
+  <data name="Ext_ImageType" xml:space="preserve"><value>Images</value></data>
+  <data name="Lab_Title" xml:space="preserve"><value>Hydrogen Lab</value></data>
+  <data name="Lab_Guide" xml:space="preserve"><value>Molecule guide</value></data>
+  <data name="Lab_Hint" xml:space="preserve"><value>Hydrogen (H) comes from the player. Appearance adds oxygen (O), insights add carbon (C), and tools add nitrogen (N). Each active category counts once.</value></data>
+  <data name="Lab_Current" xml:space="preserve"><value>Current</value></data>
+  <data name="Lab_Active" xml:space="preserve"><value>{0} active</value></data>
+  <data name="Lab_AfterEnable" xml:space="preserve"><value>If enabled   {0} · {1}</value></data>
+  <data name="Lab_AfterDisable" xml:space="preserve"><value>If disabled   {0} · {1}</value></data>
+  <data name="Lab_Oxygen" xml:space="preserve"><value>Oxygen O</value></data>
+  <data name="Lab_Carbon" xml:space="preserve"><value>Carbon C</value></data>
+  <data name="Lab_Nitrogen" xml:space="preserve"><value>Nitrogen N</value></data>
+  <data name="Lab_Hydrogen" xml:space="preserve"><value>Hydrogen</value></data>
+  <data name="Lab_Water" xml:space="preserve"><value>Water</value></data>
+  <data name="Lab_Methane" xml:space="preserve"><value>Methane</value></data>
+  <data name="Lab_Ammonia" xml:space="preserve"><value>Ammonia</value></data>
+  <data name="Lab_Methanol" xml:space="preserve"><value>Methanol</value></data>
+  <data name="Lab_Hydroxylamine" xml:space="preserve"><value>Hydroxylamine</value></data>
+  <data name="Lab_Methylamine" xml:space="preserve"><value>Methylamine</value></data>
+  <data name="Lab_Glycine" xml:space="preserve"><value>Glycine</value></data>
 </root>

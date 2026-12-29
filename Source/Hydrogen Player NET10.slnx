@@ -1,3 +1,12 @@
 <Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
   <Project Path="HydrogenPlayer_NET10/HydrogenPlayer.csproj" />
+  <Project Path="HydrogenPlayer.Plugins.Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
+  <Folder Name="/Extensions/">
+    <Project Path="plugins/Wallpaper/Wallpaper.csproj" />
+    <Project Path="plugins/PlaybackInsights/PlaybackInsights.csproj" />
+    <Project Path="samples/NowPlayingFilePlugin/NowPlayingFilePlugin.csproj" />
+  </Folder>
 </Solution>

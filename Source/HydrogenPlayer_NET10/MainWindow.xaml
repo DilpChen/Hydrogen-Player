@@ -55,6 +55,11 @@
                     FontSize="13"
                     FontWeight="SemiBold"
                     VerticalAlignment="Center" />
+                <Border x:Name="CompoundBadge" Visibility="Collapsed" CornerRadius="6" Padding="7,2"
+                        Background="{ThemeResource SubtleBackgroundBrush}" VerticalAlignment="Center">
+                    <TextBlock x:Name="CompoundText" FontSize="13" FontWeight="SemiBold"
+                               Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                </Border>
             </StackPanel>
         </Grid>
 
@@ -81,11 +86,21 @@
                     <NavigationViewItemSeparator />
                     <NavigationViewItem x:Uid="NavPlaylists" Icon="List" Tag="playlists" />
                 </NavigationView.MenuItems>
+                <NavigationView.FooterMenuItems>
+                    <NavigationViewItem x:Uid="NavPlugins" Tag="plugins">
+                        <NavigationViewItem.Icon>
+                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xEA86;" />
+                        </NavigationViewItem.Icon>
+                    </NavigationViewItem>
+                </NavigationView.FooterMenuItems>
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
+                    <Grid Background="{ThemeResource AppBackgroundBrush}" IsHitTestVisible="False">
+                        <Image x:Name="ExtensionBackdrop" Stretch="UniformToFill" Opacity="0" />
+                    </Grid>
                     <Frame x:Name="ContentFrame" Grid.Row="0" />
                     <Border
                         x:Name="PlayerBarHost"

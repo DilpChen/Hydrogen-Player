@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "sample.now-playing-file",
+  "name": "Now Playing File",
+  "version": "1.0.0",
+  "author": "DilpChen",
+  "description": "Writes the current track and playback state to now-playing.txt.",
+  "assembly": "NowPlayingFilePlugin.dll",
+  "apiVersion": "1.1",
+  "platforms": [
+    "win-x64"
+  ],
+  "category": "tools",
+  "nameZh": "正在播放导出",
+  "descriptionZh": "把当前歌曲和播放状态写入 now-playing.txt，可在直播软件中用作文字来源。"
+}

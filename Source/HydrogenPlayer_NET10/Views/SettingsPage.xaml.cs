@@ -62,6 +62,7 @@ public sealed partial class SettingsPage : Page
         }
 
         _isPageReady = true;
+        ShowSettingsPanel("files");
     }
 
     private void SettingsNav_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs e)
@@ -79,17 +80,23 @@ public sealed partial class SettingsPage : Page
 
     private void ShowSettingsPanel(string tag)
     {
-        var target = tag switch
+        var (target, titleKey) = tag switch
         {
-            "files" => FilesPanel,
-            "appearance" => AppearancePanel,
-            "audio" => AudioPanel,
-            "lyricsfx" => LyricsEffectsPanel,
-            "about" => AboutPanel,
-            "keys" => KeysPanel,
-            _ => null
+            "files" => (FilesPanel, "SettingsPage_NavigationViewItem_1.Content"),
+            "appearance" => (AppearancePanel, "SettingsPage_NavigationViewItem_2.Content"),
+            "audio" => (AudioPanel, "SettingsPage_NavigationViewItem_3.Content"),
+            "lyricsfx" => (LyricsEffectsPanel, "SettingsPage_NavigationViewItem_4.Content"),
+            "about" => (AboutPanel, "SettingsPage_NavigationViewItem_5.Content"),
+            "keys" => (KeysPanel, "Xaml_SettingsPage_ShortcutsNavigationItem_Content"),
+            _ => ((StackPanel?)null, string.Empty)
         };
-        if (target is null || target.Visibility == Visibility.Visible)
+        if (target is null)
+        {
+            return;
+        }
+
+        SettingsSectionTitle.Text = Loc.Get(titleKey);
+        if (target.Visibility == Visibility.Visible)
         {
             return;
         }
@@ -320,6 +327,7 @@ public sealed partial class SettingsPage : Page
 
     private static void RestartApplication()
     {
+        App.DisposePlugins();
         Microsoft.Windows.AppLifecycle.AppInstance.Restart(string.Empty);
         Application.Current.Exit();
     }
@@ -804,7 +812,7 @@ public sealed partial class SettingsPage : Page
     {
         try
         {
-            var folder = FileDialogService.PickFolder(
+            var folder = await FileDialogService.PickFolderAsync(
                 WindowNative.GetWindowHandle(App.MainWindow),
                 Loc.Get("Code_Common_ChooseMusicFolder"));
             if (folder is null)
@@ -813,11 +821,13 @@ public sealed partial class SettingsPage : Page
             }
 
             FolderStatusText.Text = Loc.Get("Code_SettingsPage_AddingAndScanningFolder");
+            FolderStatusDetails.Visibility = Visibility.Collapsed;
             await _library.AddFolderAsync(folder);
             var errorCount = _library.LastImportErrors.Count;
             FolderStatusText.Text = errorCount > 0
                 ? Loc.Format("Code_Import_ImportedWithFailures", errorCount)
                 : Loc.Get("Code_SettingsPage_FolderAddedScanComplete");
+            ShowImportErrors();
         }
         catch (Exception exception)
         {
@@ -860,11 +870,19 @@ public sealed partial class SettingsPage : Page
                 : skippedFolders > 0
                     ? Loc.Format("Code_SettingsPage_ScanCompleteSkippedFolders", skippedFolders)
                     : Loc.Get("Code_SettingsPage_ScanComplete");
+            ShowImportErrors();
         }
         catch (Exception exception)
         {
             FolderStatusText.Text = Loc.Format("Code_Import_ScanFailed", exception.Message);
         }
+    }
+
+    private void ShowImportErrors()
+    {
+        var errors = _library.LastImportErrors;
+        FolderStatusDetails.Text = string.Join(Environment.NewLine, errors);
+        FolderStatusDetails.Visibility = errors.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private async void RemoveMissingTracks_Click(object sender, RoutedEventArgs e)

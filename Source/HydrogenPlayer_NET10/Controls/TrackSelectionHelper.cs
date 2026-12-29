@@ -15,7 +15,13 @@ internal sealed class TrackSelectionHelper
 {
     private readonly ListViewBase _view;
     private readonly CommandBar _bar;
-    private readonly TextBlock _count = new() { Margin = new Thickness(12, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+    private readonly TextBlock _count = new()
+    {
+        Margin = new Thickness(12, 0, 8, 0),
+        VerticalAlignment = VerticalAlignment.Center,
+        HorizontalAlignment = HorizontalAlignment.Left,
+        TextWrapping = TextWrapping.NoWrap
+    };
     private readonly HashSet<Track> _selected = new();
     private Track? _anchor;
     private ContentControl? _hover;
@@ -25,6 +31,7 @@ internal sealed class TrackSelectionHelper
     {
         _view = view;
         _bar = bar;
+        _bar.VerticalContentAlignment = VerticalAlignment.Center;
         bar.Content = _count;
         Add(Symbol.SelectAll, "Code_SelectAllTracks", SelectAll);
         Add(Symbol.Play, "Code_Common_Play", () => Play(Ordered()));

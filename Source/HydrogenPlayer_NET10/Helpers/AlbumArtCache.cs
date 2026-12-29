@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using Windows.Graphics.Imaging;
+using Windows.Security.Cryptography;
 using Windows.Storage;
 using Windows.Storage.Streams;
 
@@ -82,10 +83,18 @@ public static class AlbumArtCache
     {
         try
         {
-            var file = await StorageFile.GetFileFromPathAsync(imagePath).AsTask(cancellationToken);
-            using var input = await file.OpenAsync(FileAccessMode.Read).AsTask(cancellationToken);
+            // Unpackaged apps cannot use StorageFile for arbitrary paths, so
+            // read the bytes via System.IO and decode from memory instead.
+            var bytes = await File.ReadAllBytesAsync(imagePath, cancellationToken);
+            using var input = new InMemoryRandomAccessStream();
+            await input.WriteAsync(CryptographicBuffer.CreateFromByteArray(bytes)).AsTask(cancellationToken);
+            input.Seek(0);
             var decoder = await BitmapDecoder.CreateAsync(input).AsTask(cancellationToken);
             return decoder.PixelWidth == decoder.PixelHeight;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
         }
         catch
         {
@@ -130,7 +139,42 @@ public static class AlbumArtCache
             return await StoreAsync(input, dataDirectory, cancellationToken);
         }
         catch (OperationCanceledException) { throw; }
-        catch (Exception) { return null; }
+        catch (Exception)
+        {
+            // Unpackaged apps cannot use StorageFile for arbitrary paths. The
+            // cache itself lives in app data, so decode a copy read via System.IO.
+            try
+            {
+                var bytes = await File.ReadAllBytesAsync(sourcePath, cancellationToken);
+                return await StoreBytesAsync(bytes, dataDirectory, cancellationToken);
+            }
+            catch (OperationCanceledException) { throw; }
+            catch { return null; }
+        }
+    }
+
+    public static async Task<string?> StoreBytesAsync(byte[] bytes, string dataDirectory, CancellationToken cancellationToken)
+    {
+        if (bytes.Length == 0)
+        {
+            return null;
+        }
+
+        try
+        {
+            using var input = new InMemoryRandomAccessStream();
+            await input.WriteAsync(CryptographicBuffer.CreateFromByteArray(bytes)).AsTask(cancellationToken);
+            input.Seek(0);
+            return await StoreAsync(input, dataDirectory, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     public static async Task<string> StoreAsync(IRandomAccessStream input, string dataDirectory, CancellationToken cancellationToken)

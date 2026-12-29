@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>HydrogenPlayer</RootNamespace>
-    <Version>0.1.0.1</Version>
+    <Version>0.1.0.2</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\HydrogenPlayer.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
@@ -28,6 +28,9 @@
     <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HydrogenPlayer.Plugins.Abstractions\HydrogenPlayer.Plugins.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Assets\HydrogenPlayer.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\HydrogenPlayer.light.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\HydrogenPlayer.svg" CopyToOutputDirectory="PreserveNewest" />
@@ -43,5 +46,13 @@
     <Content Include="Assets\Square310x310Logo.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Square71x71Logo.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\SplashScreen.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../plugins/Wallpaper/Wallpaper.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <Content Include="../plugins/Wallpaper/obj/bundles/$(Configuration)/Wallpaper.hpplugin" Link="Extensions/Wallpaper.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../plugins/PlaybackInsights/PlaybackInsights.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <Content Include="../plugins/PlaybackInsights/obj/bundles/$(Configuration)/PlaybackInsights.hpplugin" Link="Extensions/PlaybackInsights.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../samples/NowPlayingFilePlugin/NowPlayingFilePlugin.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <Content Include="../samples/NowPlayingFilePlugin/obj/bundles/$(Configuration)/NowPlayingFilePlugin.hpplugin" Link="Extensions/NowPlayingFilePlugin.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

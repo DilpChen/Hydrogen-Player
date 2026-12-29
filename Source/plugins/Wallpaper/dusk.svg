@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0.15" y2="1">
+   <stop stop-color="#162659"/><stop offset=".36" stop-color="#7062b8"/>
+   <stop offset=".6" stop-color="#f4899e"/><stop offset=".76" stop-color="#ffc79e"/><stop offset="1" stop-color="#624bc3"/>
+  </linearGradient>
+  <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb291"/><stop offset=".35" stop-color="#9971bb"/><stop offset="1" stop-color="#313782"/></linearGradient>
+  <linearGradient id="hills"><stop stop-color="#382e80"/><stop offset=".6" stop-color="#9c599a"/><stop offset="1" stop-color="#352d75"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffdda2"/><stop offset="1" stop-color="#ff8088" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h1600v960H0z"/>
+ <circle fill="url(#glow)" cx="1118" cy="455" r="492"/>
+ <circle fill="#fff3cd" cx="1118" cy="455" r="129"/>
+ <g fill="none" stroke="#ffede5" stroke-width="2" opacity=".45">
+  <circle cx="1118" cy="455" r="150"/><circle cx="1118" cy="455" r="158"/>
+  <path d="M425 247l115-61m-51 49 86-45m730 51 178-94"/>
+ </g>
+ <g fill="#fff4ec">
+  <circle cx="720" cy="69" r="2"/><circle cx="388" cy="81" r="3"/><circle cx="208" cy="253" r="2"/><circle cx="990" cy="195" r="3"/>
+  <circle cx="608" cy="105" r="1.7"/><circle cx="819" cy="205" r="1.8"/><circle cx="1225" cy="163" r="2"/><circle cx="1345" cy="88" r="2.4"/>
+  <path d="M718 279l3 12 12 3-12 3-3 12-3-12-12-3 12-3zM282 127l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
+ </g>
+ <path fill="#ce719a" d="M0 492L219 367l87 62 113-31 162 87 151-50 83 56 144-70 116 96 104-13 177-114 61 22 183-100v366H0z"/>
+ <path fill="url(#hills)" d="M0 346l126 33 162 89 114-44 156 96 152-9 50 42 157-68 150 99 126-47 94 17 125-83 55 16 133-96v311H0z"/>
+ <path fill="url(#lake)" d="M0 611h1600v349H0z"/>
+ <path fill="#ffdbab" d="M932 613h369l-120 7 73 8-196 4 128 7-208 4 98-11-56-10zM974 670h276l-185 5zm46 25h151l-88 4zm-142 50h227l-89 5zm87 34h176l-99 3z"/>
+ <path fill="#3b377c" d="M0 388l245 99 69 6 201 76 61-13 92 33 230 37-195 10 25 9-326 25L0 728zm1600 139-112 20-63 34-159 33 138 16-78 4 274 33z"/>
+ <path fill="#211f58" d="M0 532l122 23 90 76 103 10 85 48 232 30-125 7 80 18-289 39L0 883zm1600 100-147 47-103 15-123 44 190 9-95 11 278 19z"/>
+ <path fill="#121939" d="M0 684l197 71 93 62 273 38 150 61 190 44H0zm1600 40-185 55-127 16-119 62-179 44-85 59h695z"/>
+</svg>

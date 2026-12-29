@@ -6,7 +6,6 @@ using Microsoft.UI.Dispatching;
 using Windows.Media;
 using Windows.Media.Core;
 using Windows.Media.Playback;
-using Windows.Storage;
 
 namespace HydrogenPlayer.Services;
 
@@ -306,11 +305,11 @@ public sealed class PlaybackService : INotifyPropertyChanged
         OnPropertyChanged(nameof(CanGoNext));
     }
 
-    private async Task LoadCurrentTrackAsync(bool autoPlay)
+    private Task LoadCurrentTrackAsync(bool autoPlay)
     {
         if (_isDisposed)
         {
-            return;
+            return Task.CompletedTask;
         }
 
         var track = CurrentQueueTrack;
@@ -343,18 +342,17 @@ public sealed class PlaybackService : INotifyPropertyChanged
         if (track is null)
         {
             _player.Source = null;
-            return;
+            return Task.CompletedTask;
         }
 
         try
         {
-            var file = await StorageFile.GetFileFromPathAsync(track.FilePath).AsTask(cancellationToken);
             if (_isDisposed || generation != _loadGeneration)
             {
-                return;
+                return Task.CompletedTask;
             }
 
-            var source = MediaSource.CreateFromStorageFile(file);
+            var source = MediaSource.CreateFromUri(new Uri(Path.GetFullPath(track.FilePath)));
             var item = new MediaPlaybackItem(source);
             var displayProperties = item.GetDisplayProperties();
             displayProperties.Type = MediaPlaybackType.Music;
@@ -395,6 +393,8 @@ public sealed class PlaybackService : INotifyPropertyChanged
                 });
             }
         }
+
+        return Task.CompletedTask;
     }
 
     public void Play()

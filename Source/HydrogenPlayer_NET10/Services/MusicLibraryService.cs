@@ -332,6 +332,20 @@ public sealed class MusicLibraryService
         if (revision == Interlocked.Read(ref _importOperationRevision))
         {
             LastImportErrors = errors.ToArray();
+            if (errors.Count > 0)
+            {
+                try
+                {
+                    Directory.CreateDirectory(DataDirectory);
+                    File.AppendAllText(
+                        Path.Combine(DataDirectory, "errors.log"),
+                        $"{DateTimeOffset.Now:O} import {revision}:{Environment.NewLine}" +
+                        string.Join(Environment.NewLine, errors) + Environment.NewLine);
+                }
+                catch
+                {
+                }
+            }
         }
     }
 
@@ -452,7 +466,10 @@ public sealed class MusicLibraryService
             {
                 _operationGate.Release();
             }
-            await RefreshArtworkAsync(cancellationToken);
+            // A user-initiated rescan should also retry tracks that were
+            // imported without a cached cover, so newly supported embedded
+            // tags and same-directory folder artwork can fill those in.
+            await RefreshArtworkAsync(cancellationToken, retryUncached: true);
             return skippedFolders;
         }
         catch (OperationCanceledException)
@@ -495,7 +512,10 @@ public sealed class MusicLibraryService
             EnsureLoaded();
             // A missing drive, offline share, or inaccessible folder is not proof
             // that its tracks were deleted. Keep the tracks and reclaim only unreferenced thumbnails.
-            var skippedFolders = State.Folders.Count(folder => !IsFolderAvailable(folder));
+            var folders = State.Folders
+                .Select(path => (Path: path, IsAvailable: IsFolderAvailable(path)))
+                .ToArray();
+            var skippedFolders = folders.Count(folder => !folder.IsAvailable);
             if (skippedFolders > 0)
             {
                 CleanupAlbumArtCache();
@@ -503,7 +523,7 @@ public sealed class MusicLibraryService
             }
 
             var removed = State.Tracks.Select((track, index) => (Track: track, Index: index))
-                .Where(item => IsTrackMissing(item.Track.FilePath, Array.Empty<(string, bool)>())).ToList();
+                .Where(item => IsTrackMissing(item.Track.FilePath, folders)).ToList();
             if (!RemoveTracksCore(removed, out var rollbackRemoval))
             {
                 CleanupAlbumArtCache();
@@ -724,6 +744,7 @@ public sealed class MusicLibraryService
         await _operationGate.WaitAsync(token);
         try
         {
+            var folders = roots.Select(path => (Path: path, IsAvailable: IsFolderAvailable(path))).ToArray();
             var tracks = State.Tracks.ToHashSet();
             var copies = State.Playlists.SelectMany(p => p.Tracks).ToLookup(t => t.Id);
             var previous = new Dictionary<Track, (string? Path, bool Restore)>();
@@ -737,15 +758,14 @@ public sealed class MusicLibraryService
                     string? path = null;
                     if (c.Missing)
                     {
-                        if (!IsTrackMissing(c.File, Array.Empty<(string, bool)>()) ||
+                        if (!IsTrackMissing(c.File, folders) ||
                             !IsFolderAvailable(Path.GetDirectoryName(c.File)!)) continue;
                     }
                     else
                     {
                         try
                         {
-                            var file = await StorageFile.GetFileFromPathAsync(Path.GetFullPath(c.File)).AsTask(token);
-                            path = await ExtractAlbumArtAsync(file, token);
+                            path = await ExtractAlbumArtFromPathAsync(Path.GetFullPath(c.File), token);
                         }
                         catch (OperationCanceledException) { throw; }
                         catch (Exception) { continue; }
@@ -793,8 +813,7 @@ public sealed class MusicLibraryService
 
             try
             {
-                var file = await StorageFile.GetFileFromPathAsync(track.FilePath);
-                var lyricsPath = await ExtractEmbeddedLyricsAsync(file, cancellationToken);
+                var lyricsPath = await ExtractEmbeddedLyricsFromPathAsync(track.FilePath, cancellationToken);
                 if (!string.Equals(track.LyricsPath, lyricsPath, StringComparison.OrdinalIgnoreCase))
                 {
                     track.LyricsPath = lyricsPath;
@@ -930,7 +949,7 @@ public sealed class MusicLibraryService
         List<string>? importErrors = null)
     {
         importErrors ??= new List<string>();
-        var files = new List<StorageFile>();
+        var files = new List<string>();
         var visitedFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var path in paths)
         {
@@ -945,12 +964,11 @@ public sealed class MusicLibraryService
                         continue;
                     }
 
-                    var folder = await StorageFolder.GetFolderFromPathAsync(path).AsTask(cancellationToken);
-                    await CollectFilesAsync(folder, files, cancellationToken, visitedFolders, importErrors, 0);
+                    await CollectFilesAsync(path, files, cancellationToken, visitedFolders, importErrors, 0);
                 }
                 else if (File.Exists(path) && SupportedExtensions.Contains(Path.GetExtension(path)))
                 {
-                    files.Add(await StorageFile.GetFileFromPathAsync(path).AsTask(cancellationToken));
+                    files.Add(path);
                 }
                 else
                 {
@@ -960,6 +978,10 @@ public sealed class MusicLibraryService
             catch (OperationCanceledException)
             {
                 throw;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                importErrors.Add(Loc.Format("Code_MusicLibraryService_FolderAuthorizationRequired", path));
             }
             catch (Exception exception)
             {
@@ -989,17 +1011,17 @@ public sealed class MusicLibraryService
         for (var index = 0; index < files.Count; index++)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            var file = files[index];
-            progress?.Report(new ImportProgress(index, files.Count, file.Name));
+            var filePath = files[index];
+            progress?.Report(new ImportProgress(index, files.Count, Path.GetFileName(filePath)));
             try
             {
-                var normalizedPath = NormalizePath(file.Path);
+                var normalizedPath = NormalizePath(filePath);
                 if (!knownPaths.Add(normalizedPath))
                 {
                     continue;
                 }
 
-                var track = await ReadTrackAsync(file, cancellationToken);
+                var track = await ReadTrackFromPathAsync(filePath, cancellationToken);
                 imported.Add(track);
             }
             catch (OperationCanceledException)
@@ -1008,7 +1030,7 @@ public sealed class MusicLibraryService
             }
             catch (Exception exception)
             {
-                importErrors.Add(Loc.Format("Code_MusicLibraryService_PathError", file.Path, exception.Message));
+                importErrors.Add(Loc.Format("Code_MusicLibraryService_PathError", filePath, exception.Message));
             }
         }
 
@@ -1811,6 +1833,90 @@ public sealed class MusicLibraryService
         }
     }
 
+    private static Task CollectFilesAsync(
+        string folderPath,
+        ICollection<string> files,
+        CancellationToken cancellationToken,
+        HashSet<string> visitedFolders,
+        List<string> importErrors,
+        int depth)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        string normalizedPath;
+        try
+        {
+            normalizedPath = NormalizePath(folderPath);
+        }
+        catch (Exception exception)
+        {
+            importErrors.Add(Loc.Format("Code_MusicLibraryService_PathError", folderPath, exception.Message));
+            return Task.CompletedTask;
+        }
+
+        if (depth >= MaximumScanDepth)
+        {
+            importErrors.Add(Loc.Format("Code_MusicLibraryService_ScanDepthLimitReached", normalizedPath));
+            return Task.CompletedTask;
+        }
+
+        if (!visitedFolders.Add(normalizedPath))
+        {
+            return Task.CompletedTask;
+        }
+
+        try
+        {
+            if ((File.GetAttributes(normalizedPath) & System.IO.FileAttributes.ReparsePoint) != 0)
+            {
+                importErrors.Add(Loc.Format("Code_MusicLibraryService_LinkFolderSkipped", normalizedPath));
+                return Task.CompletedTask;
+            }
+        }
+        catch (Exception exception)
+        {
+            importErrors.Add(Loc.Format("Code_MusicLibraryService_PathError", normalizedPath, exception.Message));
+            return Task.CompletedTask;
+        }
+
+        string[] folderFiles;
+        try
+        {
+            folderFiles = Directory.GetFiles(normalizedPath);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            importErrors.Add(Loc.Format("Code_MusicLibraryService_ReadFolderFailed", normalizedPath, exception.Message));
+            folderFiles = Array.Empty<string>();
+        }
+
+        foreach (var file in folderFiles)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (SupportedExtensions.Contains(Path.GetExtension(file)))
+            {
+                files.Add(file);
+            }
+        }
+
+        string[] childFolders;
+        try
+        {
+            childFolders = Directory.GetDirectories(normalizedPath);
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            importErrors.Add(Loc.Format("Code_MusicLibraryService_EnumerateSubfoldersFailed", normalizedPath, exception.Message));
+            return Task.CompletedTask;
+        }
+
+        foreach (var childFolder in childFolders)
+        {
+            CollectFilesAsync(childFolder, files, cancellationToken, visitedFolders, importErrors, depth + 1);
+        }
+
+        return Task.CompletedTask;
+    }
+
     private static async Task CollectFilesAsync(
         StorageFolder folder,
         ICollection<StorageFile> files,
@@ -1927,6 +2033,141 @@ public sealed class MusicLibraryService
         return track;
     }
 
+    private async Task<Track> ReadTrackFromPathAsync(string filePath, CancellationToken cancellationToken)
+    {
+        var metadata = ShellAudioMetadataReader.TryRead(filePath);
+        var tags = EmbeddedAudioTagsReader.Read(filePath);
+        var title = string.IsNullOrWhiteSpace(metadata?.Title)
+            ? Path.GetFileNameWithoutExtension(filePath)
+            : metadata.Title.Trim();
+        var artist = string.IsNullOrWhiteSpace(metadata?.Artist)
+            ? Loc.Get("Code_Common_UnknownArtist")
+            : metadata.Artist.Trim();
+        var album = string.IsNullOrWhiteSpace(metadata?.Album)
+            ? Loc.Get("Code_Common_UnknownAlbum")
+            : metadata.Album.Trim();
+        var albumArtPath = await StoreAlbumArtAsync(tags.AlbumArt, cancellationToken);
+        if (albumArtPath is null)
+        {
+            albumArtPath = await StoreFolderArtworkAsync(filePath, cancellationToken);
+        }
+
+        return new Track
+        {
+            FilePath = filePath,
+            Title = title,
+            Artist = artist,
+            Album = album,
+            Genre = metadata?.Genre?.Trim() ?? string.Empty,
+            Duration = metadata?.Duration ?? TimeSpan.Zero,
+            FileSize = new FileInfo(filePath).Length,
+            DateAdded = DateTimeOffset.Now,
+            LyricsPath = await StoreLyricsTextAsync(tags.Lyrics, cancellationToken),
+            AlbumArtPath = albumArtPath
+        };
+    }
+
+    private async Task<string?> StoreFolderArtworkAsync(string filePath, CancellationToken cancellationToken)
+    {
+        var coverPath = FolderArtwork.Find(filePath);
+        if (coverPath is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await AlbumArtCache.EnsureAsync(coverPath, DataDirectory, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private async Task<string?> StoreLyricsTextAsync(string? lyrics, CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(lyrics))
+        {
+            return null;
+        }
+
+        string? temporaryPath = null;
+        try
+        {
+            var directory = Path.Combine(DataDirectory, "Lyrics");
+            Directory.CreateDirectory(directory);
+            var outputPath = Path.Combine(directory, $"{Guid.NewGuid():N}.lrc");
+            temporaryPath = outputPath + $".{Guid.NewGuid():N}.tmp";
+            await File.WriteAllTextAsync(temporaryPath, lyrics, cancellationToken);
+            File.Move(temporaryPath, outputPath, overwrite: true);
+            temporaryPath = null;
+            return outputPath;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            if (temporaryPath is not null)
+            {
+                TryDeleteFile(temporaryPath);
+            }
+        }
+    }
+
+    private async Task<string?> StoreAlbumArtAsync(byte[]? image, CancellationToken cancellationToken)
+    {
+        if (image is null || image.Length == 0)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await AlbumArtCache.StoreBytesAsync(image, DataDirectory, cancellationToken);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    private Task<string?> ExtractEmbeddedLyricsFromPathAsync(string filePath, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return StoreLyricsTextAsync(EmbeddedAudioTagsReader.Read(filePath).Lyrics, cancellationToken);
+    }
+
+    private async Task<string?> ExtractAlbumArtFromPathAsync(string filePath, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var image = EmbeddedAudioTagsReader.Read(filePath).AlbumArt;
+        if (image is not null)
+        {
+            var stored = await StoreAlbumArtAsync(image, cancellationToken);
+            if (stored is not null)
+            {
+                return stored;
+            }
+        }
+
+        return await StoreFolderArtworkAsync(filePath, cancellationToken);
+    }
+
     private static bool IsFolderAvailable(string path)
     {
         try
@@ -1989,10 +2230,18 @@ public sealed class MusicLibraryService
         }
         catch (DirectoryNotFoundException)
         {
-            // The file's parent directory is unavailable (for example an
-            // unplugged drive or offline share). It is not proof that the
-            // track was deleted; keep its library entry until it is reachable.
-            return false;
+            // The containing directory (or one of its ancestors) no longer
+            // exists. An unplugged drive or offline share is not proof that
+            // the track was deleted, so only report missing when a managed
+            // root that contains the track was confirmed available and the
+            // track's own directory is really gone.
+            if (containingFolders.Count == 0 || !containingFolders.Any(folder => folder.IsAvailable))
+            {
+                return false;
+            }
+
+            var parent = Path.GetDirectoryName(filePath);
+            return !string.IsNullOrEmpty(parent) && !Directory.Exists(parent);
         }
         catch (IOException)
         {

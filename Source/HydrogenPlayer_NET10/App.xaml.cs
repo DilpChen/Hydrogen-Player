@@ -1,5 +1,6 @@
 using HydrogenPlayer.Helpers;
 using HydrogenPlayer.Models;
+using HydrogenPlayer.Plugins;
 using HydrogenPlayer.Services;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -19,6 +20,7 @@ public partial class App : Application
     public static MusicLibraryService Library { get; private set; } = null!;
     public static PlaybackService Player { get; private set; } = null!;
     public static LyricsService Lyrics { get; private set; } = null!;
+    public static PluginManager Plugins { get; private set; } = null!;
 
     public App()
     {
@@ -29,6 +31,7 @@ public partial class App : Application
         Library = new MusicLibraryService();
         Player = new PlaybackService(Library);
         Lyrics = new LyricsService(Library);
+        Plugins = new PluginManager(Library, Player);
         Library.MaintenanceFailed += OnMaintenanceFailed;
         UnhandledException += OnUnhandledException;
         ApplyTheme(AppThemeMode.System);
@@ -154,6 +157,8 @@ public partial class App : Application
     private readonly TaskCompletionSource _ready = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal static void WindowReady() => ((App)Current)._ready.TrySetResult();
 
+    public static void DisposePlugins() => Plugins.Dispose();
+
     private async void OpenAudio(string? file)
     {
         await _ready.Task;
@@ -210,6 +215,7 @@ public partial class App : Application
         }
 
         MainWindow = new MainWindow();
+        Plugins.Initialize();
         if (Environment.GetCommandLineArgs() is [_, var file]) OpenAudio(file);
         MainWindow.Activate();
     }

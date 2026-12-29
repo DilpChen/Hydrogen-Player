@@ -1,47 +1,37 @@
-# Hydrogen Player
+# Hydrogen Player 0.1.0.2
 
-Hydrogen Player 是一个面向 Windows 10 (1809及以上版本) 及Windows 11 x64 的本地音乐播放器，使用 C#、WinUI 3、.NET 10 和 Windows App SDK 开发。
-做一个体验好的离线音乐播放器。
-<img width="1628" height="1038" alt="SnowShot_2026-12-28_14-48-57" src="https://github.com/user-attachments/assets/ed3e6cdd-1da6-4b0b-84ab-1a9600da2394" />
+Windows 10/11 x64 本地音乐播放器。支持文件夹导入、多选、收藏、播放列表、歌词、定时暂停、快捷键、托盘、深浅主题与系统文件关联。可在离线状态下播放音乐和使用随附扩展。
 
-## 功能
-- 提供便携包和安装版本，多种选择
-- 本地音乐库导入、文件夹扫描与缺失文件清理
-- 收藏、播放列表、播放队列与随机播放
-- 本地歌词显示、定时暂停、全局快捷键
-- 深浅主题、强调色、系统托盘和文件关联
+## 运行
 
-## 运行与数据
+完整解压后双击 `启动播放器.cmd` 或 `Portable\HydrogenPlayer.exe`。第一次打开分享包时曲库为空。在「我的音乐」添加歌曲或文件夹。便携版已包含运行库。请保留 `Portable\portable.flag` 和程序的配套文件。
 
-便携包个人数据保存在 `Portable\Data`。MSIX 版安装后使用 `%LOCALAPPDATA%\HydrogenPlayer` 保存数据。程序不会删除音乐源文件，除非在删除确认中单独勾选。
+## 插件中心
 
-## 从源码构建
+在左栏点「插件中心」，在「全部」或「未启用」中选择一个扩展，点「启用」即可自动安装并启用；已启用的扩展可点「禁用」。内置的三个包在 `Portable\Extensions`，按需启用即可。可以按名称、作者、功能搜索，或只查看已启用、未启用的扩展。
 
-需要 Windows x64 和 .NET 10 SDK。完整命令、发布步骤和代码入口见 [Source/README.md](Source/README.md)。
+| 扩展 | 使用方式 |
+| --- | --- |
+| 画境 | 内置暮色山景。可选本地图片，设置 5% 到 80% 的不透明度。开启跟随封面后，缺少封面的曲目沿用自选图片或默认山景。正在播放页的歌词背景仍由歌词设置控制。 |
+| 听歌统计 | 查看收听时长、播放次数与常听歌曲。可以调整计次门槛和最近记录上限。 |
+| 正在播放导出 | 将曲名和歌手写入扩展目录的 `now-playing.txt`，可供直播软件读取。关闭精简输出后还会包含音频路径及播放状态。 |
 
-```powershell
-cd Source
-dotnet build "Hydrogen Player NET10.slnx" -c Release
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Localization.ps1
-```
+通过「从文件安装」选择 Hydrogen Player 的 `.hpplugin` 或 `.zip` 包。扩展在播放器进程内运行，拥有相同的用户权限，请只启用可信来源的扩展。禁用会保留设置。卸载会把整个扩展目录移到 `Data\RemovedPlugins`，重新安装时不会自动恢复旧设置。
 
-## MSIX 打包与签名
+## 氢实验室
 
-项目包含 `Source/HydrogenPlayer_NET10/Package.appxmanifest`，便携构建默认仍为 `WindowsPackageType=None`。MSIX 使用自包含运行库，不包含个人 Data 或 `portable.flag`。
+Hydrogen Player 的 H 代表氢。点左栏设置上方的「插件中心」，左下角的「氢实验室」会显示当前组合。启用画境会得到水（H₂O），再启用听歌统计与正在播放导出，就会看到甘氨酸（C₂H₅NO₂）。点卡片打开组合图鉴。
 
-```powershell
-cd Source
-dotnet publish .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release -r win-x64 --self-contained true `
-  -p:WindowsPackageType=MSIX -p:GenerateAppxPackageOnBuild=true `
-  -p:AppxPackageSigningEnabled=false -p:AppxBundle=Never -p:AppxPackageDir=.\Dist\MSIX
-```
+外观、统计和工具分别对应氧、碳和氮。每类只算一次，安装但未启用的插件不参与。插件详情里能预览下一次变化。有插件运行时，标题栏也会显示化学式。
 
-签名前需把清单中的 `Identity Publisher` 改为签名证书主题，再使用 Windows SDK 的 `signtool.exe` 签名。仓库不包含证书、私钥或密码。当前开发包使用本机测试证书 `CN=LocalDeveloper`；对外分发应改用公开受信任的代码签名证书。
+## 迁移和分享
 
-## 第三方声明
+- 默认数据位置为 `Portable\Data`。更新前先退出程序并备份此目录和自己的音乐。选作背景的图片会复制到扩展目录中。
+- 希望连音乐一起迁移时，先将音频放入 `Portable\Music` 再导入。退出后整体复制 `Portable`。外部歌曲仍依赖原来的路径。
+- 给别人发送原始交接 ZIP，避免附带使用后的曲库、缓存、插件设置和日志。
 
-第三方组件和运行库授权见 [Notices](Notices)。
+## 继续开发
 
-## 授权
+从 [源码交接说明](Source/README.md) 开始。解决方案包含 WinUI 3 播放器、共享契约和三个独立扩展项目。开发扩展可以参考 [扩展接口与打包](Source/docs/Plugin-API.md) 和 [播放信息导出示例](Source/samples/NowPlayingFilePlugin)。
 
-本项目使用 [MIT License](LICENSE)。
+本次交付为未签名的便携版。MSIX 的打包和签名步骤另见源码说明。项目采用 [MIT License](LICENSE)，第三方组件声明见 [Notices](Notices)。

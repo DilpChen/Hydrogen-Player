@@ -1,0 +1,164 @@
+<Page
+    x:Class="HydrogenPlayer.Views.PluginsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:helpers="using:HydrogenPlayer.Helpers"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    Background="Transparent"
+    Loaded="Page_Loaded" Unloaded="Page_Unloaded">
+    <Grid Margin="36,24,36,24" RowSpacing="16" MaxWidth="1440">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Uid="ExtensionsTitle" FontSize="30" FontWeight="SemiBold"/>
+            <Button x:Name="Import" Grid.Column="1" Click="Import_Click">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE896;" FontSize="15"/>
+                    <TextBlock x:Uid="ExtensionsImport"/>
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="2" Width="36" Height="36" Padding="0" MinWidth="0" MinHeight="0"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="OpenFolder_Click" x:Name="FolderButton">
+                <FontIcon Glyph="&#xE8B7;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Button>
+            <Button Grid.Column="3" Width="36" Height="36" Padding="0" MinWidth="0" MinHeight="0"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                    Click="Refresh_Click" x:Name="RefreshButton">
+                <FontIcon Glyph="&#xE72C;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Button>
+        </Grid>
+        <Grid Grid.Row="1" ColumnSpacing="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="320"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid RowSpacing="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBox x:Name="SearchBox" x:Uid="ExtensionsSearch" TextChanged="Search_Changed"/>
+                <toolkit:Segmented x:Name="Filter" Grid.Row="1" SelectedIndex="0" SelectionChanged="Filter_Changed" HorizontalAlignment="Stretch">
+                    <toolkit:SegmentedItem x:Uid="ExtAll"/>
+                    <toolkit:SegmentedItem x:Uid="ExtInstalled"/>
+                    <toolkit:SegmentedItem x:Uid="ExtAvailable"/>
+                </toolkit:Segmented>
+                <TextBlock x:Name="Empty" Grid.Row="2" x:Uid="ExtEmpty" Margin="8,12" TextWrapping="Wrap" Foreground="{ThemeResource SecondaryTextBrush}"/>
+                <ListView Grid.Row="2" x:Name="Results" SelectionMode="Single" SelectionChanged="Results_Changed" HorizontalContentAlignment="Stretch">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="6,12" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="44"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Width="44" Height="44" CornerRadius="11" Background="{Binding Tile}">
+                                    <FontIcon Glyph="{Binding Glyph}" FontSize="22" Foreground="White"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="12" Foreground="{ThemeResource SecondaryTextBrush}" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <Button x:Name="Lab" Grid.Row="3" Padding="0" BorderThickness="0" CornerRadius="14"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                        AutomationProperties.HelpText="{x:Bind helpers:Loc.Get('Lab_Guide')}">
+                    <Button.Flyout>
+                        <Flyout Placement="Top" Opening="Guide_Opening">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="415">
+                                <StackPanel Spacing="10" Width="305" Margin="0,0,8,0">
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('Lab_Guide')}" FontSize="19" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{x:Bind helpers:Loc.Get('Lab_Hint')}" TextWrapping="Wrap" FontSize="13"
+                                               Foreground="{ThemeResource SecondaryTextBrush}"/>
+                                    <StackPanel x:Name="GuideRows" Spacing="2"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Flyout>
+                    </Button.Flyout>
+                    <Grid Height="132" CornerRadius="14">
+                        <Grid.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.7">
+                                <GradientStop Color="#111D37" Offset="0"/>
+                                <GradientStop Color="#20345A" Offset=".55"/>
+                                <GradientStop Color="#354F80" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Grid.Background>
+                        <Grid Width="148" Height="120" HorizontalAlignment="Right" Margin="0,0,4,0" IsHitTestVisible="False">
+                            <Ellipse Width="134" Height="94" Stroke="#26ECFAFF" Rotation="-27" CenterPoint="67,47,0"/>
+                            <Ellipse Width="96" Height="96" Stroke="#1DFFFFFF"/>
+                            <Ellipse Width="4" Height="4" Margin="16,39,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Fill="#C6EAFF"/>
+                            <Ellipse Width="3" Height="3" Margin="0,0,22,15" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#A6C6EAFF"/>
+                            <Canvas x:Name="Diagram" Width="148" Height="120"/>
+                        </Grid>
+                        <StackPanel Spacing="7" VerticalAlignment="Center" Margin="18,0,152,0">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{x:Bind helpers:Loc.Get('Lab_Title')}" FontSize="13" Foreground="#C5DDFF" FontWeight="SemiBold"/>
+                                <Path Stroke="#C5DDFF" StrokeThickness="1.5" Data="M0,0 L4,4 L0,8" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="Formula" FontSize="29" FontWeight="SemiBold" Foreground="White"/>
+                            <TextBlock x:Name="CompoundName" FontSize="13" TextTrimming="CharacterEllipsis" Foreground="#DAE9FF"/>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+            </Grid>
+            <ScrollViewer Grid.Column="1" x:Name="Details" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <StackPanel Spacing="16" Margin="0,0,10,8">
+                    <Border CornerRadius="14" Height="154" x:Name="Hero">
+                        <Grid>
+                            <Viewbox Stretch="UniformToFill" IsHitTestVisible="False">
+                                <Canvas Width="740" Height="172">
+                                    <Ellipse Width="350" Height="350" Stroke="#30FFFFFF" StrokeThickness="45" Canvas.Left="360" Canvas.Top="-35"/>
+                                    <Ellipse Width="240" Height="240" Stroke="#30FFFFFF" StrokeThickness="3" Canvas.Left="415" Canvas.Top="20"/>
+                                    <Ellipse Width="166" Height="166" Stroke="#40FFFFFF" StrokeThickness="20" Canvas.Left="452" Canvas.Top="57"/>
+                                </Canvas>
+                            </Viewbox>
+                            <FontIcon x:Name="HeroIcon" Foreground="White" HorizontalAlignment="Right" Margin="0,0,80,0" FontSize="56"/>
+                            <Border><Border.Background><ImageBrush x:Name="Preview" Stretch="UniformToFill" AlignmentY="Center" AlignmentX="Center"/></Border.Background></Border>
+                            <Grid>
+                                <Grid.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#D010142B" Offset="0"/><GradientStop Color="#0010142B" Offset=".85"/>
+                                    </LinearGradientBrush>
+                                </Grid.Background>
+                            </Grid>
+                            <StackPanel VerticalAlignment="Bottom" Margin="24,16" Spacing="5">
+                                <TextBlock x:Name="Category" Foreground="#E0FFFFFF" FontSize="12" CharacterSpacing="80"/>
+                                <TextBlock x:Name="Heading" Foreground="White" FontSize="27" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="Credit" Foreground="#E6FFFFFF" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <TextBlock x:Name="Description" TextWrapping="Wrap" LineHeight="22" Foreground="{ThemeResource PrimaryTextBrush}"/>
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="ActionButton" Style="{StaticResource AccentButtonStyle}" Click="Action_Click" MinWidth="92"/>
+                            <Button x:Name="Files" Click="Files_Click" x:Uid="ExtFiles"/>
+                            <Button x:Name="Uninstall" Click="Uninstall_Click" x:Uid="ExtUninstall"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" x:Name="Prediction" FontSize="13" VerticalAlignment="Center"
+                                   Foreground="{ThemeResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                    </Grid>
+                    <TextBlock x:Name="Status" TextWrapping="Wrap" Foreground="{ThemeResource SecondaryTextBrush}"/>
+                    <StackPanel x:Name="Options" Spacing="10"/>
+                    <TextBlock x:Name="Identifier" FontSize="12" TextWrapping="Wrap" Foreground="{ThemeResource SecondaryTextBrush}" IsTextSelectionEnabled="True"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <InfoBar x:Name="Notice" Grid.Row="2" IsOpen="False"/>
+    </Grid>
+</Page>

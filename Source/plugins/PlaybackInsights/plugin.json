@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "hydrogen.playback-insights",
+  "name": "Playback Insights",
+  "version": "1.0.0",
+  "author": "DilpChen",
+  "description": "Counts plays, tracks listening time, and keeps a recent play history.",
+  "assembly": "PlaybackInsights.dll",
+  "apiVersion": "1.1",
+  "platforms": [
+    "win-x64"
+  ],
+  "category": "insights",
+  "nameZh": "听歌统计",
+  "descriptionZh": "统计播放次数、收听时长和常听曲目。数据只保存在本机。"
+}

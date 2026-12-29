@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="using:HydrogenPlayer.Helpers"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
-    Background="{ThemeResource AppBackgroundBrush}"
+    Background="Transparent"
     Loaded="Page_Loaded"
     Unloaded="Page_Unloaded">
     <Page.Resources>
@@ -70,7 +70,7 @@
                 <StackPanel
                     MaxWidth="1040" HorizontalAlignment="Stretch"
                     Spacing="12">
-                <TextBlock x:Uid="PageSettings" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,4" />
+                <TextBlock x:Uid="PageSettings" x:Name="SettingsSectionTitle" FontSize="30" FontWeight="SemiBold" Margin="0,0,0,4" />
 
                 <StackPanel x:Name="KeysPanel" Visibility="Collapsed" Spacing="10">
                     <Grid Margin="0,0,0,6">
@@ -170,6 +170,12 @@
                                     FontSize="12"
                                     Foreground="{ThemeResource SecondaryTextBrush}"
                                     TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Name="FolderStatusDetails"
+                                    FontSize="11"
+                                    Foreground="{ThemeResource SecondaryTextBrush}"
+                                    TextWrapping="Wrap"
+                                    Visibility="Collapsed" />
                             </StackPanel>
                         </toolkit:SettingsCard>
                         </toolkit:SettingsExpander.Items>

@@ -1,13 +1,19 @@
 # Hydrogen Player 开发交接
 
-版本 0.1.0.1，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。源码发布输出在 Source\Portable，随包程序在上一级 Portable，两者相互独立；MSIX 使用项目内 Package.appxmanifest 单独打包。
+版本 0.1.0.2，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。源码发布输出在 Source\Portable，随包程序在上一级 Portable，两者相互独立；MSIX 使用项目内 Package.appxmanifest 单独打包。
+
+## 插件中心
+
+解决方案中可分别编辑播放器、共享接口、画境、听歌统计和正在播放导出。编译主项目会生成三个 `.hpplugin` 文件并放入输出的 `Extensions` 目录。扩展的实现只依赖共享契约。见 [扩展开发和打包](docs/Plugin-API.md)。随包程序为 Windows x64 便携版；MSIX 使用相同版本号单独打包。
+
+氢实验室使用运行中的插件类别生成化学式。组合规则见 `HydrogenPlayer_NET10/Plugins/PluginChemistry.cs`，图鉴和分子图见 `HydrogenPlayer_NET10/Views/PluginsPage.Lab.cs`。无需修改插件或迁移设置。
 
 ## 接力版的使用和数据恢复
 
 - 从播放栏点击定时暂停，或按 Ctrl+T。定时面板显示暂停时刻和剩余时间。上层工作区原版的左侧入口和标题栏倒计时只适用于原版。
 - 清理缺失歌曲后，播放队列同步更新。如果移除了当前歌曲，播放器会停在下一首，若已到队尾则停在剩余的最后一首。队列为空时停止播放。
 - 从音乐库移除歌曲会保留导入的歌词副本。重新添加歌曲时可能需要到 Data/Lyrics 手动选择原来的歌词。删除本地音频需要在确认框中另行勾选。
-- 刷新音乐库会重试没有缩略图的歌曲。收藏页和正在播放页的随机播放会打乱整组歌曲，保留全局随机开关原值。
+- 刷新音乐库会重新扫描已添加的文件夹，并重试没有缩略图的歌曲；“文件位置 → 清理缺失歌曲”用于移除本地文件或所在子目录已不存在的曲目。收藏页和正在播放页的随机播放会打乱整组歌曲，保留全局随机开关原值。
 - Data/library.json 保存曲库。保存时还会更新 Data/settings.recovery.json，仅备份设置。损坏文件按内容备份到 Data/library.json.corrupt-*。重建会尽量恢复可读取的条目和偏好。若文件被截断，歌曲和歌单可能无法恢复。定期备份整个 Data 目录，分享软件时排除该目录。
 
 ## 从源码构建
@@ -18,9 +24,10 @@
 
 ```powershell
 dotnet --version
-dotnet build "Hydrogen Player NET10.slnx" -c Release
+dotnet build "Hydrogen Player NET10.slnx" -c Release -m:1
 dotnet run --project .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release --no-build
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Test-Localization.ps1
+dotnet run --project .\PlaybackInsights.Smoke\PlaybackInsights.Smoke.csproj -c Release
+.\scripts\Test-Localization.ps1
 ```
 
 调试运行默认使用 %LOCALAPPDATA%\HydrogenPlayer。若需要隔离开发数据，可在运行前设置当前 PowerShell 会话的环境变量
@@ -70,11 +77,20 @@ Set-PublishIntegrityLevel -PublishDirectory .\Portable
 | MainWindow.Listening.cs、Models/Shortcut.cs | 定时暂停和按键绑定 |
 | Views/ | 音乐库、歌词、搜索、设置和快捷键编辑 |
 | Controls/ | 播放栏、歌曲列表、画廊 |
+| Plugins/ | 插件发现、AssemblyLoadContext 加载、配置与事件适配 |
+| ../HydrogenPlayer.Plugins.Abstractions/ | 稳定插件契约程序集 |
+| Views/PluginsPage*、MainWindow.Backdrop.cs | 扩展列表、设置与窗口背景 |
+| ../plugins/PackExtension.targets | 单独生成离线扩展包 |
+| ../plugins/Wallpaper/ | 图片与专辑封面背景 |
+| ../samples/NowPlayingFilePlugin/ | 播放信息文本导出 |
+| ../plugins/PlaybackInsights/ | 播放次数与收听时长统计插件 |
 | Services/ | 播放、导入、歌词、数据保存和默认应用注册 |
 | Helpers/ | 封面缓存、主题色、动效和转换器 |
 | Models/、Strings/、Assets/ | 数据模型、中英文资源和图标 |
 
-上述项目内路径相对于 HydrogenPlayer_NET10。NuGet 依赖版本以 csproj 为准，第三方材料见上一级 Notices。Git 仓库位于项目根目录，源码、脚本、文档和第三方声明纳入版本管理；Portable 运行包、用户 Data 以及 bin/obj/.packages 等构建产物均已忽略。项目本身的使用和再分发授权请与提供者确认。
+上述项目内路径相对于 HydrogenPlayer_NET10。NuGet 依赖版本以 csproj 为准，第三方材料见上一级 Notices。交接包保留 .gitignore，省略历史记录、个人数据和编译缓存。项目授权见上一级 LICENSE。
+
+插件开发说明见 [docs/Plugin-API.md](docs/Plugin-API.md)。插件安装在 `<数据目录>\Plugins`，新插件默认禁用，可在左侧栏“插件中心”页面中管理。
 
 ## 打包 MSIX
 
@@ -94,3 +110,5 @@ dotnet publish .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release -r win-x6
 - 切换深浅主题、模糊和强调色，检查导航图标、滑块、歌词滚动与托盘。
 - 录制快捷键并检查重复键拦截。测试定时暂停和播完暂停。
 - 退出后移动便携目录，检查文件夹内音乐、封面和歌词路径。移动后如需文件关联，请重新注册。
+- 在空数据目录确认能看到三个可安装扩展。选中画境，依次安装、启用、换图、调节不透明度，切换有无封面的曲目并重启检查。
+- 从文件安装自编扩展，检查重复 ID 和缺少清单的 ZIP 被拒绝。卸载后检查 RemovedPlugins 归档。

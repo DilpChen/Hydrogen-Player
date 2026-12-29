@@ -45,6 +45,7 @@
   <data name="NavLibrary.Content" xml:space="preserve"><value>我的音乐</value></data>
   <data name="NavNowPlaying.Content" xml:space="preserve"><value>正在播放</value></data>
   <data name="NavPlaylists.Content" xml:space="preserve"><value>播放列表</value></data>
+  <data name="NavPlugins.Content" xml:space="preserve"><value>插件中心</value></data>
   <data name="NavRecent.Content" xml:space="preserve"><value>最近播放</value></data>
   <data name="NavSearch.Content" xml:space="preserve"><value>搜索</value></data>
   <data name="NowPlayingPage_Button_1.Content" xml:space="preserve"><value>全部随机播放</value></data>
@@ -194,7 +195,7 @@
   <data name="SettingsPage_TextBlock_1.Text" xml:space="preserve"><value>尚未添加音乐文件夹。</value></data>
   <data name="SettingsPage_TextBlock_10.Text" xml:space="preserve"><value>最近使用的颜色</value></data>
   <data name="SettingsPage_TextBlock_11.Text" xml:space="preserve"><value>预选颜色</value></data>
-  <data name="AboutVersion.Text" xml:space="preserve"><value>版本 0.1.0</value></data>
+  <data name="AboutVersion.Text" xml:space="preserve"><value>版本 0.1.0.2</value></data>
   <data name="SettingsPage_TextBlock_2.Text" xml:space="preserve"><value>最近使用的颜色</value></data>
   <data name="SettingsPage_TextBlock_3.Text" xml:space="preserve"><value>预选颜色</value></data>
   <data name="SettingsPage_TextBlock_4.Text" xml:space="preserve"><value>自定义颜色</value></data>
@@ -474,4 +475,61 @@
 <data name="Code_RemoveLibrary" xml:space="preserve"><value>从音乐库移除</value></data>
 <data name="Code_RecycleFailed" xml:space="preserve"><value>已从音乐库移除，但有 {0} 个文件未能删除。</value></data>
   <data name="Code_RecoveryChanged" xml:space="preserve"><value>音乐库已变化或备份不可用，请重启播放器后重试。</value></data>
+  <data name="Xaml_SettingsPage_PluginsHeading_Text" xml:space="preserve"><value>插件</value></data>
+  <data name="Xaml_SettingsPage_PluginsDescription_Text" xml:space="preserve"><value>从数据目录的 Plugins 文件夹发现插件。新插件默认禁用，部分更改可能需要重启。</value></data>
+  <data name="Xaml_SettingsPage_PluginsOpenFolderButton_Content" xml:space="preserve"><value>打开插件文件夹</value></data>
+  <data name="Xaml_SettingsPage_PluginsRefreshButton_Content" xml:space="preserve"><value>刷新</value></data>
+  <data name="Xaml_SettingsPage_PluginsEmpty_Text" xml:space="preserve"><value>尚未安装插件。</value></data>
+  <data name="Code_SettingsPage_PluginsLoaded" xml:space="preserve"><value>已加载</value></data>
+  <data name="Code_SettingsPage_PluginsEnabledRestart" xml:space="preserve"><value>已启用，可能需要重启。</value></data>
+  <data name="Code_SettingsPage_PluginsDisabledRestart" xml:space="preserve"><value>已禁用</value></data>
+  <data name="Code_SettingsPage_PluginsFailed" xml:space="preserve"><value>加载失败：{0}</value></data>
+  <data name="Code_MusicLibraryService_FolderAuthorizationRequired" xml:space="preserve"><value>{0}：尚未获得访问授权。请移除该文件夹后，通过“添加文件夹”重新选择一次。</value></data>
+  <data name="ExtensionsTitle.Text" xml:space="preserve"><value>插件中心</value></data>
+  <data name="ExtensionsImport.Text" xml:space="preserve"><value>从文件安装</value></data>
+  <data name="ExtensionsSearch.PlaceholderText" xml:space="preserve"><value>搜索插件名称、作者或功能</value></data>
+  <data name="ExtAll.Content" xml:space="preserve"><value>全部</value></data>
+  <data name="ExtInstalled.Content" xml:space="preserve"><value>已启用</value></data>
+  <data name="ExtAvailable.Content" xml:space="preserve"><value>未启用</value></data>
+  <data name="ExtEmpty.Text" xml:space="preserve"><value>这里还没有插件，试试切换分类或搜索其他关键词。</value></data>
+  <data name="ExtFiles.Content" xml:space="preserve"><value>打开目录</value></data>
+  <data name="ExtUninstall.Content" xml:space="preserve"><value>卸载</value></data>
+  <data name="Ext_Locale" xml:space="preserve"><value>zh</value></data>
+  <data name="Ext_Install" xml:space="preserve"><value>安装</value></data>
+  <data name="Ext_Enable" xml:space="preserve"><value>启用</value></data>
+  <data name="Ext_Disable" xml:space="preserve"><value>禁用</value></data>
+  <data name="Ext_Available" xml:space="preserve"><value>未启用</value></data>
+  <data name="Ext_Active" xml:space="preserve"><value>已启用</value></data>
+  <data name="Ext_Inactive" xml:space="preserve"><value>未启用</value></data>
+  <data name="Ext_Error" xml:space="preserve"><value>加载异常</value></data>
+  <data name="Ext_Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Ext_Insights" xml:space="preserve"><value>统计</value></data>
+  <data name="Ext_Tools" xml:space="preserve"><value>工具</value></data>
+  <data name="Ext_Trust" xml:space="preserve"><value>插件启用后拥有与播放器相同的权限。请仅启用来源可信的插件。</value></data>
+  <data name="Ext_BundledHint" xml:space="preserve"><value>随播放器提供，可离线启用。首次启用时会安装到数据目录。</value></data>
+  <data name="Ext_RemoveHint" xml:space="preserve"><value>禁用并移出插件列表？插件和设置将保留在数据目录的 RemovedPlugins 文件夹中。</value></data>
+  <data name="Ext_InvalidPackage" xml:space="preserve"><value>插件包无效，请确认根目录包含 plugin.json 和插件 DLL。</value></data>
+  <data name="Ext_Duplicate" xml:space="preserve"><value>该插件或同名目录已存在。请先卸载旧版或检查扩展目录。</value></data>
+  <data name="Ext_BadImage" xml:space="preserve"><value>图片无效或过大，请使用 32 MB、8000 万像素以内的本地图片。</value></data>
+  <data name="Ext_ChoosePicture" xml:space="preserve"><value>选择图片</value></data>
+  <data name="Ext_ResetPicture" xml:space="preserve"><value>恢复默认</value></data>
+  <data name="Ext_ImageType" xml:space="preserve"><value>图片文件</value></data>
+  <data name="Lab_Title" xml:space="preserve"><value>氢实验室</value></data>
+  <data name="Lab_Guide" xml:space="preserve"><value>组合图鉴</value></data>
+  <data name="Lab_Hint" xml:space="preserve"><value>H 是播放器本身。外观插件带来氧（O），统计带来碳（C），工具带来氮（N）。同类插件只算一次。</value></data>
+  <data name="Lab_Current" xml:space="preserve"><value>当前</value></data>
+  <data name="Lab_Active" xml:space="preserve"><value>已启用 {0} 个插件</value></data>
+  <data name="Lab_AfterEnable" xml:space="preserve"><value>启用后   {0} · {1}</value></data>
+  <data name="Lab_AfterDisable" xml:space="preserve"><value>禁用后   {0} · {1}</value></data>
+  <data name="Lab_Oxygen" xml:space="preserve"><value>氧 O</value></data>
+  <data name="Lab_Carbon" xml:space="preserve"><value>碳 C</value></data>
+  <data name="Lab_Nitrogen" xml:space="preserve"><value>氮 N</value></data>
+  <data name="Lab_Hydrogen" xml:space="preserve"><value>氢</value></data>
+  <data name="Lab_Water" xml:space="preserve"><value>水</value></data>
+  <data name="Lab_Methane" xml:space="preserve"><value>甲烷</value></data>
+  <data name="Lab_Ammonia" xml:space="preserve"><value>氨</value></data>
+  <data name="Lab_Methanol" xml:space="preserve"><value>甲醇</value></data>
+  <data name="Lab_Hydroxylamine" xml:space="preserve"><value>羟胺</value></data>
+  <data name="Lab_Methylamine" xml:space="preserve"><value>甲胺</value></data>
+  <data name="Lab_Glycine" xml:space="preserve"><value>甘氨酸</value></data>
 </root>

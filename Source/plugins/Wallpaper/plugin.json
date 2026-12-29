@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "apiVersion": "1.1", "platforms": ["win-x64"],
+  "id": "hydrogen.wallpaper", "name": "Backdrop", "nameZh": "画境",
+  "version": "1.0.0", "author": "Hydrogen Player", "assembly": "Wallpaper.dll",
+  "category": "appearance", "preview": "dusk.svg",
+  "description": "Set a local photo or the current album cover behind your library. Includes a twilight landscape.",
+  "descriptionZh": "用喜欢的图片装点音乐库，也可以让背景跟着专辑封面变化。内置一幅暮色山景。"
+}

@@ -335,7 +335,7 @@ public sealed partial class LibraryPage : Page
 
         try
         {
-            var folder = FileDialogService.PickFolder(
+            var folder = await FileDialogService.PickFolderAsync(
                 WindowNative.GetWindowHandle(App.MainWindow),
                 Loc.Get("Code_Common_ChooseMusicFolder"));
             if (folder is null)
@@ -414,17 +414,40 @@ public sealed partial class LibraryPage : Page
     private async void Refresh_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Control button || _isImportInProgress) return;
+        _isImportInProgress = true;
         button.IsEnabled = false;
+        ImportStatus.Visibility = Visibility.Visible;
+        ImportStatusText.Text = Loc.Get("Code_SettingsPage_ScanningManagedFolders");
+        EmptyState.Visibility = Visibility.Collapsed;
         try
         {
-            var removed = await _library.RefreshArtworkAsync(retryUncached: true);
+            // Refresh rescans managed folders (which also refreshes artwork
+            // and retries uncached covers) instead of only refreshing caches.
+            var skippedFolders = await _library.ScanManagedFoldersAsync();
+            var errorCount = _library.LastImportErrors.Count;
             RefreshLibrary();
-            ShowStatus(removed > 0 ? Loc.Format("Code_ArtworkCleanup", removed) :
-                Loc.Get("Code_LibraryPage_LibraryRefreshed"), InfoBarSeverity.Informational);
+            if (errorCount > 0)
+            {
+                ShowStatus(Loc.Format("Code_SettingsPage_ScanCompleteWithFailures", errorCount), InfoBarSeverity.Warning);
+            }
+            else if (skippedFolders > 0)
+            {
+                ShowStatus(Loc.Format("Code_SettingsPage_ScanCompleteSkippedFolders", skippedFolders), InfoBarSeverity.Warning);
+            }
+            else
+            {
+                ShowStatus(Loc.Get("Code_LibraryPage_LibraryRefreshed"), InfoBarSeverity.Informational);
+            }
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) { ShowStatus(Loc.Format("Code_Import_ScanFailed", ex.Message), InfoBarSeverity.Error); }
-        finally { button.IsEnabled = true; }
+        finally
+        {
+            _isImportInProgress = false;
+            ImportStatus.Visibility = Visibility.Collapsed;
+            button.IsEnabled = true;
+            RefreshLibrary();
+        }
     }
 
     private void ShowStatus(string message, InfoBarSeverity severity)

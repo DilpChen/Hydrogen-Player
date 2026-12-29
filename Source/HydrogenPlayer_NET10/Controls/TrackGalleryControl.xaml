@@ -88,7 +88,7 @@
                             Background="Transparent" Click="SelectionCheckBox_Click">
                             <CheckBox.Template>
                                 <ControlTemplate TargetType="CheckBox">
-                                    <Grid>
+                                    <Grid Background="Transparent">
                                         <Border Width="20" Height="20" CornerRadius="4"
                                             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                             BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1" />
@@ -105,6 +105,6 @@
             </DataTemplate>
         </GridView.ItemTemplate>
     </GridView>
-        <CommandBar Grid.Row="1" x:Name="SelectionBar" Visibility="Collapsed" DefaultLabelPosition="Right" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+        <CommandBar Grid.Row="1" x:Name="SelectionBar" Visibility="Collapsed" DefaultLabelPosition="Right" VerticalContentAlignment="Center" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
     </Grid>
 </UserControl>

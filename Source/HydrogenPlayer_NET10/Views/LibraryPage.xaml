@@ -5,7 +5,7 @@
     xmlns:helpers="using:HydrogenPlayer.Helpers"
     xmlns:controls="using:HydrogenPlayer.Controls"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
-    Background="{ThemeResource AppBackgroundBrush}"
+    Background="Transparent"
     NavigationCacheMode="Required"
     Loaded="Page_Loaded"
     Unloaded="Page_Unloaded"

@@ -1,0 +1,16 @@
+<Project>
+  <!-- Package only the plugin binary and explicitly declared assets. The host supplies the shared contract. -->
+  <Target Name="PackHydrogenExtension" AfterTargets="Build">
+    <PropertyGroup>
+      <_BundleRoot>$(MSBuildProjectDirectory)\obj\bundles\$(Configuration)</_BundleRoot>
+      <_Payload>$(_BundleRoot)\payload</_Payload>
+    </PropertyGroup>
+    <ItemGroup>
+      <_ExtensionFiles Include="$(TargetPath);$(MSBuildProjectDirectory)\plugin.json;@(ExtensionAsset)" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_Payload)" Condition="Exists('$(_Payload)')" />
+    <MakeDir Directories="$(_Payload)" />
+    <Copy SourceFiles="@(_ExtensionFiles)" DestinationFolder="$(_Payload)" />
+    <ZipDirectory SourceDirectory="$(_Payload)" DestinationFile="$(_BundleRoot)\$(MSBuildProjectName).hpplugin" Overwrite="true" />
+  </Target>
+</Project>

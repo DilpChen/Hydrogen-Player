@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:helpers="using:HydrogenPlayer.Helpers"
     xmlns:controls="using:HydrogenPlayer.Controls"
-    Background="{ThemeResource AppBackgroundBrush}"
+    Background="Transparent"
     Loaded="Page_Loaded"
     Unloaded="Page_Unloaded">
     <Grid Margin="36,24,36,20">
