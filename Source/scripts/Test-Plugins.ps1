@@ -5,24 +5,34 @@ param(
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path -Parent $PSScriptRoot
 $hostProject = Join-Path $sourceRoot 'HydrogenPlayer_NET10\HydrogenPlayer.csproj'
-$sampleProject = Join-Path $sourceRoot 'samples\NowPlayingFilePlugin\NowPlayingFilePlugin.csproj'
-$sampleOutput = Join-Path $sourceRoot "samples\NowPlayingFilePlugin\bin\$Configuration\net10.0-windows10.0.19041.0"
 $hostOutput = Join-Path $sourceRoot "HydrogenPlayer_NET10\bin\$Configuration\net10.0-windows10.0.19041.0\win-x64"
+$extensions = Join-Path $hostOutput 'Extensions'
 
-& dotnet build $hostProject -c $Configuration -p:RestoreIgnoreFailedSources=true -p:NuGetAudit=false
+& dotnet build $hostProject -c $Configuration -p:RestoreIgnoreFailedSources=true -p:NuGetAudit=false -m:1
 if ($LASTEXITCODE) { throw 'Host build failed.' }
-& dotnet build $sampleProject -c $Configuration -p:RestoreIgnoreFailedSources=true -p:NuGetAudit=false
-if ($LASTEXITCODE) { throw 'Sample plugin build failed.' }
+
+# Exercise the actual bundles copied by the host, including the sample plugin.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+foreach ($name in 'Wallpaper', 'PlaybackInsights', 'NowPlayingFilePlugin') {
+    $zip = [System.IO.Compression.ZipFile]::OpenRead((Join-Path $extensions "$name.hpplugin"))
+    try {
+        $manifest = Get-Content -LiteralPath (Join-Path $sourceRoot "plugins\$name\plugin.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+        if (!$zip.GetEntry('plugin.json') -or !$zip.GetEntry($manifest.assembly)) {
+            throw "Missing manifest or plugin assembly in $name.hpplugin."
+        }
+    } finally {
+        $zip.Dispose()
+    }
+}
 
 $smokeRoot = Join-Path $env:TEMP "HydrogenPlayer.PluginSmoke.$([guid]::NewGuid().ToString('N'))"
 $pluginDirectory = Join-Path $smokeRoot 'Plugins\sample.now-playing-file'
-New-Item -ItemType Directory -Path $pluginDirectory -Force | Out-Null
-Get-ChildItem -LiteralPath $sampleOutput -File | Copy-Item -Destination $pluginDirectory -Force
-Set-Content -LiteralPath (Join-Path $smokeRoot 'Plugins\plugins.json') -Value '{"Enabled":{"sample.now-playing-file":true}}' -Encoding utf8
 
 $process = $null
 try
 {
+    [System.IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $extensions 'NowPlayingFilePlugin.hpplugin'), $pluginDirectory)
+    Set-Content -LiteralPath (Join-Path $smokeRoot 'Plugins\plugins.json') -Value '{"Enabled":{"sample.now-playing-file":true}}' -Encoding utf8
     $startInfo = [System.Diagnostics.ProcessStartInfo]::new()
     $startInfo.FileName = Join-Path $hostOutput 'HydrogenPlayer.exe'
     $startInfo.UseShellExecute = $false

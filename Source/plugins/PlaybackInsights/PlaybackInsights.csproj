@@ -8,8 +8,8 @@
     <LangVersion>14.0</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\HydrogenPlayer.Plugins.Abstractions\HydrogenPlayer.Plugins.Abstractions.csproj" />
+    <ProjectReference Include="../Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
     <Content Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
-  <Import Project="../../plugins/PackExtension.targets" />
+  <Import Project="../PackExtension.targets" />
 </Project>

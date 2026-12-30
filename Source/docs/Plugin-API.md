@@ -6,12 +6,13 @@
 
 ```text
 Source/
-  HydrogenPlayer.Plugins.Abstractions/   插件契约程序集
+  plugins/Abstractions/                  插件契约程序集
   HydrogenPlayer_NET10/Plugins/          宿主发现、加载、配置和事件适配
   plugins/Wallpaper/                     画境和设置示例
   plugins/PlaybackInsights/              听歌统计
   plugins/PackExtension.targets          生成离线扩展包
-  samples/NowPlayingFilePlugin/          示例插件
+  plugins/NowPlayingFilePlugin/          播放信息导出示例
+  tests/PlaybackInsights.Smoke/          听歌统计测试
   docs/Plugin-API.md                     本文档
 ```
 
@@ -22,10 +23,10 @@ Source/
 在 `Source` 目录构建示例。只编译扩展时无需构建播放器。
 
 ```powershell
-dotnet build .\samples\NowPlayingFilePlugin\NowPlayingFilePlugin.csproj -c Release
+dotnet build .\plugins\NowPlayingFilePlugin\NowPlayingFilePlugin.csproj -c Release
 ```
 
-1. 得到 `samples\NowPlayingFilePlugin\obj\bundles\Release\NowPlayingFilePlugin.hpplugin`。
+1. 得到 `plugins\NowPlayingFilePlugin\obj\bundles\Release\NowPlayingFilePlugin.hpplugin`。
 2. 在「插件中心 → 从文件安装」选择该包，核对作者、ID 和版本，再点「安装」。安装完成后需要手动启用。已安装同 ID 时会拒绝覆盖。
 3. 启用后切换歌曲，点「打开目录」查看 `now-playing.txt`。默认只输出标题与歌手。
 
@@ -37,17 +38,17 @@ dotnet build .\samples\NowPlayingFilePlugin\NowPlayingFilePlugin.csproj -c Relea
 
 ```xml
 <ItemGroup>
-  <ProjectReference Include="../../HydrogenPlayer.Plugins.Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
+  <ProjectReference Include="../Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
   <ExtensionAsset Include="preview.svg" />
 </ItemGroup>
-<Import Project="../../plugins/PackExtension.targets" />
+<Import Project="../PackExtension.targets" />
 ```
 
 以 `Release` 编译后，在项目的 `obj/bundles/Release` 中找到扩展包。这个目标把主 DLL、清单及显式声明的资源放在压缩包根目录。对带子目录的私有依赖，请自行按下文的目录结构组装 ZIP。发布扩展时只需分发包。希望随主程序内置时，再照着播放器项目中的 `ProjectReference` 与 `Content` 添加构建和复制规则。
 
 ## 1.1 可选接口
 
-旧扩展可以继续只实现 `IHydrogenPlayerPlugin`。三个新接口都可选，定义在 [PluginContributions.cs](../HydrogenPlayer.Plugins.Abstractions/PluginContributions.cs)。
+旧扩展可以继续只实现 `IHydrogenPlayerPlugin`。三个新接口都可选，定义在 [PluginContributions.cs](../plugins/Abstractions/PluginContributions.cs)。
 
 | 接口 | 播放器调用方式 |
 | --- | --- |
@@ -212,5 +213,5 @@ public sealed class MyPlugin : IHydrogenPlayerPlugin
 可使用以下命令运行统计逻辑测试：
 
 ```powershell
-dotnet run --project .\PlaybackInsights.Smoke\PlaybackInsights.Smoke.csproj -c Release
+dotnet run --project .\tests\PlaybackInsights.Smoke\PlaybackInsights.Smoke.csproj -c Release
 ```

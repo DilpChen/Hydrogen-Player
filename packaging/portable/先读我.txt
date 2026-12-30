@@ -15,11 +15,12 @@ Hydrogen Player  0.1.0.21  |  Windows x64
   退出播放器后，整体复制 Portable。歌曲若放在 Portable\Music 中再导入，
   可以随文件夹一起带走。播放器不会自动复制其他目录中的音频。
   个人曲库、歌单、封面、设置及扩展数据默认保存在 Portable\Data。
-  只想分享软件和源码时，直接发送最初拿到的 ZIP，避免分享个人数据。
+  分享软件时请使用未运行过的发布包，源码可从下方仓库获取。
 
 接着开发
-  Source\README.md 说明如何编译、测试和发布。
-  Source\docs\Plugin-API.md 介绍扩展接口和打包步骤。
+  源码仓库 https://github.com/DilpChen/Hydrogen-Player
+  仓库中的 Source\README.md 说明如何编译、测试和发布。
+  扩展源码在 Source\plugins，开发步骤见 Source\docs\Plugin-API.md。
   运行版已带齐依赖，开发需要 Windows x64 和 .NET 10 SDK。
   此包为未签名便携版。本项目采用 GPL-3.0-only 授权，全文见 LICENSE。
   第三方组件声明见 Notices，各组件仍受其各自许可证约束。
