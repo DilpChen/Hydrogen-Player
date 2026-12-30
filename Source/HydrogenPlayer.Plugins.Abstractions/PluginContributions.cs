@@ -7,7 +7,13 @@ public interface IBackdropProvider
     Backdrop? GetBackdrop(string? currentCoverPath);
 }
 
-public sealed record Backdrop(string Path, double Opacity);
+public sealed record Backdrop(string Path, double Opacity)
+{
+    // Optional raster-image blur strength from 0 (off) to 100 (strongest).
+    // Keeping the two-argument constructor preserves binary compatibility with
+    // backdrop plugins compiled against API 1.0/1.1.
+    public double Blur { get; init; }
+}
 
 public interface IPluginPreferences
 {

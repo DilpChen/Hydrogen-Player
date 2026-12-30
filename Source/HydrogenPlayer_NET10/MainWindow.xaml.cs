@@ -268,6 +268,7 @@ public sealed partial class MainWindow : Window
             card.Opacity = cardOpacity;
         if (palette?["SubtleBackgroundBrush"] is SolidColorBrush subtle)
             subtle.Opacity = cardOpacity;
+        ApplyBackdropChrome(_backdropActive);
     }
 
     // WinUI templates alias these brushes via StaticResource. Change their

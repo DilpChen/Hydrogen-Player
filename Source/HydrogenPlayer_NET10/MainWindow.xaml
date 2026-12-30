@@ -36,6 +36,10 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
+        <Grid x:Name="WindowBackdropLayer" Grid.RowSpan="2" Background="Transparent" IsHitTestVisible="False">
+            <Image x:Name="ExtensionBackdrop" Stretch="UniformToFill" Opacity="0" />
+        </Grid>
+
         <Grid
             x:Name="AppTitleBar"
             Background="{ThemeResource PaneBackgroundBrush}"
@@ -93,14 +97,11 @@
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                 </NavigationView.FooterMenuItems>
-                <Grid>
+                <Grid x:Name="ContentSurface" Background="{ThemeResource AppBackgroundBrush}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
-                    <Grid Background="{ThemeResource AppBackgroundBrush}" IsHitTestVisible="False">
-                        <Image x:Name="ExtensionBackdrop" Stretch="UniformToFill" Opacity="0" />
-                    </Grid>
                     <Frame x:Name="ContentFrame" Grid.Row="0" />
                     <Border
                         x:Name="PlayerBarHost"

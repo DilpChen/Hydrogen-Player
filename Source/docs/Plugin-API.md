@@ -1,6 +1,6 @@
 # Hydrogen Player 插件接口 1.1
 
-适用于 Hydrogen Player 0.1.0.2。扩展在宿主进程内运行，拥有当前用户权限。只启用可信扩展，发生崩溃时可能影响整个播放器。
+适用于 Hydrogen Player 0.1.0.21。扩展在宿主进程内运行，拥有当前用户权限。只启用可信扩展，发生崩溃时可能影响整个播放器。
 
 ## 项目结构
 
@@ -53,7 +53,7 @@ dotnet build .\samples\NowPlayingFilePlugin\NowPlayingFilePlugin.csproj -c Relea
 | --- | --- |
 | `IPluginPreferences` | 从 `GetOptions(bool chinese)` 生成设置控件。宿主写入设置后调用 `SettingsChanged()`。请使用稳定且互不重复的键，读取时采用与控件相同的默认值。 |
 | `IPluginSummary` | 详情页打开时读取 `GetSummary(bool chinese)`，每两秒更新一次。适合简短统计或输出位置。 |
-| `IBackdropProvider` | `GetBackdrop(string? currentCoverPath)` 返回本地图片绝对路径和 0 到 1 的不透明度，宿主显示时最多使用 0.8。无可用图片时可以返回 null。详情页预览会传入 null 封面。 |
+| `IBackdropProvider` | `GetBackdrop(string? currentCoverPath)` 返回本地图片绝对路径和 0 到 1 的不透明度，宿主显示时最多使用 0.8。可在返回的 `Backdrop` 上设置可选属性 `Blur`（0 到 100，默认 0），对位图背景应用实时模糊；SVG 保持矢量清晰。无可用图片时可以返回 null。详情页预览会传入 null 封面。 |
 
 设置控件支持 `ToggleOption`、`RangeOption` 和 `PictureOption`，值分别为布尔、整数和相对文件名。图片由宿主管理副本，请使用 `context.PluginDirectory` 定位。选图支持 PNG、JPEG、WebP 和 BMP，上限 32 MiB 和 8000 万像素。可参考 [画境](../plugins/Wallpaper)。让回调尽快返回，并在 `Dispose()` 释放事件、计时器和文件句柄。
 

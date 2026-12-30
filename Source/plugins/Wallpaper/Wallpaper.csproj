@@ -11,6 +11,6 @@
     <ProjectReference Include="..\..\HydrogenPlayer.Plugins.Abstractions\HydrogenPlayer.Plugins.Abstractions.csproj" />
     <Content Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
-  <ItemGroup><ExtensionAsset Include="dusk.svg" /></ItemGroup>
+  <ItemGroup><ExtensionAsset Include="dusk.svg" /><ExtensionAsset Include="dusk.png" /></ItemGroup>
   <Import Project="../../plugins/PackExtension.targets" />
 </Project>

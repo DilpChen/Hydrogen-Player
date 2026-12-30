@@ -195,7 +195,7 @@
   <data name="SettingsPage_TextBlock_1.Text" xml:space="preserve"><value>尚未添加音乐文件夹。</value></data>
   <data name="SettingsPage_TextBlock_10.Text" xml:space="preserve"><value>最近使用的颜色</value></data>
   <data name="SettingsPage_TextBlock_11.Text" xml:space="preserve"><value>预选颜色</value></data>
-  <data name="AboutVersion.Text" xml:space="preserve"><value>版本 0.1.0.2</value></data>
+  <data name="AboutVersion.Text" xml:space="preserve"><value>版本 0.1.0.21</value></data>
   <data name="SettingsPage_TextBlock_2.Text" xml:space="preserve"><value>最近使用的颜色</value></data>
   <data name="SettingsPage_TextBlock_3.Text" xml:space="preserve"><value>预选颜色</value></data>
   <data name="SettingsPage_TextBlock_4.Text" xml:space="preserve"><value>自定义颜色</value></data>

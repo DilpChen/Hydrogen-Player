@@ -146,7 +146,7 @@ public sealed partial class PluginsPage : Page
             if (Host.Active(item.Manifest.Id)?.Instance is IBackdropProvider provider &&
                 provider.GetBackdrop(null) is { } layer)
             {
-                image = await MainWindow.ReadBackdropAsync(layer.Path);
+                image = await MainWindow.ReadBackdropAsync(layer.Path, layer.Blur);
             }
             else if (item.Manifest.Preview is { } file && Path.GetFileName(file) == file &&
                      file.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))

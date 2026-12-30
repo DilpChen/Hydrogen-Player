@@ -20,6 +20,11 @@ public sealed partial class PluginsPage
         if (_pending is not { } setting) return;
         _pending = null;
         Update(setting.Plugin, setting.Key, setting.Value);
+        if (setting.Key == "Blur" && IsLoaded &&
+            Host.Active(setting.Plugin.Manifest.Id) == setting.Plugin &&
+            Selected is { } item && item.Manifest.Id == setting.Plugin.Manifest.Id &&
+            setting.Plugin.Instance is IBackdropProvider)
+            LoadPreview(item);
     }
 
     private void BuildOptions(LoadedPlugin plugin)
