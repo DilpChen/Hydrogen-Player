@@ -54,8 +54,8 @@ function Set-PublishIntegrityLevel {
 # this file to reuse Set-PublishIntegrityLevel.
 if ($MyInvocation.InvocationName -ne '.') {
     if ([string]::IsNullOrWhiteSpace($PublishDirectory)) {
-        $repoRoot = Split-Path -Parent $PSScriptRoot
-        $PublishDirectory = Join-Path $repoRoot 'HydrogenPlayer_NET10_Publish'
+        $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+        $PublishDirectory = Join-Path $repoRoot 'Dist\HydrogenPlayer-Portable\Portable'
     }
 
     $PublishDirectory = (Resolve-Path -LiteralPath $PublishDirectory).Path

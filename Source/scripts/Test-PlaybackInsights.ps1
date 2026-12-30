@@ -5,8 +5,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $sourceRoot = Split-Path -Parent $PSScriptRoot
 $pluginProject = Join-Path $sourceRoot 'plugins\PlaybackInsights\PlaybackInsights.csproj'
-$testProject = Join-Path $sourceRoot 'PlaybackInsights.Smoke\PlaybackInsights.Smoke.csproj'
-$testOutput = Join-Path $sourceRoot "PlaybackInsights.Smoke\bin\$Configuration\net10.0-windows10.0.19041.0"
+$testProject = Join-Path $sourceRoot 'tests\PlaybackInsights.Smoke\PlaybackInsights.Smoke.csproj'
+$testOutput = Join-Path $sourceRoot "tests\PlaybackInsights.Smoke\bin\$Configuration\net10.0-windows10.0.19041.0"
 
 & dotnet build $pluginProject -c $Configuration -p:RestoreIgnoreFailedSources=true -p:NuGetAudit=false -p:UseSharedCompilation=false -m:1
 if ($LASTEXITCODE) { throw 'Playback Insights build failed.' }

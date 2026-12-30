@@ -9,9 +9,28 @@ Windows 10/11 x64 本地音乐播放器。支持文件夹导入、多选、收�
 - **更多背景同样可模糊**：模糊同时适用于自选图片、内置「暮色山景」和播放时跟随的专辑封面；恢复默认图片、切换封面或调整不透明度时仍保持所设模糊度。
 - **兼容已有设置**：升级不会重置已选背景、不透明度与跟随封面选项。内置暮色背景补充了 PNG 资源，专辑封面与 PNG/JPG 图片都可以参与实时预览。
 
-## 运行
+## 开始使用
 
-完整解压后双击 `启动播放器.cmd` 或 `Portable\HydrogenPlayer.exe`。第一次打开分享包时曲库为空。在「我的音乐」添加歌曲或文件夹。便携版已包含运行库。请保留 `Portable\portable.flag` 和程序的配套文件。
+**便携版**　完整解压后双击包内的 `启动播放器.cmd` 或 `Portable\HydrogenPlayer.exe`。首次启动时在「我的音乐」添加歌曲或文件夹。请保留 `Portable\portable.flag` 和程序的配套文件。
+
+**从 Git 克隆**　仓库只存放源码、打包模板和许可材料。在 Windows x64 安装 .NET 10 SDK，打开 [解决方案](Source/Hydrogen%20Player%20NET10.slnx) 开发，或在仓库根目录的 PowerShell 中运行下面的命令生成完整便携版。
+
+```powershell
+.\Source\scripts\Publish-Portable.ps1
+```
+
+将 `Dist\HydrogenPlayer-Portable` 整个文件夹复制到仓库外再日常使用，便于独立更新和备份。
+
+## 项目目录
+
+| 路径 | 用途 |
+| --- | --- |
+| [Source/HydrogenPlayer_NET10](Source/HydrogenPlayer_NET10) | 播放器本体，子目录 `Plugins` 负责加载和管理扩展 |
+| [Source/plugins](Source/plugins) | 共享接口、三个内置插件及打包规则 |
+| [Source/tests](Source/tests) · [Source/scripts](Source/scripts) | 测试项目、检查与发布脚本 |
+| [Source/docs](Source/docs) | 插件开发文档 |
+| [packaging/portable](packaging/portable) | 发布时复制到包内的启动脚本和使用说明 |
+| `Dist/` | 本地生成的便携版和 MSIX，不纳入 Git |
 
 ## 插件中心
 
@@ -35,10 +54,10 @@ Hydrogen Player 的 H 代表氢。点左栏设置上方的「插件中心」，�
 
 - 默认数据位置为 `Portable\Data`。更新前先退出程序并备份此目录和自己的音乐。选作背景的图片会复制到扩展目录中。
 - 希望连音乐一起迁移时，先将音频放入 `Portable\Music` 再导入。退出后整体复制 `Portable`。外部歌曲仍依赖原来的路径。
-- 给别人发送原始交接 ZIP，避免附带使用后的曲库、缓存、插件设置和日志。
+- 分享时打包刚生成且没有运行过的 `Dist\HydrogenPlayer-Portable`，并附上对应版本的源码或仓库链接。请勿附带自己的曲库、缓存、插件设置和日志。
 
 ## 继续开发
 
-从 [源码交接说明](Source/README.md) 开始。解决方案包含 WinUI 3 播放器、共享契约和三个独立扩展项目。开发扩展可以参考 [扩展接口与打包](Source/docs/Plugin-API.md) 和 [播放信息导出示例](Source/samples/NowPlayingFilePlugin)。
+从 [开发说明](Source/README.md) 开始。开发扩展可以参考 [扩展接口与打包](Source/docs/Plugin-API.md) 和 [播放信息导出示例](Source/plugins/NowPlayingFilePlugin)。
 
-本次交付为未签名的便携版。MSIX 的打包和签名步骤另见源码说明。项目采用 [GPL-3.0-only 许可证](LICENSE)，第三方组件声明见 [Notices](Notices)，各第三方组件仍受其各自许可证约束。
+默认生成未签名便携版。MSIX 的打包和签名步骤见开发说明。项目采用 [GPL-3.0-only 许可证](LICENSE)，第三方组件声明见 [Notices](Notices)，各第三方组件仍受其各自许可证约束。

@@ -1,20 +1,13 @@
-# Generated portable distribution and personal data
-/Portable/
+# Release output, extracted packages, and local libraries
 /Dist/
-
-# Source build, package, publish, and local data outputs
-/Source/.packages/
-/Source/.publish-staging-*/
-/Source/Portable/
-/Source/Data/
-/Source/**/bin/
-/Source/**/obj/
-/Source/.vs/
-/Source/HydrogenPlayer_NET10_Publish/
-/Source/artifacts/
-/Source/publish/
-/Source/TestResults/
-/Source/coverage/
+/HydrogenPlayer-Portable/
+/Portable/
+/Data/
+/Music/
+/packaging/portable/Portable/
+*.hpplugin
+*.msix
+*.msix.sha256
 
 # Diagnostic and crash-analysis artifacts
 /.wer-*

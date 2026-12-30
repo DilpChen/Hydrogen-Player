@@ -29,7 +29,7 @@
     <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.3.261208" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HydrogenPlayer.Plugins.Abstractions\HydrogenPlayer.Plugins.Abstractions.csproj" />
+    <ProjectReference Include="../plugins/Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\HydrogenPlayer.ico" CopyToOutputDirectory="PreserveNewest" />
@@ -53,7 +53,7 @@
     <Content Include="../plugins/Wallpaper/obj/bundles/$(Configuration)/Wallpaper.hpplugin" Link="Extensions/Wallpaper.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <ProjectReference Include="../plugins/PlaybackInsights/PlaybackInsights.csproj" ReferenceOutputAssembly="false" Private="false" />
     <Content Include="../plugins/PlaybackInsights/obj/bundles/$(Configuration)/PlaybackInsights.hpplugin" Link="Extensions/PlaybackInsights.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <ProjectReference Include="../samples/NowPlayingFilePlugin/NowPlayingFilePlugin.csproj" ReferenceOutputAssembly="false" Private="false" />
-    <Content Include="../samples/NowPlayingFilePlugin/obj/bundles/$(Configuration)/NowPlayingFilePlugin.hpplugin" Link="Extensions/NowPlayingFilePlugin.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="../plugins/NowPlayingFilePlugin/NowPlayingFilePlugin.csproj" ReferenceOutputAssembly="false" Private="false" />
+    <Content Include="../plugins/NowPlayingFilePlugin/obj/bundles/$(Configuration)/NowPlayingFilePlugin.hpplugin" Link="Extensions/NowPlayingFilePlugin.hpplugin" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

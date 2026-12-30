@@ -3,10 +3,13 @@
     <Platform Name="x64" />
   </Configurations>
   <Project Path="HydrogenPlayer_NET10/HydrogenPlayer.csproj" />
-  <Project Path="HydrogenPlayer.Plugins.Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
-  <Folder Name="/Extensions/">
-    <Project Path="plugins/Wallpaper/Wallpaper.csproj" />
+  <Folder Name="/plugins/">
+    <Project Path="plugins/Abstractions/HydrogenPlayer.Plugins.Abstractions.csproj" />
+    <Project Path="plugins/NowPlayingFilePlugin/NowPlayingFilePlugin.csproj" />
     <Project Path="plugins/PlaybackInsights/PlaybackInsights.csproj" />
-    <Project Path="samples/NowPlayingFilePlugin/NowPlayingFilePlugin.csproj" />
+    <Project Path="plugins/Wallpaper/Wallpaper.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PlaybackInsights.Smoke/PlaybackInsights.Smoke.csproj" />
   </Folder>
 </Solution>

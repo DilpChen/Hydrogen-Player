@@ -1,16 +1,16 @@
 # Hydrogen Player 开发交接
 
-版本 0.1.0.21，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。源码发布输出在 Source\Portable，随包程序在上一级 Portable，两者相互独立；MSIX 使用项目内 Package.appxmanifest 单独打包。
+版本 0.1.0.21，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。下文命令均在仓库的 `Source` 目录运行。播放器源码、插件和测试由同一份 [解决方案](Hydrogen%20Player%20NET10.slnx) 管理。
 
 ## 插件中心
 
-解决方案中可分别编辑播放器、共享接口、画境、听歌统计和正在播放导出。编译主项目会生成三个 `.hpplugin` 文件并放入输出的 `Extensions` 目录。扩展的实现只依赖共享契约。见 [扩展开发和打包](docs/Plugin-API.md)。随包程序为 Windows x64 便携版；MSIX 使用相同版本号单独打包。
+[plugins](plugins) 下的三个插件项目均引用 [Abstractions](plugins/Abstractions) 提供的共享接口。编译主项目会生成三个 `.hpplugin` 文件，放在程序旁的 `Extensions` 目录。宿主从这里发现离线包，把用户选择的插件安装到数据目录的 `Plugins` 子目录。详见 [扩展开发和打包](docs/Plugin-API.md)。
 
 氢实验室使用运行中的插件类别生成化学式。组合规则见 `HydrogenPlayer_NET10/Plugins/PluginChemistry.cs`，图鉴和分子图见 `HydrogenPlayer_NET10/Views/PluginsPage.Lab.cs`。无需修改插件或迁移设置。
 
 ## 接力版的使用和数据恢复
 
-- 从播放栏点击定时暂停，或按 Ctrl+T。定时面板显示暂停时刻和剩余时间。上层工作区原版的左侧入口和标题栏倒计时只适用于原版。
+- 从播放栏点击定时暂停，或按 Ctrl+T。定时面板显示暂停时刻和剩余时间。
 - 清理缺失歌曲后，播放队列同步更新。如果移除了当前歌曲，播放器会停在下一首，若已到队尾则停在剩余的最后一首。队列为空时停止播放。
 - 从音乐库移除歌曲会保留导入的歌词副本。重新添加歌曲时可能需要到 Data/Lyrics 手动选择原来的歌词。删除本地音频需要在确认框中另行勾选。
 - 刷新音乐库会重新扫描已添加的文件夹，并重试没有缩略图的歌曲；“文件位置 → 清理缺失歌曲”用于移除本地文件或所在子目录已不存在的曲目。收藏页和正在播放页的随机播放会打乱整组歌曲，保留全局随机开关原值。
@@ -26,8 +26,9 @@
 dotnet --version
 dotnet build "Hydrogen Player NET10.slnx" -c Release -m:1
 dotnet run --project .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release --no-build
-dotnet run --project .\PlaybackInsights.Smoke\PlaybackInsights.Smoke.csproj -c Release
+.\scripts\Test-PlaybackInsights.ps1
 .\scripts\Test-Localization.ps1
+.\scripts\Test-Plugins.ps1
 ```
 
 调试运行默认使用 %LOCALAPPDATA%\HydrogenPlayer。若需要隔离开发数据，可在运行前设置当前 PowerShell 会话的环境变量
@@ -46,23 +47,24 @@ $env:HYDROGEN_PLAYER_DATA_DIR = Join-Path $PWD "Data"
 .\scripts\Publish-Portable.ps1
 ```
 
-脚本将依赖还原到 Source\.packages，在唯一的临时 staging 目录发布，成功后整体替换 Source\Portable。旧文件、Data、缓存和 PDB 不会混入新输出，也不会覆盖上一级随包程序。发布不要求证书；脚本会独立执行 Medium 完整性修正。若文件系统不是 NTFS 或 icacls 失败，会给出明确警告而不是中断发布。
+脚本复用常规构建的 NuGet 缓存，在仓库根目录的 `Dist` 下临时构建，校验程序和三个插件包后生成以下目录。
 
-项目已设置 `DebugType=None` 和 `DebugSymbols=false`，发布脚本也显式传入同样属性。发布完成后检查 `icacls Source\Portable\HydrogenPlayer.exe`，应显示 `Mandatory Label\Medium Mandatory Level:(I)(NW)`；如只有警告，可按警告中说明的权限或文件系统原因处理。
-
-若不运行脚本，也可以直接执行
-
-```powershell
-dotnet publish .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -p:DebugSymbols=false -o .\Portable
-Set-Content .\Portable\portable.flag "Hydrogen Player"
-# 复用发布/签名脚本中的 Medium 完整性修正；不会执行签名。
-. .\scripts\Sign-Publish.ps1
-Set-PublishIntegrityLevel -PublishDirectory .\Portable
+```text
+Dist/HydrogenPlayer-Portable/
+├─ 启动播放器.cmd          来自 packaging/portable
+├─ 先读我.txt
+├─ LICENSE
+├─ Notices/
+└─ Portable/
+   ├─ HydrogenPlayer.exe
+   ├─ portable.flag
+   ├─ Extensions/          三个离线插件包
+   └─ …                    运行依赖
 ```
 
-手动命令不会清理旧输出，仅建议在空目录中使用。如需更新随包程序，先退出并备份个人 Data 和 Music，再用干净的 Source\Portable 整体替换上一级 Portable；不要把源码发布目录里的个人数据或测试材料一并替换进去。不要把 .packages、bin、obj 当作源码依赖发送。
+发布目录可重复生成，Git 会忽略整个 `Dist`。若目标中已有 `Data` 或 `Music`，脚本会停止。请先退出播放器，把使用过的整包移到仓库外再发布。分发时复制全新的 `HydrogenPlayer-Portable`，同时提供对应版本的源码。日常曲库、歌词、封面和插件设置保存在个人副本的 `Portable\Data` 中，迁移前请备份该目录和自己的音乐。
 
-签名脚本可选，需自行准备有私钥的代码签名证书。示例命令为 `.\scripts\Sign-Publish.ps1 -PublishDirectory .\Portable -CertificateThumbprint 证书指纹`。签名后也会调用同一个 Medium 完整性修正；该修正失败只警告，不使签名结果失效。本包没有签名密钥、账号或证书。
+发布无需证书。可用 `.\scripts\Sign-Publish.ps1 -CertificateThumbprint 证书指纹` 对刚生成的程序签名，需要自备带私钥的代码签名证书。发布和签名脚本均尝试设置 Medium 完整性级别。若遇到权限或文件系统警告，可用 `icacls ..\Dist\HydrogenPlayer-Portable\Portable\HydrogenPlayer.exe` 检查。
 
 `DefaultPlayer.Register` 注册当前用户的 ProgID、Capabilities 和 RegisteredApplications；`DefaultPlayer.Unregister` 只清理本应用对应的这些条目，不触碰其他应用注册。通过 `dotnet HydrogenPlayer.dll` 启动时，注册优先使用 `AppContext.BaseDirectory\HydrogenPlayer.exe`，找不到可执行文件会报清晰错误。
 
@@ -77,18 +79,19 @@ Set-PublishIntegrityLevel -PublishDirectory .\Portable
 | MainWindow.Listening.cs、Models/Shortcut.cs | 定时暂停和按键绑定 |
 | Views/ | 音乐库、歌词、搜索、设置和快捷键编辑 |
 | Controls/ | 播放栏、歌曲列表、画廊 |
-| Plugins/ | 插件发现、AssemblyLoadContext 加载、配置与事件适配 |
-| ../HydrogenPlayer.Plugins.Abstractions/ | 稳定插件契约程序集 |
+| Plugins/ | 宿主侧插件发现、加载、配置与事件适配 |
+| ../plugins/Abstractions/ | 稳定插件契约程序集 |
 | Views/PluginsPage*、MainWindow.Backdrop.cs | 扩展列表、设置与窗口背景 |
 | ../plugins/PackExtension.targets | 单独生成离线扩展包 |
 | ../plugins/Wallpaper/ | 图片与专辑封面背景 |
-| ../samples/NowPlayingFilePlugin/ | 播放信息文本导出 |
+| ../plugins/NowPlayingFilePlugin/ | 播放信息文本导出示例 |
 | ../plugins/PlaybackInsights/ | 播放次数与收听时长统计插件 |
+| ../tests/PlaybackInsights.Smoke/ | 听歌统计测试 |
 | Services/ | 播放、导入、歌词、数据保存和默认应用注册 |
 | Helpers/ | 封面缓存、主题色、动效和转换器 |
 | Models/、Strings/、Assets/ | 数据模型、中英文资源和图标 |
 
-上述项目内路径相对于 HydrogenPlayer_NET10。NuGet 依赖版本以 csproj 为准，第三方材料见上一级 Notices。交接包保留 .gitignore，省略历史记录、个人数据和编译缓存。项目采用 GPL-3.0-only 授权，全文见上一级 LICENSE；第三方组件仍适用各自许可证。
+前两项相对 `Source`，其余路径相对 `HydrogenPlayer_NET10`。NuGet 依赖版本以 csproj 为准，项目采用 [GPL-3.0-only](../LICENSE) 授权，第三方材料见 [Notices](../Notices)。
 
 插件开发说明见 [docs/Plugin-API.md](docs/Plugin-API.md)。插件安装在 `<数据目录>\Plugins`，新插件默认禁用，可在左侧栏“插件中心”页面中管理。
 
@@ -97,9 +100,10 @@ Set-PublishIntegrityLevel -PublishDirectory .\Portable
 项目根目录的 `HydrogenPlayer_NET10/Package.appxmanifest` 仅在 `WindowsPackageType=MSIX` 时参与构建，普通便携发布仍保持 `WindowsPackageType=None`。MSIX 包使用自包含运行库，不包含 `portable.flag` 和个人 `Data`。
 
 ```powershell
+$msixDir = [IO.Path]::GetFullPath((Join-Path $PWD '..\Dist\MSIX'))
 dotnet publish .\HydrogenPlayer_NET10\HydrogenPlayer.csproj -c Release -r win-x64 --self-contained true `
   -p:WindowsPackageType=MSIX -p:GenerateAppxPackageOnBuild=true `
-  -p:AppxPackageSigningEnabled=false -p:AppxBundle=Never -p:AppxPackageDir=.\Dist\MSIX
+  -p:AppxPackageSigningEnabled=false -p:AppxBundle=Never "-p:AppxPackageDir=$msixDir/"
 ```
 
 签名前应将 `Package.appxmanifest` 的 `Identity Publisher` 改为证书主题，例如 `CN=LocalDeveloper`，然后使用 `signtool.exe sign /sha1 <证书指纹> /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 <msix路径>`。签名后可用 `signtool.exe verify /pa /v <msix路径>` 验证。
