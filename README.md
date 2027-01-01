@@ -4,7 +4,10 @@ Windows 10/11 x64 本地音乐播放器。支持文件夹导入、多选、收�
 
 ## 0.1.0.22 修复
 
-- **修复 Windows 10 图标显示为白色方框**：界面原先依赖 Windows 11 的 `Segoe Fluent Icons` 字体，Windows 10 默认不提供该字体。现已改用项目随附的微软开源 [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) Regular 与 Filled 字体，不依赖系统图标字体。导航、工具栏、列表、收藏、播放控制、插件中心和设置页图标在 Windows 10 与 Windows 11 上保持一致。
+- **修复 Windows 10 图标显示为空白方框**：界面原先指定了 Windows 11 的 `Segoe Fluent Icons` 字体，Windows 10 默认不提供该字体，缺失字形会回退为方框。现在改用项目随附的微软开源 [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons)，不再依赖系统安装图标字体。
+- **内置 Regular 与 Filled 两套字体**：字体文件随程序和便携包一同分发，覆盖普通、悬停、选中、禁用和实心激活状态；不联网也能正确显示。
+- **统一应用自绘图标**：左侧导航、工具栏、搜索、歌曲列表与画廊、收藏星标、正在播放页、播放控制栏、播放列表、插件中心、设置页以及托盘相关图标均已迁移。
+- **保留原布局、设置和曲库**：只调整图标字体与字形资源，不改动功能、插件接口或用户数据格式。Release 构建为 0 警告、0 错误；Windows 10 上已实测启动、播放栏、插件中心和设置页图标正常显示，并完成本地化、听歌统计和插件回归测试。
 
 ## 0.1.0.21 新增功能
 
