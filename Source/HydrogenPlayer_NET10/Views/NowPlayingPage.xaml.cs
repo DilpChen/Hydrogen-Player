@@ -229,7 +229,7 @@ public sealed partial class NowPlayingPage : Page
 
     private void UpdatePlaybackControls()
     {
-        PlayPauseIcon.Glyph = _player.IsPlaying ? "\uE769" : "\uE768";
+        Helpers.AppIcons.ApplyGlyph(PlayPauseIcon, _player.IsPlaying ? Helpers.AppIcons.Pause : Helpers.AppIcons.Play);
         ToolTipService.SetToolTip(PlayPauseButton, _player.IsPlaying ? Loc.Get("Code_Common_Pause") : Loc.Get("Code_Common_Play"));
         PlayPauseButton.IsEnabled = _player.HasCurrentTrack;
         PreviousButton.IsEnabled = _player.CurrentQueue.Count > 0;

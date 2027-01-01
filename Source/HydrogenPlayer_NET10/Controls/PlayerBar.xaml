@@ -82,8 +82,8 @@
                             Background="{ThemeResource SubtleBackgroundBrush}">
                             <Grid>
                                 <FontIcon
-                                    FontFamily="Segoe Fluent Icons"
-                                    Glyph="&#xE8D6;"
+                                    FontFamily="{StaticResource AppIconFontFamily}"
+                                    Glyph="&#xE855;"
                                     FontSize="22"
                                     Foreground="{ThemeResource SecondaryTextBrush}" />
                                 <Image
@@ -119,8 +119,8 @@
                     Click="FavoriteButton_Click">
                     <FontIcon
                         x:Name="FavoriteIcon"
-                        FontFamily="Segoe Fluent Icons"
-                        Glyph="&#xE734;"
+                        FontFamily="{StaticResource AppIconFontFamily}"
+                        Glyph="&#xF710;"
                         FontSize="16"
                         Foreground="{ThemeResource PrimaryTextBrush}" />
                 </Button>
@@ -168,8 +168,8 @@
                     Click="PlayButton_Click">
                     <FontIcon
                         x:Name="PlayIcon"
-                        FontFamily="Segoe Fluent Icons"
-                        Glyph="&#xE768;"
+                        FontFamily="{StaticResource AppIconFilledFontFamily}"
+                        Glyph="&#xF610;"
                         FontSize="18"
                         Foreground="White" />
                 </Button>
@@ -235,8 +235,8 @@
                     AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_VolumeButton_AutomationName')}">
                     <FontIcon
                         x:Name="VolumeIcon"
-                        FontFamily="Segoe Fluent Icons"
-                        Glyph="&#xE995;"
+                        FontFamily="{StaticResource AppIconFontFamily}"
+                        Glyph="&#xEB43;"
                         FontSize="16"
                         Foreground="{ThemeResource PrimaryTextBrush}" />
                     <Button.Flyout>
@@ -264,8 +264,8 @@
                                     Click="MuteButton_Click">
                                     <FontIcon
                                         x:Name="VolumeMuteIcon"
-                                        FontFamily="Segoe Fluent Icons"
-                                        Glyph="&#xE995;"
+                                        FontFamily="{StaticResource AppIconFontFamily}"
+                                        Glyph="&#xEB43;"
                                         FontSize="14"
                                         Foreground="{ThemeResource PrimaryTextBrush}" />
                                 </Button>
@@ -305,8 +305,8 @@
                     AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_MainWindow_ListeningTools_AutomationName')}"
                     Click="TimerButton_Click">
                     <FontIcon
-                        FontFamily="Segoe Fluent Icons"
-                        Glyph="&#xE916;"
+                        FontFamily="{StaticResource AppIconFontFamily}"
+                        Glyph="&#xF827;"
                         FontSize="16"
                         Foreground="{ThemeResource PrimaryTextBrush}" />
                 </Button>
@@ -321,8 +321,8 @@
                     ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_QueueButton_ToolTip')}"
                     AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_PlayerBar_QueueButton_AutomationName')}">
                     <FontIcon
-                        FontFamily="Segoe Fluent Icons"
-                        Glyph="&#xE8FD;"
+                        FontFamily="{StaticResource AppIconFontFamily}"
+                        Glyph="&#xECDA;"
                         FontSize="16"
                         Foreground="{ThemeResource PrimaryTextBrush}" />
                     <Button.Flyout>

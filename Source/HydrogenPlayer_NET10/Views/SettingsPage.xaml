@@ -32,30 +32,30 @@
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_1" Tag="files" IsSelected="True">
                     <NavigationViewItem.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8B7;" />
+                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF419;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_2" Tag="appearance">
                     <NavigationViewItem.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE771;" />
+                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF593;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_3" Tag="audio">
                     <NavigationViewItem.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE767;" />
+                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xE6F2;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_4" Tag="lyricsfx">
                     <NavigationViewItem.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8D3;" />
+                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF7DC;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem Content="{x:Bind helpers:Loc.Get('Xaml_SettingsPage_ShortcutsNavigationItem_Content')}" Tag="keys">
-                    <NavigationViewItem.Icon><FontIcon Glyph="&#xE765;"/></NavigationViewItem.Icon>
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xF4B9;" FontFamily="{StaticResource AppIconFontFamily}" /></NavigationViewItem.Icon>
                 </NavigationViewItem>
                 <NavigationViewItem x:Uid="SettingsPage_NavigationViewItem_5" Tag="about">
                     <NavigationViewItem.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE946;" />
+                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF4A4;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.MenuItems>
@@ -139,8 +139,8 @@
                                                     <ColumnDefinition Width="Auto" />
                                                 </Grid.ColumnDefinitions>
                                                 <FontIcon
-                                                    FontFamily="Segoe Fluent Icons"
-                                                    Glyph="&#xE8B7;"
+                                                    FontFamily="{StaticResource AppIconFontFamily}"
+                                                    Glyph="&#xF419;"
                                                     FontSize="16"
                                                     Foreground="{ThemeResource SecondaryTextBrush}"
                                                     VerticalAlignment="Center" />
@@ -263,7 +263,7 @@
                                             AutomationProperties.Name="{Binding Hex}"
                                             ToolTipService.ToolTip="{Binding Hex}">
                                             <FontIcon
-                                                FontFamily="Segoe Fluent Icons"
+                                                FontFamily="{StaticResource AppIconFontFamily}"
                                                 Glyph="{Binding CheckGlyph}"
                                                 FontSize="16"
                                                 Foreground="{Binding CheckBrush}" />
@@ -290,7 +290,7 @@
                                             AutomationProperties.Name="{Binding Hex}"
                                             ToolTipService.ToolTip="{Binding Hex}">
                                             <FontIcon
-                                                FontFamily="Segoe Fluent Icons"
+                                                FontFamily="{StaticResource AppIconFontFamily}"
                                                 Glyph="{Binding CheckGlyph}"
                                                 FontSize="16"
                                                 Foreground="{Binding CheckBrush}" />
@@ -500,7 +500,7 @@
                                                     AutomationProperties.Name="{Binding Hex}"
                                                     ToolTipService.ToolTip="{Binding Hex}">
                                                     <FontIcon
-                                                        FontFamily="Segoe Fluent Icons"
+                                                        FontFamily="{StaticResource AppIconFontFamily}"
                                                         Glyph="{Binding CheckGlyph}"
                                                         FontSize="16"
                                                         Foreground="{Binding CheckBrush}" />
@@ -527,7 +527,7 @@
                                                     AutomationProperties.Name="{Binding Hex}"
                                                     ToolTipService.ToolTip="{Binding Hex}">
                                                     <FontIcon
-                                                        FontFamily="Segoe Fluent Icons"
+                                                        FontFamily="{StaticResource AppIconFontFamily}"
                                                         Glyph="{Binding CheckGlyph}"
                                                         FontSize="16"
                                                         Foreground="{Binding CheckBrush}" />

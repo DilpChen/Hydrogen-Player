@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
     <RootNamespace>HydrogenPlayer</RootNamespace>
-    <Version>0.1.0.21</Version>
+    <Version>0.1.0.22</Version>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\HydrogenPlayer.ico</ApplicationIcon>
@@ -38,6 +38,8 @@
     <Content Include="Assets\HydrogenPlayer.light.svg" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\DefaultArtist.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\DefaultArtist.dark.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Fonts\FluentSystemIcons-Regular.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Fonts\FluentSystemIcons-Filled.ttf" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup Condition="'$(WindowsPackageType)' == 'MSIX'">
     <AppxManifest Include="Package.appxmanifest" />

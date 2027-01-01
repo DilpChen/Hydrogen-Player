@@ -15,7 +15,7 @@
             AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_ViewModeSelector_ListItem_AutomationName')}"
             ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_ViewModeSelector_ListItem_ToolTip')}">
             <toolkit:SegmentedItem.Icon>
-                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xEA37;" FontSize="16" />
+                <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF138;" FontSize="16" />
             </toolkit:SegmentedItem.Icon>
         </toolkit:SegmentedItem>
         <toolkit:SegmentedItem
@@ -23,7 +23,7 @@
             AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_ViewModeSelector_ThumbnailItem_AutomationName')}"
             ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_ViewModeSelector_ThumbnailItem_ToolTip')}">
             <toolkit:SegmentedItem.Icon>
-                <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8A9;" FontSize="16" />
+                <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF463;" FontSize="16" />
             </toolkit:SegmentedItem.Icon>
         </toolkit:SegmentedItem>
     </toolkit:Segmented>

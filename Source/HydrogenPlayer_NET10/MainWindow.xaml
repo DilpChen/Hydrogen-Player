@@ -82,7 +82,7 @@
                     <NavigationViewItem x:Uid="NavLibrary" Icon="MusicInfo" Tag="library" IsSelected="True" />
                     <NavigationViewItem x:Uid="NavFavorites" Tag="favorites">
                         <NavigationViewItem.Icon>
-                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE734;" />
+                            <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF710;" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                     <NavigationViewItem x:Uid="NavRecent" Icon="Clock" Tag="recent" />
@@ -93,7 +93,7 @@
                 <NavigationView.FooterMenuItems>
                     <NavigationViewItem x:Uid="NavPlugins" Tag="plugins">
                         <NavigationViewItem.Icon>
-                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xEA86;" />
+                            <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xE9EA;" />
                         </NavigationViewItem.Icon>
                     </NavigationViewItem>
                 </NavigationView.FooterMenuItems>

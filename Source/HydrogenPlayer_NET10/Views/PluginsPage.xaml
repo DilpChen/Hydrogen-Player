@@ -20,19 +20,19 @@
             <TextBlock x:Uid="ExtensionsTitle" FontSize="30" FontWeight="SemiBold"/>
             <Button x:Name="Import" Grid.Column="1" Click="Import_Click">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <FontIcon Glyph="&#xE896;" FontSize="15"/>
+                    <FontIcon Glyph="&#xF151;" FontSize="15" FontFamily="{StaticResource AppIconFontFamily}" />
                     <TextBlock x:Uid="ExtensionsImport"/>
                 </StackPanel>
             </Button>
             <Button Grid.Column="2" Width="36" Height="36" Padding="0" MinWidth="0" MinHeight="0"
                     HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="OpenFolder_Click" x:Name="FolderButton">
-                <FontIcon Glyph="&#xE8B7;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <FontIcon Glyph="&#xF42F;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource AppIconFontFamily}" />
             </Button>
             <Button Grid.Column="3" Width="36" Height="36" Padding="0" MinWidth="0" MinHeight="0"
                     HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
                     Click="Refresh_Click" x:Name="RefreshButton">
-                <FontIcon Glyph="&#xE72C;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <FontIcon Glyph="&#xF13E;" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{StaticResource AppIconFontFamily}" />
             </Button>
         </Grid>
         <Grid Grid.Row="1" ColumnSpacing="24">
@@ -61,7 +61,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Border Width="44" Height="44" CornerRadius="11" Background="{Binding Tile}">
-                                    <FontIcon Glyph="{Binding Glyph}" FontSize="22" Foreground="White"/>
+                                    <FontIcon Glyph="{Binding Glyph}" FontSize="22" Foreground="White" FontFamily="{StaticResource AppIconFontFamily}" />
                                 </Border>
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
                                     <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
@@ -123,7 +123,7 @@
                                     <Ellipse Width="166" Height="166" Stroke="#40FFFFFF" StrokeThickness="20" Canvas.Left="452" Canvas.Top="57"/>
                                 </Canvas>
                             </Viewbox>
-                            <FontIcon x:Name="HeroIcon" Foreground="White" HorizontalAlignment="Right" Margin="0,0,80,0" FontSize="56"/>
+                            <FontIcon x:Name="HeroIcon" Foreground="White" HorizontalAlignment="Right" Margin="0,0,80,0" FontSize="56" FontFamily="{StaticResource AppIconFontFamily}" />
                             <Border><Border.Background><ImageBrush x:Name="Preview" Stretch="UniformToFill" AlignmentY="Center" AlignmentX="Center"/></Border.Background></Border>
                             <Grid>
                                 <Grid.Background>

@@ -1,6 +1,10 @@
-# Hydrogen Player 0.1.0.21
+# Hydrogen Player 0.1.0.22
 
 Windows 10/11 x64 本地音乐播放器。支持文件夹导入、多选、收藏、播放列表、歌词、定时暂停、快捷键、托盘、深浅主题与系统文件关联。可在离线状态下播放音乐和使用随附扩展。
+
+## 0.1.0.22 修复
+
+- **修复 Windows 10 图标显示为白色方框**：界面原先依赖 Windows 11 的 `Segoe Fluent Icons` 字体，Windows 10 默认不提供该字体。现已改用项目随附的微软开源 [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) Regular 与 Filled 字体，不依赖系统图标字体。导航、工具栏、列表、收藏、播放控制、插件中心和设置页图标在 Windows 10 与 Windows 11 上保持一致。
 
 ## 0.1.0.21 新增功能
 
@@ -61,3 +65,5 @@ Hydrogen Player 的 H 代表氢。点左栏设置上方的「插件中心」，�
 从 [开发说明](Source/README.md) 开始。开发扩展可以参考 [扩展接口与打包](Source/docs/Plugin-API.md) 和 [播放信息导出示例](Source/plugins/NowPlayingFilePlugin)。
 
 默认生成未签名便携版。MSIX 的打包和签名步骤见开发说明。项目采用 [GPL-3.0-only 许可证](LICENSE)，第三方组件声明见 [Notices](Notices)，各第三方组件仍受其各自许可证约束。
+
+界面图标采用微软开源的 [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons)，随程序分发 Regular 与 Filled 字体，使 Windows 10 与 Windows 11 都能显示一致的图标。字体许可证见 [FluentSystemIcons-LICENSE.txt](Notices/FluentSystemIcons-LICENSE.txt)。源码使用方式见 [AppIcons.cs](Source/HydrogenPlayer_NET10/Helpers/AppIcons.cs)。

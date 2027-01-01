@@ -75,8 +75,8 @@
                             Background="{ThemeResource AccentBlueBrush}">
                             <Grid>
                                 <FontIcon
-                                    FontFamily="Segoe Fluent Icons"
-                                    Glyph="&#xE8FD;"
+                                    FontFamily="{StaticResource AppIconFontFamily}"
+                                    Glyph="&#xECDA;"
                                     FontSize="20"
                                     Foreground="{ThemeResource AccentOnColorBrush}" />
                                 <Image Source="{Binding DisplayCoverPath, Converter={StaticResource AlbumArtConverter}}" Stretch="UniformToFill" />
@@ -117,7 +117,7 @@
                         <StackPanel HorizontalAlignment="Left" Spacing="10">
                             <Border Width="160" Height="160" HorizontalAlignment="Left" CornerRadius="6" Background="{ThemeResource AccentBlueBrush}">
                                 <Grid>
-                                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8FD;" FontSize="48" Foreground="{ThemeResource AccentOnColorBrush}" />
+                                    <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xECDA;" FontSize="48" Foreground="{ThemeResource AccentOnColorBrush}" />
                                     <Image Source="{Binding DisplayCoverPath, Converter={StaticResource AlbumArtConverter}}" Stretch="UniformToFill" />
                                 </Grid>
                             </Border>

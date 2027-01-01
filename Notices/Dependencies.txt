@@ -26,5 +26,6 @@ Microsoft.WindowsAppSDK.WinUI/2.7.2   Microsoft   license.txt   https://www.nuge
 System.Drawing.Common/10.0.0   Microsoft   MIT   https://www.nuget.org/packages/System.Drawing.Common/10.0.0
 System.Numerics.Tensors/9.0.0   Microsoft   MIT   https://www.nuget.org/packages/System.Numerics.Tensors/9.0.0
 Microsoft.NETCore.App.Runtime.win-x64/10.0.8   Microsoft   MIT   https://www.nuget.org/packages/Microsoft.NETCore.App.Runtime.win-x64/10.0.8
+FluentSystemIcons/7b0bbb9bb17a2f1e2d8c9ea076c65e93dd4c86ce   Microsoft   MIT   https://github.com/microsoft/fluentui-system-icons
 
 Portable runtime servicing version: Microsoft.NETCore.App.Runtime.win-x64/10.0.16 (build target 10.0.8).

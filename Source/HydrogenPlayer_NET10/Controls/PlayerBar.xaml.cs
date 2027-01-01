@@ -101,7 +101,7 @@ public sealed partial class PlayerBar : UserControl
 
         PreviousButton.IsEnabled = _player.CurrentQueue.Count > 0;
         NextButton.IsEnabled = _player.CanGoNext;
-        PlayIcon.Glyph = _player.IsPlaying ? "\uE769" : "\uE768";
+        AppIcons.ApplyGlyph(PlayIcon, _player.IsPlaying ? AppIcons.Pause : AppIcons.Play);
         if (_shownTrack != _player.CurrentTrack?.Id)
         {
             _trackReveal?.Stop();
@@ -111,7 +111,7 @@ public sealed partial class PlayerBar : UserControl
         }
         TrackTitleText.Text = _player.CurrentTrackTitle;
         TrackArtistText.Text = _player.CurrentTrackArtist;
-        FavoriteIcon.Glyph = _player.CurrentTrack?.IsFavorite == true ? "\uE735" : "\uE734";
+        AppIcons.ApplyGlyph(FavoriteIcon, _player.CurrentTrack?.IsFavorite == true ? AppIcons.StarFilled : AppIcons.Star);
         var albumArtPath = _player.CurrentTrack?.AlbumArtPath;
         var displayPath = !string.IsNullOrWhiteSpace(albumArtPath) &&
                          AlbumArtCache.TryGetDisplayPath(albumArtPath, _library.DataDirectory, out var cachedPath)
@@ -141,8 +141,9 @@ public sealed partial class PlayerBar : UserControl
             _ => Symbol.RepeatAll
         };
         RepeatButton.Opacity = _player.RepeatMode != RepeatMode.Off ? 1 : 0.45;
-        VolumeIcon.Glyph = _player.Volume <= 0 ? "\uE74F" : "\uE995";
-        VolumeMuteIcon.Glyph = _player.Volume <= 0 ? "\uE74F" : "\uE995";
+        var volumeGlyph = _player.Volume <= 0 ? AppIcons.SpeakerMuted : AppIcons.Speaker;
+        AppIcons.ApplyGlyph(VolumeIcon, volumeGlyph);
+        AppIcons.ApplyGlyph(VolumeMuteIcon, volumeGlyph);
         VolumeText.Text = $"{Math.Round(_player.Volume * 100)}%";
 
         _updatingSliders = true;
@@ -159,8 +160,9 @@ public sealed partial class PlayerBar : UserControl
 
     private void RefreshVolume()
     {
-        VolumeIcon.Glyph = _player.Volume <= 0 ? "\uE74F" : "\uE995";
-        VolumeMuteIcon.Glyph = _player.Volume <= 0 ? "\uE74F" : "\uE995";
+        var volumeGlyph = _player.Volume <= 0 ? AppIcons.SpeakerMuted : AppIcons.Speaker;
+        AppIcons.ApplyGlyph(VolumeIcon, volumeGlyph);
+        AppIcons.ApplyGlyph(VolumeMuteIcon, volumeGlyph);
         VolumeText.Text = $"{Math.Round(_player.Volume * 100)}%";
         _updatingSliders = true;
         VolumeSlider.Value = _player.Volume;

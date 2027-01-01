@@ -59,8 +59,8 @@
                             Background="{ThemeResource SubtleBackgroundBrush}">
                             <Grid>
                                 <FontIcon
-                                    FontFamily="Segoe Fluent Icons"
-                                    Glyph="&#xE8D6;"
+                                    FontFamily="{StaticResource AppIconFontFamily}"
+                                    Glyph="&#xE855;"
                                     FontSize="14"
                                     Foreground="{ThemeResource MutedTextBrush}" />
                                 <Image
@@ -80,7 +80,7 @@
                                             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                                             BorderBrush="{ThemeResource AccentFillColorDefaultBrush}" BorderThickness="1" />
                                         <Border Width="20" Height="20" CornerRadius="4" Background="{ThemeResource AccentFillColorDefaultBrush}" Visibility="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE73E;" FontSize="12"
+                                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xF295;" FontSize="12"
                                             Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
                                             Visibility="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}" />
                                     </Grid>
@@ -131,7 +131,7 @@
                             ToolTipService.ToolTip="{Binding IsFavorite, Converter={StaticResource FavoriteDescriptionConverter}, ConverterParameter=ToolTip}"
                             Click="FavoriteButton_Click">
                             <FontIcon
-                                FontFamily="Segoe Fluent Icons"
+                                FontFamily="{Binding IsFavorite, Converter={StaticResource FavoriteFontFamilyConverter}}"
                                 Glyph="{Binding IsFavorite, Converter={StaticResource FavoriteGlyphConverter}}"
                                 FontSize="15"
                                 Foreground="{ThemeResource AccentBlueBrush}" />

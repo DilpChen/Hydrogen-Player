@@ -23,7 +23,7 @@ public sealed class AccentSwatch : INotifyPropertyChanged
     public string Hex { get; }
     public Brush Brush { get; }
     public Brush CheckBrush { get; }
-    public string CheckGlyph => IsSelected ? "\uE73E" : string.Empty;
+    public string CheckGlyph => IsSelected ? AppIcons.Checkmark : string.Empty;
 
     public bool IsSelected
     {

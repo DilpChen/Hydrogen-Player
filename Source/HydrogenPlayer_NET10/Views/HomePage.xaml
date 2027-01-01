@@ -56,7 +56,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="10">
                     <Button x:Name="MixButton" Click="Mix_Click" Style="{StaticResource AccentButtonStyle}" Padding="18,8" Visibility="Collapsed">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <FontIcon Glyph="&#xE8B1;" FontSize="15" />
+                            <FontIcon Glyph="&#xF18E;" FontSize="15" FontFamily="{StaticResource AppIconFontFamily}" />
                             <TextBlock x:Uid="MixLabel" />
                         </StackPanel>
                     </Button>
@@ -129,8 +129,8 @@
                                     </Grid.ColumnDefinitions>
                                     <Grid Width="32" Height="32">
                                         <FontIcon
-                                            FontFamily="Segoe Fluent Icons"
-                                            Glyph="&#xE71B;"
+                                            FontFamily="{StaticResource AppIconFontFamily}"
+                                            Glyph="&#xE855;"
                                             FontSize="18"
                                             Foreground="{ThemeResource AccentBlueBrush}"
                                             VerticalAlignment="Center" />

@@ -1,4 +1,4 @@
-Hydrogen Player  0.1.0.21  |  Windows x64
+Hydrogen Player  0.1.0.22  |  Windows x64
 
 开始听歌
   1. 把整个文件夹解压到可写位置，双击“启动播放器.cmd”。

@@ -96,7 +96,7 @@
             <StackPanel Width="320" VerticalAlignment="Center" Spacing="22">
                 <Border Width="320" Height="320" CornerRadius="12" Background="{ThemeResource AccentBlueBrush}">
                     <Grid>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8D6;" FontSize="96" Foreground="{ThemeResource AccentOnColorBrush}" />
+                        <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xE855;" FontSize="96" Foreground="{ThemeResource AccentOnColorBrush}" />
                         <Image x:Name="TrackArtImage" Stretch="UniformToFill" Visibility="Collapsed" />
                     </Grid>
                 </Border>
@@ -129,8 +129,8 @@
                             Click="PlayPauseButton_Click">
                             <FontIcon
                                 x:Name="PlayPauseIcon"
-                                FontFamily="Segoe Fluent Icons"
-                                Glyph="&#xE768;"
+                                FontFamily="{StaticResource AppIconFilledFontFamily}"
+                                Glyph="&#xF610;"
                                 FontSize="19"
                                 Foreground="{ThemeResource AccentOnColorBrush}" />
                         </Button>
@@ -154,7 +154,7 @@
                             BorderThickness="0"
                             ToolTipService.ToolTip="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_QueueButton_ToolTip')}"
                             AutomationProperties.Name="{x:Bind helpers:Loc.Get('Xaml_NowPlayingPage_QueueButton_AutomationName')}">
-                            <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE8FD;" FontSize="17" Foreground="White" />
+                            <FontIcon FontFamily="{StaticResource AppIconFontFamily}" Glyph="&#xECDA;" FontSize="17" Foreground="White" />
                             <Button.Flyout>
                                 <Flyout x:Name="QueueFlyout" Placement="Top" Opening="QueueFlyout_Opening">
                                     <Flyout.FlyoutPresenterStyle>

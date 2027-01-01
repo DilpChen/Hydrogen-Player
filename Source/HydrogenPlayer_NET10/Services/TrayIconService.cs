@@ -168,7 +168,7 @@ internal sealed class TrayIconService : IDisposable
         var exitItem = new MenuFlyoutItem
         {
             Text = Loc.Get("Code_TrayIconService_Exit"),
-            Icon = new FontIcon { Glyph = "\uE7E8", FontSize = 16 }
+            Icon = AppIcons.Create(AppIcons.SignOut)
         };
 
         BindAction(_trackItem, () => _window.ShowNowPlaying());
@@ -226,7 +226,7 @@ internal sealed class TrayIconService : IDisposable
         _favoriteItem.Text = track?.IsFavorite == true
             ? Loc.Get("Code_TrayIconService_RemoveFromFavorites")
             : Loc.Get("Code_TrayIconService_AddToFavorites");
-        _favoriteItem.Icon = new FontIcon { Glyph = track?.IsFavorite == true ? "\uE735" : "\uE734", FontSize = 16 };
+        _favoriteItem.Icon = AppIcons.Create(track?.IsFavorite == true ? AppIcons.StarFilled : AppIcons.Star);
         _favoriteItem.IsEnabled = hasTrack;
         _shuffleItem.Icon = App.Player.IsShuffleEnabled
             ? CreateCheckIcon()
@@ -247,7 +247,7 @@ internal sealed class TrayIconService : IDisposable
         _nextItem.IsEnabled = App.Player.CanGoNext;
     }
 
-    private static FontIcon CreateCheckIcon() => new() { Glyph = "\uE73E", FontSize = 12 };
+    private static FontIcon CreateCheckIcon() => AppIcons.Create(AppIcons.Checkmark, 12);
 
     private static void BindAction(MenuFlyoutItem item, Action action)
     {

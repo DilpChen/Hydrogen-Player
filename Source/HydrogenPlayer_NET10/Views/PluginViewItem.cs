@@ -16,9 +16,9 @@ public sealed class PluginViewItem
         Element = PluginChemistry.ForCategory(manifest.Category);
         var (category, glyph, color) = Element switch
         {
-            Elements.Oxygen => ("Ext_Appearance", "\uE91B", Color.FromArgb(255, 107, 81, 188)),
-            Elements.Carbon => ("Ext_Insights", "\uE9D2", Color.FromArgb(255, 10, 124, 123)),
-            _ => ("Ext_Tools", "\uE8C8", Color.FromArgb(255, 54, 99, 189))
+            Elements.Oxygen => ("Ext_Appearance", Helpers.AppIcons.PaintBrush, Color.FromArgb(255, 107, 81, 188)),
+            Elements.Carbon => ("Ext_Insights", Helpers.AppIcons.DataBarVertical, Color.FromArgb(255, 10, 124, 123)),
+            _ => ("Ext_Tools", Helpers.AppIcons.Toolbox, Color.FromArgb(255, 54, 99, 189))
         };
         Category = Helpers.Loc.Get(category);
         Glyph = glyph;

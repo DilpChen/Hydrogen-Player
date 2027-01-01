@@ -41,12 +41,16 @@
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 
+            <FontFamily x:Key="AppIconFontFamily">ms-appx:///Assets/Fonts/FluentSystemIcons-Regular.ttf#FluentSystemIcons-Regular</FontFamily>
+            <FontFamily x:Key="AppIconFilledFontFamily">ms-appx:///Assets/Fonts/FluentSystemIcons-Filled.ttf#FluentSystemIcons-Filled</FontFamily>
+
             <Style x:Key="TrayMenuPresenterStyle" TargetType="MenuFlyoutPresenter" BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}">
                 <Setter Property="services:TrayMenuPresenterBehavior.IsEnabled" Value="True" />
             </Style>
 
             <helpers:AlbumArtPathConverter x:Key="AlbumArtConverter" />
             <helpers:FavoriteGlyphConverter x:Key="FavoriteGlyphConverter" />
+            <helpers:FavoriteFontFamilyConverter x:Key="FavoriteFontFamilyConverter" />
             <helpers:FavoriteDescriptionConverter x:Key="FavoriteDescriptionConverter" />
             <helpers:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         </ResourceDictionary>

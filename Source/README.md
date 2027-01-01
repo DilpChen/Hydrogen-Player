@@ -1,6 +1,6 @@
 # Hydrogen Player 开发交接
 
-版本 0.1.0.21，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。下文命令均在仓库的 `Source` 目录运行。播放器源码、插件和测试由同一份 [解决方案](Hydrogen%20Player%20NET10.slnx) 管理。
+版本 0.1.0.22，Windows x64。项目使用 C#、WinUI 3、.NET 10 和 Windows App SDK。下文命令均在仓库的 `Source` 目录运行。播放器源码、插件和测试由同一份 [解决方案](Hydrogen%20Player%20NET10.slnx) 管理。
 
 ## 插件中心
 
@@ -88,7 +88,7 @@ Dist/HydrogenPlayer-Portable/
 | ../plugins/PlaybackInsights/ | 播放次数与收听时长统计插件 |
 | ../tests/PlaybackInsights.Smoke/ | 听歌统计测试 |
 | Services/ | 播放、导入、歌词、数据保存和默认应用注册 |
-| Helpers/ | 封面缓存、主题色、动效和转换器 |
+| Helpers/ | AppIcons.cs、封面缓存、主题色、动效和转换器 |
 | Models/、Strings/、Assets/ | 数据模型、中英文资源和图标 |
 
 前两项相对 `Source`，其余路径相对 `HydrogenPlayer_NET10`。NuGet 依赖版本以 csproj 为准，项目采用 [GPL-3.0-only](../LICENSE) 授权，第三方材料见 [Notices](../Notices)。
