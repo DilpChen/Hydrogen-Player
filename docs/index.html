@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="Hydrogen Player 官方支持中心：使用帮助、GitHub Issues 反馈入口和隐私政策。">
+  <title>Hydrogen Player · 支持中心</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Hydrogen Player 支持中心首页">
+        <img src="assets/icon.svg" width="42" height="42" alt="">
+        <span>Hydrogen Player</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">支持中心</a>
+        <a href="#help">使用帮助</a>
+        <a href="privacy.html">隐私政策</a>
+        <a class="nav-cta" href="https://github.com/DilpChen/Hydrogen-Player/issues">GitHub 反馈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Microsoft Store 应用支持</span>
+          <h1><span class="gradient-text">Hydrogen Player</span><br>支持中心</h1>
+          <p class="hero-lead">
+            一款专注于本地体验的 Windows 音乐播放器。遇到安装、播放、插件或数据方面的问题？
+            先从下面的快速帮助开始，或通过 GitHub Issues 向我们反馈。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/DilpChen/Hydrogen-Player/issues">提交问题</a>
+            <a class="btn btn-secondary" href="#help">查看使用帮助</a>
+          </div>
+          <div class="hero-meta" aria-label="应用特点">
+            <span>Windows 10 / 11 · x64</span>
+            <span>本地媒体库</span>
+            <span>离线可用</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+          <img src="assets/icon.svg" width="232" height="232" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="help">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">快速帮助</p>
+          <h2>先从这几项检查</h2>
+          <p>以下说明适用于 Microsoft Store 版本。多数使用问题可以在本机直接解决。</p>
+        </div>
+
+        <div class="cards">
+          <article class="card" id="music">
+            <span class="card-number">01</span>
+            <h3>添加你的音乐</h3>
+            <p>首次启动后，在「我的音乐」中添加歌曲或音乐文件夹。Hydrogen Player 只读取你选择的本地文件，并在本机建立媒体库。</p>
+            <p>歌曲信息、封面、歌词、收藏和歌单保存在你的设备上，不需要注册账号，也不需要把音乐上传到云端。</p>
+          </article>
+
+          <article class="card" id="extensions">
+            <span class="card-number">02</span>
+            <h3>在内置扩展中按需启用插件</h3>
+            <p>画境、听歌统计和正在播放导出默认不启用。打开左栏的「插件中心」，选择需要的扩展并点「启用」即可。</p>
+            <p>「正在播放导出」会生成本机文件供其他软件读取；关闭精简模式后，文件会包含完整音频路径。请只启用你信任的第三方扩展。</p>
+          </article>
+
+          <article class="card" id="data">
+            <span class="card-number">03</span>
+            <h3>管理或清除本机数据</h3>
+            <p>Microsoft Store 版本的数据位于 <code>%LOCALAPPDATA%\HydrogenPlayer</code>。便携版默认使用程序目录旁的 <code>Data</code> 文件夹。</p>
+            <p>需要彻底清除数据时，请先退出应用，再删除对应数据目录。此操作会移除媒体库、设置、统计、缓存和扩展数据，通常无法恢复。</p>
+          </article>
+
+          <article class="card" id="feedback-tips">
+            <span class="card-number">04</span>
+            <h3>让反馈更容易被解决</h3>
+            <p>提交问题前，可以先搜索已有 Issues。反馈时请说明应用版本、Windows 版本、操作步骤、预期结果和实际结果；如有报错，请附上关键文字。</p>
+            <p>请勿公开邮箱、用户名、订单信息、完整文件路径或含个人信息的截图和日志。可以先用示例文件名或遮挡后的截图说明问题。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy-summary">
+      <div class="container">
+        <div class="privacy-strip">
+          <div>
+            <p class="kicker">隐私优先</p>
+            <h2>你的媒体库留在你的设备上</h2>
+            <p>核心播放、媒体库和内置扩展在本机运行。当前版本没有广告、用户画像、第三方统计或向开发者服务器上传数据的代码。查看完整的数据处理说明、保留期限和你的选择。</p>
+          </div>
+          <a class="btn btn-secondary" href="privacy.html">阅读隐私政策</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <p class="kicker">联系与反馈</p>
+          <h2>通过 GitHub Issues 联系我们</h2>
+          <p>
+            Hydrogen Player 使用仓库公开的 GitHub Issues 作为技术支持、故障反馈和功能建议入口。
+            如果你要提出隐私相关请求，也可以从这里发起；请先只说明请求类型，不要公开敏感资料。
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="https://github.com/DilpChen/Hydrogen-Player/issues/new">新建 Issue</a>
+            <a class="btn btn-secondary" href="https://github.com/DilpChen/Hydrogen-Player/issues">查看已有问题</a>
+            <a class="btn btn-secondary" href="https://github.com/DilpChen/Hydrogen-Player">查看源代码</a>
+          </div>
+          <div class="notice">
+            <strong>公开反馈提示：</strong>GitHub Issues 的内容对公众可见。请不要发布邮箱、电话号码、住址、订单信息、身份证明、完整日志或其他敏感信息。提交截图或日志前，请先移除或遮挡用户名、文件路径等个人信息。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="english" lang="en">
+      <div class="container">
+        <div class="english-panel">
+          <p class="kicker">English</p>
+          <h2>Support in English</h2>
+          <p>
+            Hydrogen Player is a local music player for Windows 10 and 11 (x64). Your library, playlists,
+            settings, lyrics, caches and extension data stay on your device. The current app does not require
+            an account and does not send your library or listening activity to a developer-operated server.
+          </p>
+          <p>
+            To report a playback problem or suggest a feature, use the public GitHub Issues tracker. Include
+            your app and Windows versions, the steps that reproduce the issue, and the expected and actual
+            results. Built-in extensions are disabled until you turn them on in the extension center. For the
+            Microsoft Store build, app data is kept under <code>%LOCALAPPDATA%\HydrogenPlayer</code>.
+          </p>
+          <p>
+            GitHub Issues are public. Do not post email addresses, order details, full logs, unredacted file
+            paths or other sensitive information. For a privacy request, describe only the type of request
+            first. Read the <a href="privacy.html#english">English translation of the privacy policy</a>.
+          </p>
+          <div class="inline-actions">
+            <a href="https://github.com/DilpChen/Hydrogen-Player/issues">Open GitHub Issues</a>
+            <a href="privacy.html">Privacy policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Hydrogen Player · 菥城汐 · 页面更新于 2027-01-02</span>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="#help">使用帮助</a>
+        <a href="privacy.html">隐私政策</a>
+        <a href="https://github.com/DilpChen/Hydrogen-Player/issues">反馈问题</a>
+        <a href="https://github.com/DilpChen/Hydrogen-Player">GitHub 仓库</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
